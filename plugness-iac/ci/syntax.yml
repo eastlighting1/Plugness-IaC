@@ -1,0 +1,114 @@
+# Inactive template: install as a hosted workflow only when repository CI is wired.
+name: YAML frontend component checks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 2 * * *'
+jobs:
+  syntax:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        rust: [stable, '1.85.0']
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_BUILD_JOBS: '1'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cargo fetch --locked --manifest-path Implement/Cargo.toml -p iac-syntax -p iac-loader -p iac-model -p iac-packs -p iac-merge -p iac-rules -p iac-tools -p iac-diagnostics -p iac-protocol
+      - if: matrix.rust == 'stable'
+        run: node Implement/plugness-iac/tools/check.mjs
+      - if: matrix.rust != 'stable'
+        run: cargo test --offline --locked --manifest-path Implement/Cargo.toml -p iac-syntax -p iac-loader -p iac-model -p iac-packs -p iac-merge -p iac-rules -p iac-tools -p iac-diagnostics -p iac-protocol
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-syntax -p iac-loader -p iac-model -p iac-packs -p iac-merge -p iac-rules -p iac-tools -p iac-diagnostics -p iac-protocol --example syntax_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz.ps1 -Seconds 60
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-loader-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-loader --example loader_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-loader.ps1 -Seconds 60
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-model-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-model --example model_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-model.ps1 -Seconds 60
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-packs-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-packs --example packs_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-packs.ps1 -Seconds 60
+
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-merge-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-merge --example merge_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-merge.ps1 -Seconds 60
+
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-rules-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-rules --example rules_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-rules.ps1 -Seconds 60
+
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-brief-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-tools --example brief_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-brief.ps1 -Seconds 60
+      - if: runner.os == 'Linux' && matrix.rust == 'stable'
+        shell: bash
+        run: sh Implement/plugness-iac/tools/fuzz-hints-linux.sh ${{ github.event_name == 'schedule' && '3600' || '60' }}
+      - if: runner.os == 'Windows' && matrix.rust == 'stable'
+        shell: pwsh
+        run: |
+          cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-model --example hints_fuzz
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & Implement/plugness-iac/tools/fuzz-hints.ps1 -Seconds 60
+      - if: matrix.rust == 'stable'
+        run: cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-protocol --bin plugness-frontend-yaml
+      - if: matrix.rust == 'stable'
+        run: node Implement/plugness-iac/tools/check-m1-conformance.mjs
+      - if: matrix.rust == 'stable'
+        run: node Implement/plugness-iac/tools/check-m1-invalid.mjs

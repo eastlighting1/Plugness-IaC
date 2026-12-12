@@ -1,0 +1,47 @@
+     Locking 1 package to latest Rust 1.85 compatible version
+      Adding yaml-rust2 v0.13.2 (C:\Users\user\OneDrive\문서\ChatGPT\Plugness\Implement\plugness-iac\vendor\yaml-rust2)
+   Compiling yaml-rust2 v0.13.2 (C:\Users\user\OneDrive\문서\ChatGPT\Plugness\Implement\plugness-iac\vendor\yaml-rust2)
+warning: function `is_valid_literal_block_scalar` is never used
+   --> vendor\yaml-rust2\src\char_traits.rs:121:15
+    |
+121 | pub(crate) fn is_valid_literal_block_scalar(string: &str) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `yaml-rust2` (lib) generated 1 warning
+   Compiling iac-syntax v0.1.0 (C:\Users\user\OneDrive\문서\ChatGPT\Plugness\Implement\plugness-iac\crates\iac-syntax)
+    Finished `test` profile [unoptimized] target(s) in 0.88s
+     Running tests\conformance.rs (Implement\plugness-iac\target\debug\deps\conformance-3248e643bc32d9c7.exe)
+
+running 12 tests
+test yf_syn_12_unicode_and_crlf_positions ... ok
+test yf_syn_15_depth_is_rejected_before_unbounded_recursion ... FAILED
+test yf_syn_08_empty_complex_and_oversize_keys ... ok
+test yf_syn_01_utf8_bom_and_control_positions ... ok
+test yf_syn_17_all_bidi_controls_in_keys_scalars_comments ... ok
+test yf_syn_06_merge_key_styles_and_decoding ... ok
+test yf_syn_07_duplicate_decoded_keys_in_collections ... ok
+test yf_syn_04_anchor_and_alias_context_matrix ... ok
+test yf_syn_05_all_tag_spellings_and_directive ... ok
+test yf_syn_corpus_accepted_and_rejected_positions ... ok
+test yf_syn_11_exact_file_and_node_count_limits ... ok
+test yf_syn_14_random_inputs_up_to_64k_are_bounded ... ok
+
+failures:
+
+---- yf_syn_15_depth_is_rejected_before_unbounded_recursion stdout ----
+
+thread 'yf_syn_15_depth_is_rejected_before_unbounded_recursion' (12872) panicked at crates\iac-syntax\tests\conformance.rs:65:9:
+assertion `left == right` failed
+  left: "PLG-2005"
+ right: "PLG-2006"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    yf_syn_15_depth_is_rejected_before_unbounded_recursion
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+
+error: test failed, to rerun pass `-p iac-syntax --test conformance`

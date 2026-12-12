@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata: {name: code-worker-policy}
+spec:
+  rules:
+    - {id: git-read, tool: Bash, match: {argv: [git, {any: [status, diff]}, "**"]}, decide: allow}
+    - {id: git-push, tool: Bash, match: {argv: [git, push, "**"]}, decide: ask}
+    - {id: no-rm-rf, tool: Bash, match: {argv: [rm, -rf, "**"]}, decide: deny}

@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: PackMeta
+name: net-closed
+version: 1
+description: Empty Egress allow list, private addresses blocked, web off.
+scope: any
+uses: []
+contentSha256: 476eb057734d1bd77bbdbbc1d4d1d807a56561a8f226e5829666a2aeaab255d7

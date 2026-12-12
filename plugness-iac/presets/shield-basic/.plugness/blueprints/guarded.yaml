@@ -1,0 +1,10 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: guarded
+spec:
+  use: [plugness:pack/readonly@1]
+  tools: [Read]
+  instructions: |
+    Read the project and report findings while protecting sensitive content.
+  shield: [shield-basic]

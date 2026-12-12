@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata: {name: tests-pass}
+spec:
+  commands:
+    - {id: cargo-test, run: [cargo, test], timeout: 5m}
+  retries: 2
+

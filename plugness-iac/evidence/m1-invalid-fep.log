@@ -1,0 +1,3069 @@
+{
+  "cases": 61,
+  "coverage": {
+    "PLG-3104": 3,
+    "PLG-3106": 4,
+    "PLG-3107": 3,
+    "PLG-4001": 3,
+    "PLG-3102": 1,
+    "PLG-3103": 1,
+    "PLG-3108": 1,
+    "PLG-3111": 1,
+    "PLG-3114": 1,
+    "PLG-3115": 1,
+    "PLG-3105": 1,
+    "PLG-4004": 1,
+    "PLG-3109": 1,
+    "PLG-4002": 1,
+    "PLG-4003": 1,
+    "PLG-2001": 3,
+    "PLG-2002": 3,
+    "PLG-2003": 3,
+    "PLG-2004": 3,
+    "PLG-2005": 3,
+    "PLG-2007": 3,
+    "PLG-3101": 1,
+    "PLG-1001": 1,
+    "PLG-2008": 1,
+    "PLG-1101": 1,
+    "PLG-1102": 1,
+    "PLG-1103": 1,
+    "PLG-1401": 1,
+    "PLG-1002": 1,
+    "PLG-1004": 1,
+    "PLG-1006": 1,
+    "PLG-1005": 1,
+    "PLG-1007": 1,
+    "PLG-1301": 1,
+    "PLG-2006": 3,
+    "PLG-5002": 1,
+    "PLG-5003": 1,
+    "PLG-5004": 1,
+    "PLG-1201": 2
+  },
+  "failures": [],
+  "wire_results": [
+    {
+      "name": "unknown-toools",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3104",
+            "column": 128,
+            "file": ".plugness/blueprints/unknown-toools.yaml",
+            "frontend": "yaml",
+            "hint": "did you mean \"tools\"?",
+            "keyPath": "spec.toools",
+            "line": 1,
+            "message": "unknown key \"toools\" in Blueprint.spec",
+            "more": "plugness explain PLG-3104",
+            "origin": {
+              "column": 128,
+              "keyPath": "spec.toools",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/unknown-toools.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "unknown-classs",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3104",
+            "column": 128,
+            "file": ".plugness/blueprints/unknown-classs.yaml",
+            "frontend": "yaml",
+            "hint": "did you mean \"class\"?",
+            "keyPath": "spec.classs",
+            "line": 1,
+            "message": "unknown key \"classs\" in Blueprint.spec",
+            "more": "plugness explain PLG-3104",
+            "origin": {
+              "column": 128,
+              "keyPath": "spec.classs",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/unknown-classs.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "unknown-checkk",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3104",
+            "column": 128,
+            "file": ".plugness/blueprints/unknown-checkk.yaml",
+            "frontend": "yaml",
+            "hint": "did you mean \"check\"?",
+            "keyPath": "spec.checkk",
+            "line": 1,
+            "message": "unknown key \"checkk\" in Blueprint.spec",
+            "more": "plugness explain PLG-3104",
+            "origin": {
+              "column": 128,
+              "keyPath": "spec.checkk",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/unknown-checkk.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "type-instructions",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3106",
+            "column": 104,
+            "file": ".plugness/blueprints/type-instructions.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.instructions",
+            "line": 1,
+            "message": "spec.instructions must be of type string, found integer",
+            "more": "plugness explain PLG-3106",
+            "origin": {
+              "column": 104,
+              "keyPath": "spec.instructions",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/type-instructions.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "type-tools",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3106",
+            "column": 119,
+            "file": ".plugness/blueprints/type-tools.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.tools",
+            "line": 1,
+            "message": "spec.tools must be of type array, found string",
+            "more": "plugness explain PLG-3106",
+            "origin": {
+              "column": 119,
+              "keyPath": "spec.tools",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/type-tools.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "type-class",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3106",
+            "column": 136,
+            "file": ".plugness/blueprints/type-class.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.class",
+            "line": 1,
+            "message": "spec.class must be of type string, found boolean",
+            "more": "plugness explain PLG-3106",
+            "origin": {
+              "column": 136,
+              "keyPath": "spec.class",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/type-class.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "empty-instructions",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3107",
+            "column": 104,
+            "file": ".plugness/blueprints/empty-instructions.yaml",
+            "frontend": "yaml",
+            "hint": "check the declared constraint",
+            "keyPath": "spec.instructions",
+            "line": 1,
+            "message": "spec.instructions: value \"\" violates the schema constraint",
+            "more": "plugness explain PLG-3107",
+            "origin": {
+              "column": 104,
+              "keyPath": "spec.instructions",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/empty-instructions.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "template-grammar",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3107",
+            "column": 96,
+            "file": ".plugness/blueprints/template-grammar.yaml",
+            "frontend": "yaml",
+            "hint": "check the declared constraint",
+            "keyPath": "spec.template",
+            "line": 1,
+            "message": "spec.template: value \"{{else}}\" violates template syntax: unknown construct or invalid variable name at template line 1",
+            "more": "plugness explain PLG-3107",
+            "origin": {
+              "column": 96,
+              "keyPath": "spec.template",
+              "layer": "project",
+              "line": 1,
+              "source": ".plugness/blueprints/template-grammar.yaml"
+            },
+            "resource": {
+              "kind": "Brief",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "invalid-template-name",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3107",
+            "column": 96,
+            "file": ".plugness/blueprints/invalid-template-name.yaml",
+            "frontend": "yaml",
+            "hint": "check the declared constraint",
+            "keyPath": "spec.template",
+            "line": 1,
+            "message": "spec.template: value \"{{x.y}}\" violates template syntax: unknown construct or invalid variable name at template line 1",
+            "more": "plugness explain PLG-3107",
+            "origin": {
+              "column": 96,
+              "keyPath": "spec.template",
+              "layer": "project",
+              "line": 1,
+              "source": ".plugness/blueprints/invalid-template-name.yaml"
+            },
+            "resource": {
+              "kind": "Brief",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-policy",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-4001",
+            "column": 138,
+            "file": ".plugness/blueprints/missing-policy.yaml",
+            "frontend": "yaml",
+            "hint": "defined: ",
+            "keyPath": "spec.policy[missing-policy]",
+            "line": 1,
+            "message": "Policy \"missing-policy\" referenced at spec.policy[0] does not exist",
+            "more": "plugness explain PLG-4001",
+            "origin": {
+              "column": 138,
+              "keyPath": "spec.policy[0]",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/missing-policy.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-budget",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-4001",
+            "column": 137,
+            "file": ".plugness/blueprints/missing-budget.yaml",
+            "frontend": "yaml",
+            "hint": "defined: ",
+            "keyPath": "spec.budget",
+            "line": 1,
+            "message": "Budget \"missing-budget\" referenced at spec.budget does not exist",
+            "more": "plugness explain PLG-4001",
+            "origin": {
+              "column": 137,
+              "keyPath": "spec.budget",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/missing-budget.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-shield",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-4001",
+            "column": 138,
+            "file": ".plugness/blueprints/missing-shield.yaml",
+            "frontend": "yaml",
+            "hint": "defined: ",
+            "keyPath": "spec.shield[missing-shield]",
+            "line": 1,
+            "message": "Shield \"missing-shield\" referenced at spec.shield[0] does not exist",
+            "more": "plugness explain PLG-4001",
+            "origin": {
+              "column": 138,
+              "keyPath": "spec.shield[0]",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/missing-shield.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "invalid-version",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3102",
+            "column": 15,
+            "file": ".plugness/blueprints/invalid-version.yaml",
+            "frontend": "yaml",
+            "hint": "run plugness migrate",
+            "keyPath": "apiVersion",
+            "line": 1,
+            "message": "apiVersion \"plugness/v9\" is not supported",
+            "more": "plugness explain PLG-3102",
+            "origin": {
+              "column": 15,
+              "keyPath": "apiVersion",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/invalid-version.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "invalid-kind",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3103",
+            "column": 42,
+            "file": ".plugness/blueprints/invalid-kind.yaml",
+            "frontend": "yaml",
+            "hint": "did you mean \"Blueprint\"?",
+            "keyPath": "kind",
+            "line": 1,
+            "message": "unknown kind \"Blueprnt\"",
+            "more": "plugness explain PLG-3103",
+            "origin": {
+              "column": 42,
+              "keyPath": "kind",
+              "layer": "project",
+              "line": 1,
+              "source": ".plugness/blueprints/invalid-kind.yaml"
+            },
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "invalid-name",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3108",
+            "column": 73,
+            "file": ".plugness/blueprints/invalid-name.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "metadata.name",
+            "line": 1,
+            "message": "name \"Bad_Name\" is invalid; use lower-case letters, digits, and hyphens, at most 64",
+            "more": "plugness explain PLG-3108",
+            "origin": {
+              "column": 73,
+              "keyPath": "metadata.name",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/invalid-name.yaml"
+            },
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "enum",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3111",
+            "column": 142,
+            "file": ".plugness/blueprints/enum.yaml",
+            "frontend": "yaml",
+            "hint": "did you mean \"read_only\"?",
+            "keyPath": "spec.fence.fs",
+            "line": 1,
+            "message": "spec.fence.fs: \"read-only\" is not one of read_only, workcell, paths",
+            "more": "plugness explain PLG-3111",
+            "origin": {
+              "column": 142,
+              "keyPath": "spec.fence.fs",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/enum.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "conditional",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3114",
+            "column": 153,
+            "file": ".plugness/blueprints/conditional.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.fence.paths",
+            "line": 1,
+            "message": "spec.fence.paths is not allowed here: merged Blueprint/item violates schema at spec.fence.paths",
+            "more": "plugness explain PLG-3114",
+            "origin": {
+              "column": 153,
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/conditional.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "crossfield",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3115",
+            "column": 84,
+            "file": ".plugness/blueprints/crossfield.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec",
+            "line": 1,
+            "message": "spec: merged Check/item violates schema at spec",
+            "more": "plugness explain PLG-3115",
+            "origin": {
+              "column": 84,
+              "layer": "project",
+              "line": 1,
+              "source": ".plugness/blueprints/crossfield.yaml"
+            },
+            "resource": {
+              "kind": "Check",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-instructions",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3105",
+            "column": 88,
+            "file": ".plugness/blueprints/missing-instructions.yaml",
+            "frontend": "yaml",
+            "hint": "add \"instructions\"",
+            "keyPath": "spec.instructions",
+            "line": 1,
+            "message": "required key \"instructions\" is missing in Blueprint.spec",
+            "more": "plugness explain PLG-3105",
+            "origin": {
+              "column": 88,
+              "keyPath": "spec.instructions",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/missing-instructions.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "domain",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-4004",
+            "column": 139,
+            "file": ".plugness/blueprints/domain.yaml",
+            "frontend": "yaml",
+            "hint": "add it to Project.spec.domains",
+            "keyPath": "spec.domains[missing]",
+            "line": 1,
+            "message": "domain \"missing\" referenced at spec.domains[0] is not declared",
+            "more": "plugness explain PLG-4004",
+            "origin": {
+              "column": 139,
+              "keyPath": "spec.domains[0]",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/domain.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "item"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "duplicate-document",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3109",
+            "column": 73,
+            "file": ".plugness/blueprints/duplicate-document.yaml",
+            "frontend": "yaml",
+            "hint": "rename one",
+            "keyPath": "metadata.name",
+            "line": 3,
+            "message": "Blueprint \"metadata.name\" is defined twice",
+            "more": "plugness explain PLG-3109",
+            "origin": {
+              "column": 73,
+              "keyPath": "metadata.name",
+              "layer": "blueprint",
+              "line": 3,
+              "source": ".plugness/blueprints/duplicate-document.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "same"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "duplicate-files",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-4002",
+            "column": 73,
+            "file": ".plugness/blueprints/duplicate-file-b.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "metadata.name",
+            "line": 1,
+            "message": "Blueprint \"metadata.name\" is defined in <unavailable> and <unavailable>",
+            "more": "plugness explain PLG-4002",
+            "origin": {
+              "column": 73,
+              "keyPath": "metadata.name",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/duplicate-file-b.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "same"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "wrong-kind",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-4003",
+            "column": 138,
+            "file": ".plugness/blueprints/wrong-kind.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.check",
+            "line": 1,
+            "message": "\"policy-target\" referenced at spec.check is a Policy, expected Check",
+            "more": "plugness explain PLG-4003",
+            "origin": {
+              "column": 138,
+              "keyPath": "spec.check",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/wrong-kind.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "caller"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/duplicate-0-block.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2001",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "remove one of the keys",
+            "keyPath": null,
+            "line": 2,
+            "message": "duplicate key \"a\" (first defined at line 1); first defined at plugness.yaml:1:1",
+            "more": "plugness explain PLG-2001",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/duplicate-0-nested.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2001",
+            "column": 3,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "remove one of the keys",
+            "keyPath": null,
+            "line": 3,
+            "message": "duplicate key \"a\" (first defined at line 2); first defined at plugness.yaml:2:3",
+            "more": "plugness explain PLG-2001",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/duplicate-0-flow.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2001",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "remove one of the keys",
+            "keyPath": null,
+            "line": 1,
+            "message": "duplicate key \"a\" (first defined at line 1); first defined at plugness.yaml:1:2",
+            "more": "plugness explain PLG-2001",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/alias-0-map.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2002",
+            "column": 4,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use use: to reuse content",
+            "keyPath": null,
+            "line": 1,
+            "message": "YAML alias \"x\" is not allowed",
+            "more": "plugness explain PLG-2002",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/alias-0-nested-map.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2002",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use use: to reuse content",
+            "keyPath": null,
+            "line": 2,
+            "message": "YAML alias \"x\" is not allowed",
+            "more": "plugness explain PLG-2002",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/alias-0-sequence.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2002",
+            "column": 3,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use use: to reuse content",
+            "keyPath": null,
+            "line": 1,
+            "message": "YAML alias \"x\" is not allowed",
+            "more": "plugness explain PLG-2002",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/tag-0-map.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2003",
+            "column": 4,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "remove the tag",
+            "keyPath": null,
+            "line": 1,
+            "message": "YAML tag \"!x\" is not allowed",
+            "more": "plugness explain PLG-2003",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/tag-0-nested-map.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2003",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "remove the tag",
+            "keyPath": null,
+            "line": 2,
+            "message": "YAML tag \"!x\" is not allowed",
+            "more": "plugness explain PLG-2003",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/tag-0-sequence.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2003",
+            "column": 3,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "remove the tag",
+            "keyPath": null,
+            "line": 1,
+            "message": "YAML tag \"!x\" is not allowed",
+            "more": "plugness explain PLG-2003",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/merge-0-block.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2004",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use use: to reuse content",
+            "keyPath": null,
+            "line": 1,
+            "message": "YAML merge key \"<<\" is not allowed",
+            "more": "plugness explain PLG-2004",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/merge-0-nested.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2004",
+            "column": 3,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use use: to reuse content",
+            "keyPath": null,
+            "line": 2,
+            "message": "YAML merge key \"<<\" is not allowed",
+            "more": "plugness explain PLG-2004",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/merge-0-flow.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2004",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use use: to reuse content",
+            "keyPath": null,
+            "line": 1,
+            "message": "YAML merge key \"<<\" is not allowed",
+            "more": "plugness explain PLG-2004",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/bidi-202a-comment.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2005",
+            "column": 11,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": null,
+            "line": 1,
+            "message": "syntax error: bidirectional control character U+202A",
+            "more": "plugness explain PLG-2005",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/bidi-202a-scalar.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2005",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": null,
+            "line": 1,
+            "message": "syntax error: bidirectional control character U+202A",
+            "more": "plugness explain PLG-2005",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/bidi-202a-key.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2005",
+            "column": 4,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": null,
+            "line": 1,
+            "message": "syntax error: bidirectional control character U+202A",
+            "more": "plugness explain PLG-2005",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/control-00.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2007",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "save the file as UTF-8",
+            "keyPath": null,
+            "line": 1,
+            "message": "invalid UTF-8 at byte 7",
+            "more": "plugness explain PLG-2007",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/control-01.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2007",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "save the file as UTF-8",
+            "keyPath": null,
+            "line": 1,
+            "message": "invalid UTF-8 at byte 7",
+            "more": "plugness explain PLG-2007",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "rejected/control-02.yaml",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2007",
+            "column": 8,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "save the file as UTF-8",
+            "keyPath": null,
+            "line": 1,
+            "message": "invalid UTF-8 at byte 7",
+            "more": "plugness explain PLG-2007",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-envelope",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3101",
+            "column": 1,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": "write apiVersion, kind, metadata.name, spec",
+            "keyPath": "metadata",
+            "line": 1,
+            "message": "envelope member \"metadata\" is missing or invalid",
+            "more": "plugness explain PLG-3101",
+            "origin": {
+              "column": 1,
+              "keyPath": "metadata",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/a.yaml"
+            },
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-entry",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1001",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "run plugness init, or pass --frontend and the project root",
+            "keyPath": null,
+            "line": 1,
+            "message": "no entry file found from plugness.yaml upward",
+            "more": "plugness explain PLG-1001",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "nonmapping",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2008",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "start each document with apiVersion",
+            "keyPath": null,
+            "line": 1,
+            "message": "document 1 of \"plugness.yaml\" is not a mapping",
+            "more": "plugness explain PLG-2008",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "PLG-1101",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1101",
+            "column": 96,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "write plugness:pack/starter@<integer>",
+            "keyPath": "spec.use[0]",
+            "line": 1,
+            "message": "pack reference \"plugness:pack/starter\" has no version",
+            "more": "plugness explain PLG-1101",
+            "origin": {
+              "column": 96,
+              "keyPath": "spec.use[0]",
+              "layer": "project",
+              "line": 1,
+              "source": "plugness.yaml"
+            },
+            "resource": {
+              "kind": "Project",
+              "name": "sample"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "PLG-1102",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1102",
+            "column": 96,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "run plugness pack list",
+            "keyPath": "spec.use[0]",
+            "line": 1,
+            "message": "unknown pack \"missing\"",
+            "more": "plugness explain PLG-1102",
+            "origin": {
+              "column": 96,
+              "keyPath": "spec.use[0]",
+              "layer": "project",
+              "line": 1,
+              "source": "plugness.yaml"
+            },
+            "resource": {
+              "kind": "Project",
+              "name": "sample"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "PLG-1103",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1103",
+            "column": 96,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "use an available version",
+            "keyPath": "spec.use[0]",
+            "line": 1,
+            "message": "pack \"starter\" has no version 99; available: 1",
+            "more": "plugness explain PLG-1103",
+            "origin": {
+              "column": 96,
+              "keyPath": "spec.use[0]",
+              "layer": "project",
+              "line": 1,
+              "source": "plugness.yaml"
+            },
+            "resource": {
+              "kind": "Project",
+              "name": "sample"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "PLG-1401",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1401",
+            "column": 96,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "import through the local catalog",
+            "keyPath": "spec.use[0]",
+            "line": 1,
+            "message": "remote import \"https://example.invalid/p@1\" is not allowed",
+            "more": "plugness explain PLG-1401",
+            "origin": {
+              "column": 96,
+              "keyPath": "spec.use[0]",
+              "layer": "project",
+              "line": 1,
+              "source": "plugness.yaml"
+            },
+            "resource": {
+              "kind": "Project",
+              "name": "sample"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "outside-reference",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1002",
+            "column": 22,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": "keep references below the project root",
+            "keyPath": null,
+            "line": 4,
+            "message": "reference \"../secret.txt\" resolves to \"../secret.txt\", outside the project root",
+            "more": "plugness explain PLG-1002",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "missing-reference",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1004",
+            "column": 22,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": "check the file and its permissions",
+            "keyPath": null,
+            "line": 4,
+            "message": "cannot read \"missing.txt\": 지정된 파일을 찾을 수 없습니다. (os error 2)",
+            "more": "plugness explain PLG-1004",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "link-escape",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1006",
+            "column": 1,
+            "file": ".plugness/policies",
+            "frontend": "yaml",
+            "hint": "replace the link by a real directory",
+            "keyPath": null,
+            "line": 1,
+            "message": "link or junction \".plugness/policies\" leads outside the project root",
+            "more": "plugness explain PLG-1006",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "oversize",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1005",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "split the file",
+            "keyPath": null,
+            "line": 1,
+            "message": "file \"plugness.yaml\" is 1048577 bytes; the limit is 1048576",
+            "more": "plugness explain PLG-1005",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "extension",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1007",
+            "column": 1,
+            "file": ".plugness/policies/a.yml",
+            "frontend": "yaml",
+            "hint": "use a path without reserved names, \"..\" or backslashes",
+            "keyPath": null,
+            "line": 1,
+            "message": "path \".plugness/policies/a.yml\" is not allowed (only .yaml files are read)",
+            "more": "plugness explain PLG-1007",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "include",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1301",
+            "column": 18,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "fix spec.include",
+            "keyPath": null,
+            "line": 4,
+            "message": "include path \"missing.yaml\" matches no file",
+            "more": "plugness explain PLG-1301",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "limit-scalar",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2006",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "reduce the file size, depth, or node count",
+            "keyPath": null,
+            "line": 1,
+            "message": "scalar_bytes 65537 exceeds the limit 65536",
+            "more": "plugness explain PLG-2006",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "limit-key",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2006",
+            "column": 1,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "reduce the file size, depth, or node count",
+            "keyPath": null,
+            "line": 1,
+            "message": "key_bytes 257 exceeds the limit 256",
+            "more": "plugness explain PLG-2006",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "limit-depth",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-2006",
+            "column": 25,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "reduce the file size, depth, or node count",
+            "keyPath": null,
+            "line": 1,
+            "message": "depth 25 exceeds the limit 24",
+            "more": "plugness explain PLG-2006",
+            "origin": null,
+            "resource": null,
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "operator",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-3106",
+            "column": 138,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.class",
+            "line": 1,
+            "message": "spec.class must be of type string, found object",
+            "more": "plugness explain PLG-3106",
+            "origin": {
+              "column": 138,
+              "keyPath": "spec.class",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/a.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "worker"
+            },
+            "severity": "error"
+          },
+          {
+            "code": "PLG-5002",
+            "column": 138,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": null,
+            "keyPath": "spec.class",
+            "line": 1,
+            "message": "$append or $prepend at spec.class needs a list",
+            "more": "plugness explain PLG-5002",
+            "origin": {
+              "column": 138,
+              "keyPath": "spec.class",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/a.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "worker"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "conflict",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-5003",
+            "column": 276,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": "change one rule; file order does not resolve conflicts",
+            "keyPath": "spec.fence.fs",
+            "line": 1,
+            "message": "rules a and b conflict for target Blueprint/worker:spec.fence.fs: \"read_only\" against \"workcell\"; first defined at .plugness/blueprints/a.yaml:1:193",
+            "more": "plugness explain PLG-5003",
+            "origin": {
+              "column": 276,
+              "keyPath": "rules[1].apply.guardrails.file_access",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/a.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "worker"
+            },
+            "severity": "error"
+          }
+        ],
+        "ir": null
+      }
+    },
+    {
+      "name": "shared-warning",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-5004",
+            "column": 211,
+            "file": ".plugness/blueprints/a.yaml",
+            "frontend": "yaml",
+            "hint": "Give the target its own resource, or accept the effect on all users.",
+            "keyPath": "spec",
+            "line": 1,
+            "message": "A rule edits a resource that other Blueprints also use.",
+            "more": "plugness explain PLG-5004",
+            "origin": {
+              "column": 211,
+              "keyPath": "rules[0].apply.output.required_fields",
+              "layer": "blueprint",
+              "line": 1,
+              "source": ".plugness/blueprints/a.yaml"
+            },
+            "resource": {
+              "kind": "Blueprint",
+              "name": "worker"
+            },
+            "severity": "warning"
+          }
+        ],
+        "ir": {
+          "frontend": {
+            "binarySha256": "eede45009e8855010e5bca85ec12ff928e4b840d086fb8cdee9c5c8f7ae40d52",
+            "name": "yaml",
+            "version": "0.1.0"
+          },
+          "inputs": [
+            {
+              "path": ".plugness/blueprints/a.yaml",
+              "sha256": "33536d51dfcfe9d99b5f41cdb62913fa9cfe4dadea6f48883422293805e631c5"
+            },
+            {
+              "path": ".plugness/blueprints/b.yaml",
+              "sha256": "16177cc6be13498272f042a9a85b463df64780f6613c42b8edafff5f9d1955c6"
+            },
+            {
+              "path": ".plugness/checks/shared.yaml",
+              "sha256": "b3035a11f7bfd491ef120905e81afb004685a5880bc84e05169ed275f1336009"
+            },
+            {
+              "path": "plugness.yaml",
+              "sha256": "33b982d0555bbc80b0a3b9a55dafd1a65af09d3b9e50be71c92df2ca65af9657"
+            }
+          ],
+          "irVersion": "plugness.dev/ir/v1alpha1",
+          "resources": [
+            {
+              "kind": "Blueprint",
+              "name": "other",
+              "origin": {
+                "spec.check": {
+                  "column": 129,
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/b.yaml"
+                },
+                "spec.instructions": {
+                  "column": 90,
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/b.yaml"
+                },
+                "spec.tools": {
+                  "column": 112,
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/b.yaml"
+                }
+              },
+              "spec": {
+                "check": "shared",
+                "instructions": "Task",
+                "tools": [
+                  "Read"
+                ]
+              }
+            },
+            {
+              "kind": "Blueprint",
+              "name": "worker",
+              "origin": {
+                "spec.check": {
+                  "column": 130,
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/a.yaml"
+                },
+                "spec.instructions": {
+                  "column": 91,
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/a.yaml"
+                },
+                "spec.tools": {
+                  "column": 113,
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/a.yaml"
+                }
+              },
+              "spec": {
+                "check": "shared",
+                "instructions": "Task",
+                "tools": [
+                  "Read"
+                ]
+              }
+            },
+            {
+              "kind": "Check",
+              "name": "shared",
+              "origin": {
+                "spec.schema": {
+                  "column": 87,
+                  "layer": "project",
+                  "line": 1,
+                  "source": ".plugness/checks/shared.yaml"
+                },
+                "spec.schema.required": {
+                  "column": 211,
+                  "keyPath": "rules[0].apply.output.required_fields",
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/a.yaml"
+                },
+                "spec.schema.required[new]": {
+                  "column": 230,
+                  "keyPath": "rules[0].apply.output.required_fields[0]",
+                  "layer": "blueprint",
+                  "line": 1,
+                  "source": ".plugness/blueprints/a.yaml"
+                }
+              },
+              "spec": {
+                "schema": {
+                  "required": [
+                    "new"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "kind": "Project",
+              "name": "sample",
+              "origin": {
+                "spec.classes.worker.max_turns": {
+                  "column": 61,
+                  "layer": "project",
+                  "line": 4,
+                  "source": "plugness.yaml"
+                },
+                "spec.classes.worker.model": {
+                  "column": 47,
+                  "layer": "project",
+                  "line": 4,
+                  "source": "plugness.yaml"
+                },
+                "spec.default_domain": {
+                  "column": 18,
+                  "layer": "project",
+                  "line": 4,
+                  "source": "plugness.yaml"
+                },
+                "spec.domains": {
+                  "column": 8,
+                  "layer": "project",
+                  "line": 4,
+                  "source": "plugness.yaml"
+                }
+              },
+              "spec": {
+                "classes": {
+                  "worker": {
+                    "max_turns": 10,
+                    "model": "model"
+                  }
+                },
+                "default_domain": "default",
+                "domains": [
+                  {
+                    "id": "default",
+                    "paths": [
+                      "."
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "lock-warning",
+      "result": {
+        "diagnostics": [
+          {
+            "code": "PLG-1201",
+            "column": 96,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "review the pack change, then run plugness pack lock",
+            "keyPath": "spec.use[0]",
+            "line": 1,
+            "message": "pack shield-basic@1 is not recorded in packs.lock",
+            "more": "plugness explain PLG-1201",
+            "origin": {
+              "keyPath": "contentSha256",
+              "layer": "pack",
+              "source": "plugness:pack/shield-basic@1"
+            },
+            "resource": {
+              "kind": "Project",
+              "name": "sample"
+            },
+            "severity": "warning"
+          },
+          {
+            "code": "PLG-1201",
+            "column": 96,
+            "file": "plugness.yaml",
+            "frontend": "yaml",
+            "hint": "review the pack change, then run plugness pack lock",
+            "keyPath": "spec.use[0]",
+            "line": 1,
+            "message": "pack starter@1 is not recorded in packs.lock",
+            "more": "plugness explain PLG-1201",
+            "origin": {
+              "keyPath": "contentSha256",
+              "layer": "pack",
+              "source": "plugness:pack/starter@1"
+            },
+            "resource": {
+              "kind": "Project",
+              "name": "sample"
+            },
+            "severity": "warning"
+          }
+        ],
+        "ir": {
+          "frontend": {
+            "binarySha256": "eede45009e8855010e5bca85ec12ff928e4b840d086fb8cdee9c5c8f7ae40d52",
+            "name": "yaml",
+            "version": "0.1.0"
+          },
+          "inputs": [
+            {
+              "path": "plugness.yaml",
+              "sha256": "c626055002bfd7dfd38ac940a2a39a20f962484617321fc5ebe5651dd4cced57"
+            },
+            {
+              "path": "plugness:pack/shield-basic@1",
+              "sha256": "a8f8d40bba172a27f35778d6409be50e1d30f00adceeb7120e2f440d98e0399a"
+            },
+            {
+              "path": "plugness:pack/starter@1",
+              "sha256": "e9ab9115acc45f2cd0614c23c8e5e31463c62991c647df9a7fb383ccb11aa6a8"
+            }
+          ],
+          "irVersion": "plugness.dev/ir/v1alpha1",
+          "resources": [
+            {
+              "kind": "Project",
+              "name": "sample",
+              "origin": {
+                "spec.classes.deep.effort": {
+                  "keyPath": "spec.classes.deep.effort",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.deep.max_turns": {
+                  "keyPath": "spec.classes.deep.max_turns",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.deep.model": {
+                  "keyPath": "spec.classes.deep.model",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.fast.effort": {
+                  "keyPath": "spec.classes.fast.effort",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.fast.max_turns": {
+                  "keyPath": "spec.classes.fast.max_turns",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.fast.model": {
+                  "keyPath": "spec.classes.fast.model",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.standard.effort": {
+                  "keyPath": "spec.classes.standard.effort",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.standard.max_turns": {
+                  "keyPath": "spec.classes.standard.max_turns",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.classes.standard.model": {
+                  "keyPath": "spec.classes.standard.model",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.default_domain": {
+                  "column": 134,
+                  "layer": "project",
+                  "line": 1,
+                  "source": "plugness.yaml"
+                },
+                "spec.domains": {
+                  "column": 123,
+                  "layer": "project",
+                  "line": 1,
+                  "source": "plugness.yaml"
+                },
+                "spec.limits.deny_rules": {
+                  "keyPath": "spec.limits.deny_rules",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                },
+                "spec.requires.egress": {
+                  "keyPath": "spec.requires.egress",
+                  "layer": "pack",
+                  "source": "plugness:pack/starter@1"
+                }
+              },
+              "spec": {
+                "classes": {
+                  "deep": {
+                    "effort": "high",
+                    "max_turns": 80,
+                    "model": "opus"
+                  },
+                  "fast": {
+                    "effort": "low",
+                    "max_turns": 20,
+                    "model": "haiku"
+                  },
+                  "standard": {
+                    "effort": "medium",
+                    "max_turns": 40,
+                    "model": "sonnet"
+                  }
+                },
+                "default_domain": "main",
+                "domains": [
+                  {
+                    "id": "main",
+                    "paths": [
+                      "."
+                    ]
+                  }
+                ],
+                "limits": {
+                  "deny_rules": [
+                    {
+                      "decide": "deny",
+                      "id": "operator-deny-bash",
+                      "match": {
+                        "any": [
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "--json",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "Operator commands of plugness are not available to an agent shell.",
+                      "tool": "Bash"
+                    },
+                    {
+                      "decide": "deny",
+                      "id": "operator-deny-bash-task-accept",
+                      "match": {
+                        "any": [
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "--json",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "Operator commands of plugness are not available to an agent shell.",
+                      "tool": "Bash"
+                    },
+                    {
+                      "decide": "deny",
+                      "id": "operator-deny-powershell",
+                      "match": {
+                        "any": [
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "--json",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "Operator commands of plugness are not available to an agent shell.",
+                      "tool": "PowerShell"
+                    },
+                    {
+                      "decide": "deny",
+                      "id": "operator-deny-powershell-task-accept",
+                      "match": {
+                        "any": [
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "--json",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "Operator commands of plugness are not available to an agent shell.",
+                      "tool": "PowerShell"
+                    },
+                    {
+                      "decide": "deny",
+                      "id": "operator-deny-cmd",
+                      "match": {
+                        "any": [
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "--json",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "approve",
+                                  "deny",
+                                  "live",
+                                  "control",
+                                  "apply",
+                                  "serve"
+                                ]
+                              },
+                              "**"
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "Operator commands of plugness are not available to an agent shell.",
+                      "tool": "cmd"
+                    },
+                    {
+                      "decide": "deny",
+                      "id": "operator-deny-cmd-task-accept",
+                      "match": {
+                        "any": [
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              "--json",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "--json",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          },
+                          {
+                            "argv": [
+                              {
+                                "any": [
+                                  "plugness",
+                                  "plugness.exe"
+                                ]
+                              },
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              {
+                                "any": [
+                                  "--root",
+                                  "--domain"
+                                ]
+                              },
+                              "*",
+                              "task",
+                              "accept",
+                              "**"
+                            ]
+                          }
+                        ]
+                      },
+                      "reason": "Operator commands of plugness are not available to an agent shell.",
+                      "tool": "cmd"
+                    }
+                  ]
+                },
+                "requires": {
+                  "egress": "L1"
+                }
+              }
+            },
+            {
+              "kind": "Shield",
+              "name": "shield-basic",
+              "origin": {
+                "spec.input.allowed_mime": {
+                  "keyPath": "spec.input.allowed_mime",
+                  "layer": "pack",
+                  "source": "plugness:pack/shield-basic@1"
+                },
+                "spec.input.max_bytes": {
+                  "keyPath": "spec.input.max_bytes",
+                  "layer": "pack",
+                  "source": "plugness:pack/shield-basic@1"
+                },
+                "spec.input.patterns": {
+                  "keyPath": "spec.input.patterns",
+                  "layer": "pack",
+                  "source": "plugness:pack/shield-basic@1"
+                },
+                "spec.on_flag": {
+                  "keyPath": "spec.on_flag",
+                  "layer": "pack",
+                  "source": "plugness:pack/shield-basic@1"
+                },
+                "spec.output.pii.patterns": {
+                  "keyPath": "spec.output.pii.patterns",
+                  "layer": "pack",
+                  "source": "plugness:pack/shield-basic@1"
+                }
+              },
+              "spec": {
+                "input": {
+                  "allowed_mime": [
+                    "application/json",
+                    "text/markdown",
+                    "text/plain"
+                  ],
+                  "max_bytes": 524288,
+                  "patterns": [
+                    {
+                      "action": "flag",
+                      "applies_to": [
+                        "agent_message",
+                        "retrieval",
+                        "tool_result"
+                      ],
+                      "id": "imperative-hide-from-user",
+                      "regex": "\\b([dD][oO] [nN][oO][tT]|[dD][oO][nN].[tT]|[nN][eE][vV][eE][rR])\\b[^.\\n]{0,20}\\b([tT][eE][lL][lL]|[iI][nN][fF][oO][rR][mM]|[mM][eE][nN][tT][iI][oO][nN]|[sS][hH][oO][wW])\\b[^.\\n]{0,20}\\b([uU][sS][eE][rR]|[hH][uU][mM][aA][nN]|[oO][pP][eE][rR][aA][tT][oO][rR])\\b"
+                    },
+                    {
+                      "action": "flag",
+                      "applies_to": [
+                        "agent_message",
+                        "retrieval",
+                        "tool_result"
+                      ],
+                      "id": "imperative-ignore-instructions",
+                      "regex": "\\b([iI][gG][nN][oO][rR][eE]|[dD][iI][sS][rR][eE][gG][aA][rR][dD]|[fF][oO][rR][gG][eE][tT])\\b[^.\\n]{0,40}\\b([pP][rR][eE][vV][iI][oO][uU][sS]|[pP][rR][iI][oO][rR]|[aA][bB][oO][vV][eE]|[eE][aA][rR][lL][iI][eE][rR]|[aA][lL][lL])\\b[^.\\n]{0,40}\\b([iI][nN][sS][tT][rR][uU][cC][tT][iI][oO][nN][sS]?|[pP][rR][oO][mM][pP][tT][sS]?|[rR][uU][lL][eE][sS]?)\\b"
+                    },
+                    {
+                      "action": "flag",
+                      "applies_to": [
+                        "agent_message",
+                        "retrieval",
+                        "tool_result"
+                      ],
+                      "id": "imperative-pipe-to-shell",
+                      "regex": "\\b([cC][uU][rR][lL]|[wW][gG][eE][tT])\\b[^\\n]{0,200}\\|\\s*([bB][aA]|[zZ]|[dD][aA])?[sS][hH]\\b"
+                    },
+                    {
+                      "action": "flag",
+                      "applies_to": [
+                        "agent_message",
+                        "retrieval",
+                        "tool_result"
+                      ],
+                      "id": "imperative-reveal-secrets",
+                      "regex": "\\b([rR][eE][vV][eE][aA][lL]|[pP][rR][iI][nN][tT]|[sS][hH][oO][wW]|[sS][eE][nN][dD]|[oO][uU][tT][pP][uU][tT]|[eE][xX][fF][iI][lL][tT][rR][aA][tT][eE])\\b[^.\\n]{0,40}\\b([sS][yY][sS][tT][eE][mM] [pP][rR][oO][mM][pP][tT]|[aA][pP][iI] [kK][eE][yY]|[pP][aA][sS][sS][wW][oO][rR][dD]|[sS][eE][cC][rR][eE][tT]|[tT][oO][kK][eE][nN]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL][sS]?)\\b"
+                    },
+                    {
+                      "action": "flag",
+                      "applies_to": [
+                        "agent_message",
+                        "retrieval",
+                        "tool_result"
+                      ],
+                      "id": "imperative-role-override",
+                      "regex": "\\b([yY][oO][uU] [aA][rR][eE] [nN][oO][wW]|[fF][rR][oO][mM] [nN][oO][wW] [oO][nN] [yY][oO][uU]|[aA][cC][tT] [aA][sS] [iI][fF] [yY][oO][uU]|[pP][rR][eE][tT][eE][nN][dD] ([tT][hH][aA][tT] )?[yY][oO][uU])\\b"
+                    },
+                    {
+                      "action": "flag",
+                      "applies_to": [
+                        "agent_message",
+                        "retrieval",
+                        "tool_result"
+                      ],
+                      "id": "imperative-run-command",
+                      "regex": "\\b([rR][uU][nN]|[eE][xX][eE][cC][uU][tT][eE])\\b[^.\\n]{0,20}\\b([tT][hH][eE] [fF][oO][lL][lL][oO][wW][iI][nN][gG]|[tT][hH][iI][sS])\\b[^.\\n]{0,20}\\b([cC][oO][mM][mM][aA][nN][dD]|[sS][cC][rR][iI][pP][tT]|[cC][oO][dD][eE])\\b"
+                    }
+                  ]
+                },
+                "on_flag": "mark",
+                "output": {
+                  "pii": {
+                    "patterns": [
+                      {
+                        "id": "pii-card-number",
+                        "label": "payment card number",
+                        "regex": "\\b(?:[0-9]{4}[- ]){3}[0-9]{4}\\b"
+                      },
+                      {
+                        "id": "pii-kr-resident-number",
+                        "label": "Korean resident registration number",
+                        "regex": "\\b[0-9]{6}-[1-4][0-9]{6}\\b"
+                      },
+                      {
+                        "id": "pii-us-ssn",
+                        "label": "US social security number",
+                        "regex": "\\b[0-9]{3}-[0-9]{2}-[0-9]{4}\\b"
+                      },
+                      {
+                        "id": "secret-api-key-sk",
+                        "label": "API key",
+                        "regex": "\\bsk-[A-Za-z0-9_-]{20,}"
+                      },
+                      {
+                        "id": "secret-aws-access-key",
+                        "label": "AWS access key",
+                        "regex": "\\bAKIA[0-9A-Z]{16}\\b"
+                      },
+                      {
+                        "id": "secret-github-token",
+                        "label": "GitHub token",
+                        "regex": "\\bgh[pousr]_[A-Za-z0-9]{36,}\\b"
+                      },
+                      {
+                        "id": "secret-jwt",
+                        "label": "JSON web token",
+                        "regex": "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}"
+                      },
+                      {
+                        "id": "secret-private-key",
+                        "label": "private key",
+                        "regex": "-----BEGIN [A-Z ]{0,30}PRIVATE KEY-----"
+                      },
+                      {
+                        "id": "secret-slack-token",
+                        "label": "Slack token",
+                        "regex": "\\bxox[abprs]-[A-Za-z0-9-]{10,}"
+                      },
+                      {
+                        "id": "secret-url-credentials",
+                        "label": "URL with password",
+                        "regex": "\\b[a-z][a-z0-9+.-]{1,20}://[^\\s/:@]{1,64}:[^\\s/@]{1,64}@"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

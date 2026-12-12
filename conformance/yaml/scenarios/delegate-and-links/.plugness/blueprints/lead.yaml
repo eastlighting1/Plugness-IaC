@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../schema/blueprint.schema.json
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: lead
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  handle: lead@main
+  # from: independent-fixture:1:1
+  instructions: Perform the assigned task.
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    - Read
+    # from: independent-fixture:1:1
+    - Write
+  # from: independent-fixture:1:1
+  shield: []
+  # from: independent-fixture:1:1
+  delegate:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      task_types:
+        # from: independent-fixture:1:1
+        - fix
+      # from: independent-fixture:1:1
+      to: coder
+      # from: independent-fixture:1:1
+      tools:
+        # from: independent-fixture:1:1
+        - Read
+        # from: independent-fixture:1:1
+        - Write
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      to: reviewer
+      # from: independent-fixture:1:1
+      tools:
+        # from: independent-fixture:1:1
+        - Read
+  # from: independent-fixture:1:1
+  links:
+    # from: independent-fixture:1:1
+    allow:
+      # from: independent-fixture:1:1
+      -
+        # from: independent-fixture:1:1
+        to: coder
+    # from: independent-fixture:1:1
+    max_depth: 2
+  # from: independent-fixture:1:1
+  domains:
+    # from: independent-fixture:1:1
+    - main

@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: offline-worker
+spec:
+  use: [plugness:pack/code-worker@1]
+  tools: [Bash, Read, Write]
+  instructions: |
+    Work on the project without network access.

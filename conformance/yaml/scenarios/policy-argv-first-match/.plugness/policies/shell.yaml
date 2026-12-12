@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../schema/policy.schema.json
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: shell
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  rules:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: r1
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        argv:
+          # from: independent-fixture:1:1
+          - git
+          # from: independent-fixture:1:1
+          - status
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: r2
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        argv:
+          # from: independent-fixture:1:1
+          - git
+          # from: independent-fixture:1:1
+          - push
+          # from: independent-fixture:1:1
+          - "**"
+      decide: ask
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: r3
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        argv:
+          # from: independent-fixture:1:1
+          - git
+          # from: independent-fixture:1:1
+          - "**"
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: r4
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        argv:
+          # from: independent-fixture:1:1
+          - ls
+          # from: independent-fixture:1:1
+          - "*"
+      decide: allow

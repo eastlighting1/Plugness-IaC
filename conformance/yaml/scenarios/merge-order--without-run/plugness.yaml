@@ -1,0 +1,17 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/starter@1"
+    ],
+    "classes": {
+      "standard": {
+        "max_turns": 60
+      }
+    }
+  }
+}

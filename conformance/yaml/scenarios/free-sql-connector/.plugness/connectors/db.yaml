@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../schema/connector.schema.json
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: db
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  type: sql
+  # from: independent-fixture:1:1
+  driver: sqlite
+  # from: independent-fixture:1:1
+  target: secret://db
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      name: free_input
+      description: Unsafe argument name
+      # from: independent-fixture:1:1
+      input:
+        # from: independent-fixture:1:1
+        properties:
+          # from: independent-fixture:1:1
+          sql:
+            # from: independent-fixture:1:1
+            type: string
+        # from: independent-fixture:1:1
+        type: object
+      # from: independent-fixture:1:1
+      query: select 1
+      # from: independent-fixture:1:1
+      returns:
+        # from: independent-fixture:1:1
+        - value
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      name: free_template
+      description: Unsafe identifier interpolation
+      # from: independent-fixture:1:1
+      input:
+        # from: independent-fixture:1:1
+        properties:
+          # from: independent-fixture:1:1
+          table:
+            # from: independent-fixture:1:1
+            type: string
+        # from: independent-fixture:1:1
+        type: object
+      # from: independent-fixture:1:1
+      query: select * from {{table}}
+      # from: independent-fixture:1:1
+      returns:
+        # from: independent-fixture:1:1
+        - value

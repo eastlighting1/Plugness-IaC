@@ -1,0 +1,987 @@
+{
+  "$defs": {},
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "plugness/v1alpha1"
+    },
+    "kind": {
+      "const": "Routes"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "hub": {
+          "additionalProperties": false,
+          "properties": {
+            "max_payload_bytes": {
+              "default": 65536,
+              "maximum": 16777216,
+              "minimum": 1,
+              "type": "integer",
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            },
+            "queue_limit": {
+              "default": 1000,
+              "maximum": 1000000,
+              "minimum": 1,
+              "type": "integer",
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            },
+            "routes": {
+              "oneOf": [
+                {
+                  "default": [],
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "cross_domain": {
+                        "default": false,
+                        "type": "boolean",
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free"
+                      },
+                      "from": {
+                        "pattern": "^([a-z0-9][a-z0-9-]{0,63}|\\*)@([a-z0-9][a-z0-9-]{0,63}|\\*)$",
+                        "type": "string",
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free",
+                        "x-plugness-type": "HandlePattern"
+                      },
+                      "id": {
+                        "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free",
+                        "x-plugness-type": "RuleId"
+                      },
+                      "to": {
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}@[a-z0-9][a-z0-9-]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free",
+                        "x-plugness-type": "Handle"
+                      },
+                      "types": {
+                        "oneOf": [
+                          {
+                            "default": [
+                              "assign",
+                              "amend",
+                              "question",
+                              "progress",
+                              "submit",
+                              "cancel"
+                            ],
+                            "items": {
+                              "enum": [
+                                "assign",
+                                "amend",
+                                "question",
+                                "progress",
+                                "submit",
+                                "cancel"
+                              ],
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            },
+                            "minItems": 0,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P3",
+                            "x-plugness-collection": "set",
+                            "x-plugness-mutability": "free"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "default": [
+                                  "assign",
+                                  "amend",
+                                  "question",
+                                  "progress",
+                                  "submit",
+                                  "cancel"
+                                ],
+                                "items": {
+                                  "enum": [
+                                    "assign",
+                                    "amend",
+                                    "question",
+                                    "progress",
+                                    "submit",
+                                    "cancel"
+                                  ],
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              },
+                              "$prepend": {
+                                "default": [
+                                  "assign",
+                                  "amend",
+                                  "question",
+                                  "progress",
+                                  "submit",
+                                  "cancel"
+                                ],
+                                "items": {
+                                  "enum": [
+                                    "assign",
+                                    "amend",
+                                    "question",
+                                    "progress",
+                                    "submit",
+                                    "cancel"
+                                  ],
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "from",
+                      "to"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 1024,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P3",
+                  "x-plugness-mutability": "free",
+                  "x-plugness-unique-key": "id"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "cross_domain": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free"
+                          },
+                          "from": {
+                            "pattern": "^([a-z0-9][a-z0-9-]{0,63}|\\*)@([a-z0-9][a-z0-9-]{0,63}|\\*)$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "HandlePattern"
+                          },
+                          "id": {
+                            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "RuleId"
+                          },
+                          "to": {
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}@[a-z0-9][a-z0-9-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "Handle"
+                          },
+                          "types": {
+                            "oneOf": [
+                              {
+                                "default": [
+                                  "assign",
+                                  "amend",
+                                  "question",
+                                  "progress",
+                                  "submit",
+                                  "cancel"
+                                ],
+                                "items": {
+                                  "enum": [
+                                    "assign",
+                                    "amend",
+                                    "question",
+                                    "progress",
+                                    "submit",
+                                    "cancel"
+                                  ],
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "default": [
+                                      "assign",
+                                      "amend",
+                                      "question",
+                                      "progress",
+                                      "submit",
+                                      "cancel"
+                                    ],
+                                    "items": {
+                                      "enum": [
+                                        "assign",
+                                        "amend",
+                                        "question",
+                                        "progress",
+                                        "submit",
+                                        "cancel"
+                                      ],
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  },
+                                  "$prepend": {
+                                    "default": [
+                                      "assign",
+                                      "amend",
+                                      "question",
+                                      "progress",
+                                      "submit",
+                                      "cancel"
+                                    ],
+                                    "items": {
+                                      "enum": [
+                                        "assign",
+                                        "amend",
+                                        "question",
+                                        "progress",
+                                        "submit",
+                                        "cancel"
+                                      ],
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "from",
+                          "to"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 1024,
+                      "minItems": 0,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P3",
+                      "x-plugness-mutability": "free",
+                      "x-plugness-unique-key": "id"
+                    },
+                    "$prepend": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "cross_domain": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free"
+                          },
+                          "from": {
+                            "pattern": "^([a-z0-9][a-z0-9-]{0,63}|\\*)@([a-z0-9][a-z0-9-]{0,63}|\\*)$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "HandlePattern"
+                          },
+                          "id": {
+                            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "RuleId"
+                          },
+                          "to": {
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}@[a-z0-9][a-z0-9-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "Handle"
+                          },
+                          "types": {
+                            "oneOf": [
+                              {
+                                "default": [
+                                  "assign",
+                                  "amend",
+                                  "question",
+                                  "progress",
+                                  "submit",
+                                  "cancel"
+                                ],
+                                "items": {
+                                  "enum": [
+                                    "assign",
+                                    "amend",
+                                    "question",
+                                    "progress",
+                                    "submit",
+                                    "cancel"
+                                  ],
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "default": [
+                                      "assign",
+                                      "amend",
+                                      "question",
+                                      "progress",
+                                      "submit",
+                                      "cancel"
+                                    ],
+                                    "items": {
+                                      "enum": [
+                                        "assign",
+                                        "amend",
+                                        "question",
+                                        "progress",
+                                        "submit",
+                                        "cancel"
+                                      ],
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  },
+                                  "$prepend": {
+                                    "default": [
+                                      "assign",
+                                      "amend",
+                                      "question",
+                                      "progress",
+                                      "submit",
+                                      "cancel"
+                                    ],
+                                    "items": {
+                                      "enum": [
+                                        "assign",
+                                        "amend",
+                                        "question",
+                                        "progress",
+                                        "submit",
+                                        "cancel"
+                                      ],
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "from",
+                          "to"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 1024,
+                      "minItems": 0,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P3",
+                      "x-plugness-mutability": "free",
+                      "x-plugness-unique-key": "id"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P3",
+          "x-plugness-mutability": "free"
+        },
+        "intent": {
+          "additionalProperties": false,
+          "properties": {
+            "classify": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "else": {
+                    "not": {
+                      "required": [
+                        "choices"
+                      ]
+                    }
+                  },
+                  "if": {
+                    "properties": {
+                      "enabled": {
+                        "const": true,
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "enabled"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "choices"
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "choices": {
+                  "oneOf": [
+                    {
+                      "items": {
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "Name"
+                      },
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P3",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "free"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "properties": {
+                        "$append": {
+                          "items": {
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "Name"
+                          },
+                          "minItems": 1,
+                          "type": "array",
+                          "uniqueItems": true,
+                          "x-plugness-apply": "P3",
+                          "x-plugness-collection": "set",
+                          "x-plugness-mutability": "free"
+                        },
+                        "$prepend": {
+                          "items": {
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "Name"
+                          },
+                          "minItems": 1,
+                          "type": "array",
+                          "uniqueItems": true,
+                          "x-plugness-apply": "P3",
+                          "x-plugness-collection": "set",
+                          "x-plugness-mutability": "free"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "x-plugness-apply": "P3",
+                  "x-plugness-mutability": "free"
+                },
+                "class": {
+                  "default": "standard",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P3",
+                  "x-plugness-mutability": "free",
+                  "x-plugness-type": "Name"
+                },
+                "enabled": {
+                  "default": false,
+                  "type": "boolean",
+                  "x-plugness-apply": "P3",
+                  "x-plugness-mutability": "free"
+                }
+              },
+              "type": "object",
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            },
+            "keywords": {
+              "oneOf": [
+                {
+                  "default": [],
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "any": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "maxLength": 128,
+                              "minLength": 1,
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            },
+                            "maxItems": 64,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P3",
+                            "x-plugness-collection": "set",
+                            "x-plugness-mutability": "free"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free"
+                      },
+                      "blueprint": {
+                        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free",
+                        "x-plugness-type": "Name"
+                      },
+                      "id": {
+                        "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P3",
+                        "x-plugness-mutability": "free",
+                        "x-plugness-type": "RuleId"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "any",
+                      "blueprint"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 512,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P3",
+                  "x-plugness-mutability": "free",
+                  "x-plugness-unique-key": "id"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "any": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "maxLength": 128,
+                                      "minLength": 1,
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "maxLength": 128,
+                                      "minLength": 1,
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free"
+                          },
+                          "blueprint": {
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "Name"
+                          },
+                          "id": {
+                            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "RuleId"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "any",
+                          "blueprint"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 512,
+                      "minItems": 0,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P3",
+                      "x-plugness-mutability": "free",
+                      "x-plugness-unique-key": "id"
+                    },
+                    "$prepend": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "any": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "maxLength": 128,
+                                  "minLength": 1,
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P3",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "free"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "maxLength": 128,
+                                      "minLength": 1,
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "maxLength": 128,
+                                      "minLength": 1,
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P3",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "free"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free"
+                          },
+                          "blueprint": {
+                            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "Name"
+                          },
+                          "id": {
+                            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P3",
+                            "x-plugness-mutability": "free",
+                            "x-plugness-type": "RuleId"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "any",
+                          "blueprint"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 512,
+                      "minItems": 0,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P3",
+                      "x-plugness-mutability": "free",
+                      "x-plugness-unique-key": "id"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            },
+            "on_no_match": {
+              "default": "human_review",
+              "enum": [
+                "human_review",
+                "reject"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            },
+            "task_types": {
+              "additionalProperties": false,
+              "default": {},
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P3",
+                  "x-plugness-mutability": "free",
+                  "x-plugness-type": "Name"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                "type": "string",
+                "x-plugness-type": "TaskType"
+              },
+              "type": "object",
+              "x-plugness-apply": "P3",
+              "x-plugness-mutability": "free"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P3",
+          "x-plugness-mutability": "free"
+        }
+      },
+      "title": "Routes spec",
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

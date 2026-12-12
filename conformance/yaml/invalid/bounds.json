@@ -1,0 +1,8 @@
+[
+ {"recipe":"long-scalar","expected":{"code":"PLG-2006","file":"long-scalar.yaml","line":1,"column":1}},
+ {"recipe":"long-key","expected":{"code":"PLG-2006","file":"long-key.yaml","line":1,"column":1}},
+ {"recipe":"long-file","expected":{"code":"PLG-2006","file":"long-file.yaml","line":1,"column":1}},
+ {"recipe":"invalid-utf8","expected":{"code":"PLG-2007","file":"invalid-utf8.yaml","line":1,"column":1}},
+ {"recipe":"control","expected":{"code":"PLG-2007","file":"control.yaml","line":1,"column":1}},
+ {"recipe":"utf16","expected":{"code":"PLG-2007","file":"utf16.yaml","line":1,"column":1}}
+]

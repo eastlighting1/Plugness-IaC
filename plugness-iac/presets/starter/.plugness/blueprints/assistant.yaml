@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: assistant
+spec:
+  use: [plugness:pack/readonly@1]
+  tools: [Read]
+  instructions: |
+    Read the project and help answer the task.

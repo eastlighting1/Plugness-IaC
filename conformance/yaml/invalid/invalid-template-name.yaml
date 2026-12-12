@@ -1,0 +1,1 @@
+{"apiVersion":"plugness/v1alpha1","kind":"Brief","metadata":{"name":"item"},"spec":{"template":"{{x.y}}"}}

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schema/brief.schema.json
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: task-template
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  optional:
+    # from: independent-fixture:1:1
+    - hint
+  # from: independent-fixture:1:1
+  template: |
+    Goal: {{goal}}
+    {{#if hint}}Hint: {{hint}}{{/if}}

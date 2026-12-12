@@ -1,0 +1,37 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/starter@1"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "instructions": "Perform the task.", "check": "acceptance",
+    "use": [
+      "plugness:pack/readonly@1"
+    ]
+  }
+}
+
+---
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata: {name: template}
+spec: {template: "{{goal}} {{base_commit}}", types: {done_criteria: list}}
+---
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata: {name: acceptance}
+spec: {schema: {type: object, required: [ok], properties: {ok: {const: true}}}, auto_accept: true}

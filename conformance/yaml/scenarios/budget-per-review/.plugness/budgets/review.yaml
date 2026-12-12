@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../schema/budget.schema.json
+apiVersion: plugness/v1alpha1
+kind: Budget
+metadata:
+  name: review
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  limits:
+    # from: independent-fixture:1:1
+    session_usd: "2"
+    # from: independent-fixture:1:1
+    task_usd: "5"
+    # from: independent-fixture:1:1
+    domain_usd: "50"
+    # from: independent-fixture:1:1
+    day_usd: "100"
+  # from: independent-fixture:1:1
+  pricing:
+    # from: independent-fixture:1:1
+    models:
+      # from: independent-fixture:1:1
+      m-mid:
+        # from: independent-fixture:1:1
+        input_per_mtok: "3"
+        # from: independent-fixture:1:1
+        output_per_mtok: "15"
+    # from: independent-fixture:1:1
+    version: p1
+  # from: independent-fixture:1:1
+  on_exhausted: waiting

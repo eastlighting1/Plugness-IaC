@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema/knowledge.schema.json
+apiVersion: plugness/v1alpha1
+kind: Knowledge
+metadata:
+  name: docs
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  sources:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      id: docs
+      # from: independent-fixture:1:1
+      paths:
+        # from: independent-fixture:1:1
+        - docs/**/*.md

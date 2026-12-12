@@ -1,0 +1,297 @@
+# yaml-language-server: $schema=../schema/policy.schema.json
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: coder-policy
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  rules:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: z-priority_bash
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: z-priority
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: z-priority_read
+      # from: independent-fixture:1:1
+      tool: Read
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: z-priority
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: z-priority_sendemail
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: z-priority
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: d-individual
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: d-individual
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: f-iri
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: f-iri
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: e-subclass_sendemail
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: e-subclass
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: a-deny_bash
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: a-deny
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: a-deny_read
+      # from: independent-fixture:1:1
+      tool: Read
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: a-deny
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: a-deny_sendemail
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: a-deny
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: b-ask_bash
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: b-ask
+      decide: ask
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: b-ask_read
+      # from: independent-fixture:1:1
+      tool: Read
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: b-ask
+      decide: ask
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: b-ask_sendemail
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: b-ask
+      decide: ask
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: c-allow_bash
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: c-allow
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: c-allow_read
+      # from: independent-fixture:1:1
+      tool: Read
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: c-allow
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: c-allow_sendemail
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: c-allow
+      decide: allow
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: g-late_bash
+      # from: independent-fixture:1:1
+      tool: Bash
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: g-late
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: g-late_read
+      # from: independent-fixture:1:1
+      tool: Read
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: g-late
+      decide: deny
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: g-late_sendemail
+      # from: independent-fixture:1:1
+      tool: SendEmail
+      # from: independent-fixture:1:1
+      match:
+        # from: independent-fixture:1:1
+        arg:
+          # from: independent-fixture:1:1
+          pointer: /kind
+          # from: independent-fixture:1:1
+          equals: g-late
+      decide: deny

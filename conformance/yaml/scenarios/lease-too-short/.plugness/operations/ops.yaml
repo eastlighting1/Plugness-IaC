@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema/operations.schema.json
+apiVersion: plugness/v1alpha1
+kind: Operations
+metadata:
+  name: ops
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  dispatch:
+    # from: independent-fixture:1:1
+    lease: 2m
+    # from: independent-fixture:1:1
+    heartbeat: 1m

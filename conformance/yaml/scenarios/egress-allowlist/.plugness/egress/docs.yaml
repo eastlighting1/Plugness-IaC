@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema/egress.schema.json
+apiVersion: plugness/v1alpha1
+kind: Egress
+metadata:
+  name: docs
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  allow:
+    # from: independent-fixture:1:1
+    - "*.pypi.org"
+    # from: independent-fixture:1:1
+    - docs.example.com
+  # from: independent-fixture:1:1
+  ports:
+    # from: independent-fixture:1:1
+    - 443
+  # from: independent-fixture:1:1
+  max_response_bytes: 1048576
+  # from: independent-fixture:1:1
+  requires: L2

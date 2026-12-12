@@ -1,0 +1,1344 @@
+# yaml-language-server: $schema=.plugness/schema/project.schema.json
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata:
+  name: minimal
+# from: independent-fixture:1:1
+spec:
+  include: ["extension-declarations/ext-rule.yaml", "extension-declarations/ext-connector.yaml", "extension-declarations/ext-check.yaml", "extension-declarations/ext-scanner.yaml", "extension-declarations/ext-classifier.yaml", "extension-declarations/ext-backend.yaml"]
+  # from: independent-fixture:1:1
+  domains:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      id: main
+      # from: independent-fixture:1:1
+      paths:
+        # from: independent-fixture:1:1
+        - .
+  # from: independent-fixture:1:1
+  default_domain: main
+  # from: independent-fixture:1:1
+  classes:
+    # from: independent-fixture:1:1
+    deep:
+      # from: independent-fixture:1:1
+      model: opus
+      # from: independent-fixture:1:1
+      effort: high
+      # from: independent-fixture:1:1
+      max_turns: 80
+    # from: independent-fixture:1:1
+    fast:
+      # from: independent-fixture:1:1
+      model: haiku
+      # from: independent-fixture:1:1
+      effort: low
+      # from: independent-fixture:1:1
+      max_turns: 20
+    # from: independent-fixture:1:1
+    standard:
+      # from: independent-fixture:1:1
+      model: sonnet
+      # from: independent-fixture:1:1
+      effort: medium
+      # from: independent-fixture:1:1
+      max_turns: 40
+  # from: independent-fixture:1:1
+  backends:
+    # from: independent-fixture:1:1
+    index:
+      # from: independent-fixture:1:1
+      extension: ext-backend
+  # from: independent-fixture:1:1
+  requires:
+    # from: independent-fixture:1:1
+    egress: L1
+  # from: independent-fixture:1:1
+  limits:
+    # from: independent-fixture:1:1
+    deny_rules:
+      # from: independent-fixture:1:1
+      -
+        # from: independent-fixture:1:1
+        decide: deny
+        # from: independent-fixture:1:1
+        id: operator-deny-bash
+        # from: independent-fixture:1:1
+        match:
+          # from: independent-fixture:1:1
+          any:
+            # from: independent-fixture:1:1
+            -
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+        # from: independent-fixture:1:1
+        reason: Operator commands of plugness are not available to an agent shell.
+        # from: independent-fixture:1:1
+        tool: Bash
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        decide: deny
+        # from: independent-fixture:1:1
+        id: operator-deny-bash-task-accept
+        # from: independent-fixture:1:1
+        match:
+          # from: independent-fixture:1:1
+          any:
+            # from: independent-fixture:1:1
+            -
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - "--json"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+        # from: independent-fixture:1:1
+        reason: Operator commands of plugness are not available to an agent shell.
+        # from: independent-fixture:1:1
+        tool: Bash
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        decide: deny
+        # from: independent-fixture:1:1
+        id: operator-deny-powershell
+        # from: independent-fixture:1:1
+        match:
+          # from: independent-fixture:1:1
+          any:
+            # from: independent-fixture:1:1
+            -
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+        # from: independent-fixture:1:1
+        reason: Operator commands of plugness are not available to an agent shell.
+        # from: independent-fixture:1:1
+        tool: PowerShell
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        decide: deny
+        # from: independent-fixture:1:1
+        id: operator-deny-powershell-task-accept
+        # from: independent-fixture:1:1
+        match:
+          # from: independent-fixture:1:1
+          any:
+            # from: independent-fixture:1:1
+            -
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - "--json"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+        # from: independent-fixture:1:1
+        reason: Operator commands of plugness are not available to an agent shell.
+        # from: independent-fixture:1:1
+        tool: PowerShell
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        decide: deny
+        # from: independent-fixture:1:1
+        id: operator-deny-cmd
+        # from: independent-fixture:1:1
+        match:
+          # from: independent-fixture:1:1
+          any:
+            # from: independent-fixture:1:1
+            -
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - approve
+                    # from: independent-fixture:1:1
+                    - deny
+                    # from: independent-fixture:1:1
+                    - live
+                    # from: independent-fixture:1:1
+                    - control
+                    # from: independent-fixture:1:1
+                    - apply
+                    # from: independent-fixture:1:1
+                    - serve
+                # from: independent-fixture:1:1
+                - "**"
+        # from: independent-fixture:1:1
+        reason: Operator commands of plugness are not available to an agent shell.
+        # from: independent-fixture:1:1
+        tool: cmd
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        decide: deny
+        # from: independent-fixture:1:1
+        id: operator-deny-cmd-task-accept
+        # from: independent-fixture:1:1
+        match:
+          # from: independent-fixture:1:1
+          any:
+            # from: independent-fixture:1:1
+            -
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                # from: independent-fixture:1:1
+                - "--json"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - "--json"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+            -
+              # from: independent-fixture:1:1
+              # from: independent-fixture:1:1
+              argv:
+                # from: independent-fixture:1:1
+                -
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - plugness
+                    # from: independent-fixture:1:1
+                    - plugness.exe
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                -
+                  # from: independent-fixture:1:1
+                  # from: independent-fixture:1:1
+                  any:
+                    # from: independent-fixture:1:1
+                    - "--root"
+                    # from: independent-fixture:1:1
+                    - "--domain"
+                # from: independent-fixture:1:1
+                - "*"
+                # from: independent-fixture:1:1
+                - task
+                # from: independent-fixture:1:1
+                - accept
+                # from: independent-fixture:1:1
+                - "**"
+        # from: independent-fixture:1:1
+        reason: Operator commands of plugness are not available to an agent shell.
+        # from: independent-fixture:1:1
+        tool: cmd

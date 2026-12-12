@@ -1,0 +1,29 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/starter@1"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "instructions": "Perform the task.",
+    "use": [
+      "plugness:pack/net-closed@1"
+    ],
+    "tools": [
+      "Read"
+    ]
+  }
+}

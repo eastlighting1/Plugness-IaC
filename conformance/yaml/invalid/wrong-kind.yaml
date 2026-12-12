@@ -1,0 +1,3 @@
+{"apiVersion":"plugness/v1alpha1","kind":"Blueprint","metadata":{"name":"caller"},"spec":{"instructions":"Task","tools":["Read"],"check":"policy-target"}}
+---
+{"apiVersion":"plugness/v1alpha1","kind":"Policy","metadata":{"name":"policy-target"},"spec":{"rules":[{"id":"allow-read","tool":"Read","decide":"allow"}]}}

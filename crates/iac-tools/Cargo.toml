@@ -1,0 +1,15 @@
+[package]
+name = "iac-tools"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+iac-model = { version = "0.1.0", path = "../iac-model" }
+iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
+serde_json = "1.0"
+plugness-ir = { version = "0.1.0", path = "../plugness-ir" }
+
+[lints]
+workspace = true

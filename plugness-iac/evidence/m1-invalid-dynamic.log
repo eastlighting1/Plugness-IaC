@@ -1,0 +1,21 @@
+   Compiling iac-rules v0.1.0 (C:\Users\user\OneDrive\문서\ChatGPT\Plugness\Implement\plugness-iac\crates\iac-rules)
+    Finished `test` profile [unoptimized] target(s) in 0.83s
+     Running tests\m1_conformance.rs (Implement\plugness-iac\target\debug\deps\m1_conformance-dd05a5039701df0c.exe)
+
+running 2 tests
+test yf_tst_02_annex_f_independent_semantic_oracles ... ok
+test yf_tst_02_first_three_shared_scenarios_match_reviewed_ir ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+     Running tests\m1_invalid_dynamic.rs (Implement\plugness-iac\target\debug\deps\m1_invalid_dynamic-1b3f442e5ce3185c.exe)
+
+running 5 tests
+test yf_tst_04_pure_catalog_cycle_and_shape_wire_corpus ... ok
+test yf_tst_04_three_parser_limit_and_encoding_cases ... ok
+test yf_tst_04_dynamic_link_escape_has_exact_diagnostic_tuple ... ok
+test yf_tst_04_dynamic_loader_invalid_corpus ... ok
+test yf_tst_04_dynamic_pack_and_shape_corpus ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

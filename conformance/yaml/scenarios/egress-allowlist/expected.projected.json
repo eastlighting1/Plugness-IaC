@@ -1,0 +1,70 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "reader",
+    "spec": {
+      "egress": "docs",
+      "fence": {
+        "net": "egress"
+      },
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "web": "on",
+      "shield": []
+    }
+  },
+  {
+    "kind": "Egress",
+    "name": "docs",
+    "spec": {
+      "allow": [
+        "*.pypi.org",
+        "docs.example.com"
+      ],
+      "max_response_bytes": 1048576,
+      "ports": [
+        443
+      ],
+      "requires": "L2"
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ],
+      "limits": {
+        "net": {
+          "allow": [
+            "*.example.com",
+            "*.pypi.org"
+          ]
+        }
+      }
+    }
+  }
+]

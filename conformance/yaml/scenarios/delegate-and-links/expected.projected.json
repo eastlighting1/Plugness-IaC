@@ -1,0 +1,104 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "coder",
+    "spec": {
+      "domains": [
+        "main"
+      ],
+      "handle": "coder@main",
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Blueprint",
+    "name": "lead",
+    "spec": {
+      "delegate": [
+        {
+          "task_types": [
+            "fix"
+          ],
+          "to": "coder",
+          "tools": [
+            "Read",
+            "Write"
+          ]
+        },
+        {
+          "to": "reviewer",
+          "tools": [
+            "Read"
+          ]
+        }
+      ],
+      "domains": [
+        "main"
+      ],
+      "handle": "lead@main",
+      "instructions": "Perform the assigned task.",
+      "links": {
+        "allow": [
+          {
+            "to": "coder"
+          }
+        ],
+        "max_depth": 2
+      },
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Blueprint",
+    "name": "reviewer",
+    "spec": {
+      "domains": [
+        "main"
+      ],
+      "handle": "reviewer@main",
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,19 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: code-worker-policy
+  description: Read tools, repository query commands, writes inside the Workcell.
+spec:
+  rules:
+    - {id: read-anything, tool: Read, decide: allow}
+    - {id: git-readonly-bash, tool: Bash, match: {argv: [git, {any: [status, diff, log]}, "**"]}, decide: allow}
+    - {id: write-in-workcell, tool: Write, match: {path: {within: workcell}}, decide: allow}
+---
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: code-worker-shell-ask
+  description: Every other shell command goes to a human. List this Policy after any Policy that allows more shell commands.
+spec:
+  rules:
+    - {id: ask-bash, tool: Bash, decide: ask, reason: "Shell commands other than repository queries need a human approval."}

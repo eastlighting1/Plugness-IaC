@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "worker",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "policy": [
+        "wild"
+      ],
+      "tools": [
+        "Bash",
+        "mcp__*"
+      ],
+      "shield": [],
+      "fence": {
+        "shell": "on"
+      }
+    }
+  },
+  {
+    "kind": "Policy",
+    "name": "wild",
+    "spec": {
+      "rules": [
+        {
+          "decide": "allow",
+          "id": "wild",
+          "tool": "Read*"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

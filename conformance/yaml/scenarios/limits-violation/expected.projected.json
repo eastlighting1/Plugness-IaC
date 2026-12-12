@@ -1,0 +1,94 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "unbudgeted",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Blueprint",
+    "name": "worker",
+    "spec": {
+      "budget": "large",
+      "class": "deep",
+      "egress": "external",
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Budget",
+    "name": "large",
+    "spec": {
+      "limits": {
+        "session_usd": "20"
+      },
+      "pricing": {
+        "models": {
+          "m-mid": {
+            "input_per_mtok": "3",
+            "output_per_mtok": "15"
+          }
+        },
+        "version": "p1"
+      }
+    }
+  },
+  {
+    "kind": "Egress",
+    "name": "external",
+    "spec": {
+      "allow": [
+        "api.other.org"
+      ]
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ],
+      "limits": {
+        "budget": {
+          "session_usd": "10"
+        },
+        "max_turns": 50,
+        "net": {
+          "allow": [
+            "*.example.com"
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: reviewer}
+spec:
+  instructions: Review without editing files.
+  tools: [Read, Grep, Glob]
+  fence: {fs: read_only, net: off, shell: off}
+  check: findings

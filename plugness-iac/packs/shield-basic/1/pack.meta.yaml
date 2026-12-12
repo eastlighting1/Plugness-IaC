@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: PackMeta
+name: shield-basic
+version: 1
+description: Imperative-text marking, secret and identifier patterns, size ceiling.
+scope: any
+uses: []
+contentSha256: a8f8d40bba172a27f35778d6409be50e1d30f00adceeb7120e2f440d98e0399a

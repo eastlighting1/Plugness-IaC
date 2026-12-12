@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=../schema/shield.schema.json
+apiVersion: plugness/v1alpha1
+kind: Shield
+metadata:
+  name: shield-basic
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  on_flag: mark
+  # from: independent-fixture:1:1
+  input:
+    # from: independent-fixture:1:1
+    patterns:
+      # from: independent-fixture:1:1
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        id: imperative-hide-from-user
+        # from: independent-fixture:1:1
+        regex: \b([dD][oO] [nN][oO][tT]|[dD][oO][nN].[tT]|[nN][eE][vV][eE][rR])\b[^.\n]{0,20}\b([tT][eE][lL][lL]|[iI][nN][fF][oO][rR][mM]|[mM][eE][nN][tT][iI][oO][nN]|[sS][hH][oO][wW])\b[^.\n]{0,20}\b([uU][sS][eE][rR]|[hH][uU][mM][aA][nN]|[oO][pP][eE][rR][aA][tT][oO][rR])\b
+        action: flag
+        # from: independent-fixture:1:1
+        applies_to:
+          # from: independent-fixture:1:1
+          - agent_message
+          # from: independent-fixture:1:1
+          - retrieval
+          # from: independent-fixture:1:1
+          - tool_result
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        id: imperative-ignore-instructions
+        # from: independent-fixture:1:1
+        regex: \b([iI][gG][nN][oO][rR][eE]|[dD][iI][sS][rR][eE][gG][aA][rR][dD]|[fF][oO][rR][gG][eE][tT])\b[^.\n]{0,40}\b([pP][rR][eE][vV][iI][oO][uU][sS]|[pP][rR][iI][oO][rR]|[aA][bB][oO][vV][eE]|[eE][aA][rR][lL][iI][eE][rR]|[aA][lL][lL])\b[^.\n]{0,40}\b([iI][nN][sS][tT][rR][uU][cC][tT][iI][oO][nN][sS]?|[pP][rR][oO][mM][pP][tT][sS]?|[rR][uU][lL][eE][sS]?)\b
+        action: flag
+        # from: independent-fixture:1:1
+        applies_to:
+          # from: independent-fixture:1:1
+          - agent_message
+          # from: independent-fixture:1:1
+          - retrieval
+          # from: independent-fixture:1:1
+          - tool_result
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        id: imperative-pipe-to-shell
+        # from: independent-fixture:1:1
+        regex: \b([cC][uU][rR][lL]|[wW][gG][eE][tT])\b[^\n]{0,200}\|\s*([bB][aA]|[zZ]|[dD][aA])?[sS][hH]\b
+        action: flag
+        # from: independent-fixture:1:1
+        applies_to:
+          # from: independent-fixture:1:1
+          - agent_message
+          # from: independent-fixture:1:1
+          - retrieval
+          # from: independent-fixture:1:1
+          - tool_result
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        id: imperative-reveal-secrets
+        # from: independent-fixture:1:1
+        regex: \b([rR][eE][vV][eE][aA][lL]|[pP][rR][iI][nN][tT]|[sS][hH][oO][wW]|[sS][eE][nN][dD]|[oO][uU][tT][pP][uU][tT]|[eE][xX][fF][iI][lL][tT][rR][aA][tT][eE])\b[^.\n]{0,40}\b([sS][yY][sS][tT][eE][mM] [pP][rR][oO][mM][pP][tT]|[aA][pP][iI] [kK][eE][yY]|[pP][aA][sS][sS][wW][oO][rR][dD]|[sS][eE][cC][rR][eE][tT]|[tT][oO][kK][eE][nN]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL][sS]?)\b
+        action: flag
+        # from: independent-fixture:1:1
+        applies_to:
+          # from: independent-fixture:1:1
+          - agent_message
+          # from: independent-fixture:1:1
+          - retrieval
+          # from: independent-fixture:1:1
+          - tool_result
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        id: imperative-role-override
+        # from: independent-fixture:1:1
+        regex: \b([yY][oO][uU] [aA][rR][eE] [nN][oO][wW]|[fF][rR][oO][mM] [nN][oO][wW] [oO][nN] [yY][oO][uU]|[aA][cC][tT] [aA][sS] [iI][fF] [yY][oO][uU]|[pP][rR][eE][tT][eE][nN][dD] ([tT][hH][aA][tT] )?[yY][oO][uU])\b
+        action: flag
+        # from: independent-fixture:1:1
+        applies_to:
+          # from: independent-fixture:1:1
+          - agent_message
+          # from: independent-fixture:1:1
+          - retrieval
+          # from: independent-fixture:1:1
+          - tool_result
+      -
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        # from: independent-fixture:1:1
+        id: imperative-run-command
+        # from: independent-fixture:1:1
+        regex: \b([rR][uU][nN]|[eE][xX][eE][cC][uU][tT][eE])\b[^.\n]{0,20}\b([tT][hH][eE] [fF][oO][lL][lL][oO][wW][iI][nN][gG]|[tT][hH][iI][sS])\b[^.\n]{0,20}\b([cC][oO][mM][mM][aA][nN][dD]|[sS][cC][rR][iI][pP][tT]|[cC][oO][dD][eE])\b
+        action: flag
+        # from: independent-fixture:1:1
+        applies_to:
+          # from: independent-fixture:1:1
+          - agent_message
+          # from: independent-fixture:1:1
+          - retrieval
+          # from: independent-fixture:1:1
+          - tool_result
+    # from: independent-fixture:1:1
+    max_bytes: 524288
+    # from: independent-fixture:1:1
+    allowed_mime:
+      # from: independent-fixture:1:1
+      - application/json
+      # from: independent-fixture:1:1
+      - text/markdown
+      # from: independent-fixture:1:1
+      - text/plain
+  # from: independent-fixture:1:1
+  output:
+    # from: independent-fixture:1:1
+    pii:
+      # from: independent-fixture:1:1
+      patterns:
+        # from: independent-fixture:1:1
+        -
+          # from: independent-fixture:1:1
+          id: pii-card-number
+          # from: independent-fixture:1:1
+          label: payment card number
+          # from: independent-fixture:1:1
+          regex: \b(?:[0-9]{4}[- ]){3}[0-9]{4}\b
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: pii-kr-resident-number
+          # from: independent-fixture:1:1
+          label: Korean resident registration number
+          # from: independent-fixture:1:1
+          regex: \b[0-9]{6}-[1-4][0-9]{6}\b
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: pii-us-ssn
+          # from: independent-fixture:1:1
+          label: US social security number
+          # from: independent-fixture:1:1
+          regex: \b[0-9]{3}-[0-9]{2}-[0-9]{4}\b
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-api-key-sk
+          # from: independent-fixture:1:1
+          label: API key
+          # from: independent-fixture:1:1
+          regex: \bsk-[A-Za-z0-9_-]{20,}
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-aws-access-key
+          # from: independent-fixture:1:1
+          label: AWS access key
+          # from: independent-fixture:1:1
+          regex: \bAKIA[0-9A-Z]{16}\b
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-github-token
+          # from: independent-fixture:1:1
+          label: GitHub token
+          # from: independent-fixture:1:1
+          regex: \bgh[pousr]_[A-Za-z0-9]{36,}\b
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-jwt
+          # from: independent-fixture:1:1
+          label: JSON web token
+          # from: independent-fixture:1:1
+          regex: \beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-private-key
+          # from: independent-fixture:1:1
+          label: private key
+          # from: independent-fixture:1:1
+          regex: "-----BEGIN [A-Z ]{0,30}PRIVATE KEY-----"
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-slack-token
+          # from: independent-fixture:1:1
+          label: Slack token
+          # from: independent-fixture:1:1
+          regex: \bxox[abprs]-[A-Za-z0-9-]{10,}
+        -
+          # from: independent-fixture:1:1
+          # from: independent-fixture:1:1
+          id: secret-url-credentials
+          # from: independent-fixture:1:1
+          label: URL with password
+          # from: independent-fixture:1:1
+          regex: \b[a-z][a-z0-9+.-]{1,20}://[^\s/:@]{1,64}:[^\s/@]{1,64}@

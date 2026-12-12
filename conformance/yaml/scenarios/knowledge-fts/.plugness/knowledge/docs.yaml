@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema/knowledge.schema.json
+apiVersion: plugness/v1alpha1
+kind: Knowledge
+metadata:
+  name: docs
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  sources:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: s1
+      # from: independent-fixture:1:1
+      paths:
+        # from: independent-fixture:1:1
+        - docs/**/*.md
+      exclude:
+        # from: independent-fixture:1:1
+        - docs/drafts/**
+  # from: independent-fixture:1:1
+  chunking:
+    # from: independent-fixture:1:1
+    strategy: headings
+    # from: independent-fixture:1:1
+    max_lines: 40
+    # from: independent-fixture:1:1
+    overlap_lines: 5
+  # from: independent-fixture:1:1
+  search:
+    # from: independent-fixture:1:1
+    mode: keyword
+    # from: independent-fixture:1:1
+    top_k: 5
+    # from: independent-fixture:1:1
+    min_score: 100

@@ -1,0 +1,9 @@
+{
+  "pack": "shield-basic@1",
+  "sample": "sk-abcdefghijklmnopqrst",
+  "expected": {
+    "outputPattern": "secret-api-key-sk",
+    "effect": "block"
+  },
+  "verification": "Pattern engine matches; output-pipeline block integration remains dependent work"
+}

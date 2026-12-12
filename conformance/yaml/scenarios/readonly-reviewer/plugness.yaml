@@ -1,0 +1,7 @@
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata: {name: review-project}
+spec:
+  use: [plugness:pack/starter@1]
+  domains: [main]
+

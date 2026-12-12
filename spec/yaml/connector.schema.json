@@ -1,0 +1,4151 @@
+{
+  "$defs": {
+    "jsonSchemaNode": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/jsonSchemaSubset"
+        }
+      ]
+    },
+    "jsonSchemaSubset": {
+      "additionalProperties": false,
+      "properties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "allOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "anyOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "const": {
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "description": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "enum": {
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "items": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "maxItems": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "maxLength": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "maximum": {
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "minItems": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "minLength": {
+          "minimum": 0,
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "minimum": {
+          "type": "integer",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "not": {
+          "$ref": "#/$defs/jsonSchemaNode",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "oneOf": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "pattern": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-type": "Regex"
+        },
+        "prefixItems": {
+          "items": {
+            "$ref": "#/$defs/jsonSchemaNode"
+          },
+          "minItems": 1,
+          "type": "array",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "properties": {
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[\\s\\S]*$": {
+              "$ref": "#/$defs/jsonSchemaNode",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "required": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true,
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "title": {
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "type": {
+          "oneOf": [
+            {
+              "enum": [
+                "null",
+                "boolean",
+                "object",
+                "array",
+                "number",
+                "integer",
+                "string"
+              ]
+            },
+            {
+              "items": {
+                "enum": [
+                  "null",
+                  "boolean",
+                  "object",
+                  "array",
+                  "number",
+                  "integer",
+                  "string"
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "uniqueItems": {
+          "type": "boolean",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        }
+      },
+      "type": "object",
+      "x-plugness-max-json-bytes": 65536,
+      "x-plugness-max-json-depth": 16
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "plugness/v1alpha1"
+    },
+    "kind": {
+      "const": "Connector"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Sha256"
+            },
+            "driver": {
+              "enum": [
+                "sqlite"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "target": {
+              "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "SecretRef"
+            },
+            "timeout": {
+              "default": "30s",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Duration"
+            },
+            "tools": {
+              "oneOf": [
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "idempotency"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "write": {
+                              "const": true,
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            }
+                          },
+                          "required": [
+                            "write"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "idempotency"
+                          ]
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "description": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "idempotency": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "input": {
+                        "$ref": "#/$defs/jsonSchemaSubset",
+                        "properties": {
+                          "additionalProperties": {
+                            "default": false,
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "type": {
+                            "const": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "max_bytes": {
+                        "default": 1048576,
+                        "maximum": 134217728,
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "min",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "max_rows": {
+                        "default": 100,
+                        "maximum": 100000,
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "min",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "name": {
+                        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "VarName"
+                      },
+                      "query": {
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "returns": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "ReturnField"
+                            },
+                            "maxItems": 128,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P1",
+                            "x-plugness-collection": "set",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "intersect",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "status": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "query": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "query"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "write": {
+                        "default": false,
+                        "type": "boolean",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "description",
+                      "input",
+                      "returns",
+                      "query"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-unique-key": "name"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "items": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "write": {
+                                  "const": true,
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "write"
+                              ]
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "idempotency": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "minLength": 1,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "key"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "max_rows": {
+                            "default": 100,
+                            "maximum": 100000,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "query": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "status": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "query": {
+                                "minLength": 1,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "query"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "query"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    },
+                    "$prepend": {
+                      "items": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "write": {
+                                  "const": true,
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "write"
+                              ]
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "idempotency": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "minLength": 1,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "key"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "max_rows": {
+                            "default": 100,
+                            "maximum": 100000,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "query": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "status": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "query": {
+                                "minLength": 1,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "query"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "query"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "type": {
+              "const": "sql",
+              "enum": [
+                "sql",
+                "http",
+                "command",
+                "file",
+                "mcp"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "required": [
+            "type",
+            "driver",
+            "target",
+            "tools"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "auth": {
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "scheme": {
+                        "const": "header",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "scheme"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "header"
+                    ]
+                  }
+                }
+              ],
+              "properties": {
+                "header": {
+                  "pattern": "^[A-Za-z][A-Za-z0-9-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "HeaderName"
+                },
+                "scheme": {
+                  "default": "bearer",
+                  "enum": [
+                    "bearer",
+                    "header"
+                  ],
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                },
+                "secret": {
+                  "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "SecretRef"
+                }
+              },
+              "required": [
+                "secret"
+              ],
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "base_url": {
+              "pattern": "^[hH][tT][tT][pP][sS]?://[^@/?#]+([/?#].*)?$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Url"
+            },
+            "code_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Sha256"
+            },
+            "timeout": {
+              "default": "30s",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Duration"
+            },
+            "tools": {
+              "oneOf": [
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "required": [
+                            "idempotency"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "write": {
+                              "const": true,
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            }
+                          },
+                          "required": [
+                            "write"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "status"
+                          ]
+                        },
+                        "then": {
+                          "required": [
+                            "idempotency"
+                          ]
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": [
+                            "body"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "method": {
+                              "not": {
+                                "const": "GET"
+                              },
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            }
+                          },
+                          "required": [
+                            "method"
+                          ]
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "body": {
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "description": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "headers": {
+                        "additionalProperties": false,
+                        "default": {},
+                        "minProperties": 0,
+                        "patternProperties": {
+                          "^[\\s\\S]*$": {
+                            "minLength": 0,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "propertyNames": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9-]{0,63}$",
+                          "type": "string",
+                          "x-plugness-type": "HeaderName"
+                        },
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "idempotency": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "key": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "key"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "input": {
+                        "$ref": "#/$defs/jsonSchemaSubset",
+                        "properties": {
+                          "additionalProperties": {
+                            "default": false,
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "type": {
+                            "const": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "max_bytes": {
+                        "default": 1048576,
+                        "maximum": 134217728,
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "min",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "method": {
+                        "default": "GET",
+                        "enum": [
+                          "GET",
+                          "POST",
+                          "PUT",
+                          "PATCH",
+                          "DELETE"
+                        ],
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "name": {
+                        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "VarName"
+                      },
+                      "params": {
+                        "additionalProperties": false,
+                        "default": {},
+                        "minProperties": 0,
+                        "patternProperties": {
+                          "^[\\s\\S]*$": {
+                            "pattern": "^[^\\u0000]*$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "ConnectorWholeValue"
+                          }
+                        },
+                        "propertyNames": {
+                          "pattern": "^[^\\u0000]*$",
+                          "type": "string",
+                          "x-plugness-type": "string"
+                        },
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "path": {
+                        "pattern": "^/",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "ConnectorTemplate"
+                      },
+                      "returns": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "ReturnField"
+                            },
+                            "maxItems": 128,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P1",
+                            "x-plugness-collection": "set",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "intersect",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "status": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "params": {
+                            "additionalProperties": false,
+                            "default": {},
+                            "minProperties": 0,
+                            "patternProperties": {
+                              "^[\\s\\S]*$": {
+                                "pattern": "^[^\\u0000]*$",
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable",
+                                "x-plugness-type": "ConnectorWholeValue"
+                              }
+                            },
+                            "propertyNames": {
+                              "pattern": "^[^\\u0000]*$",
+                              "type": "string",
+                              "x-plugness-type": "string"
+                            },
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "path": {
+                            "pattern": "^/",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "ConnectorTemplate"
+                          }
+                        },
+                        "required": [
+                          "path"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "write": {
+                        "default": false,
+                        "type": "boolean",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "description",
+                      "input",
+                      "returns",
+                      "path"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-unique-key": "name"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "items": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "write": {
+                                  "const": true,
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "write"
+                              ]
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "body"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "method": {
+                                  "not": {
+                                    "const": "GET"
+                                  },
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "method"
+                              ]
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "body": {
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "headers": {
+                            "additionalProperties": false,
+                            "default": {},
+                            "minProperties": 0,
+                            "patternProperties": {
+                              "^[\\s\\S]*$": {
+                                "minLength": 0,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "propertyNames": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,63}$",
+                              "type": "string",
+                              "x-plugness-type": "HeaderName"
+                            },
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "idempotency": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "minLength": 1,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "key"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "method": {
+                            "default": "GET",
+                            "enum": [
+                              "GET",
+                              "POST",
+                              "PUT",
+                              "PATCH",
+                              "DELETE"
+                            ],
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "params": {
+                            "additionalProperties": false,
+                            "default": {},
+                            "minProperties": 0,
+                            "patternProperties": {
+                              "^[\\s\\S]*$": {
+                                "pattern": "^[^\\u0000]*$",
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable",
+                                "x-plugness-type": "ConnectorWholeValue"
+                              }
+                            },
+                            "propertyNames": {
+                              "pattern": "^[^\\u0000]*$",
+                              "type": "string",
+                              "x-plugness-type": "string"
+                            },
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "path": {
+                            "pattern": "^/",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "ConnectorTemplate"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "status": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "params": {
+                                "additionalProperties": false,
+                                "default": {},
+                                "minProperties": 0,
+                                "patternProperties": {
+                                  "^[\\s\\S]*$": {
+                                    "pattern": "^[^\\u0000]*$",
+                                    "type": "string",
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-mutability": "immutable",
+                                    "x-plugness-type": "ConnectorWholeValue"
+                                  }
+                                },
+                                "propertyNames": {
+                                  "pattern": "^[^\\u0000]*$",
+                                  "type": "string",
+                                  "x-plugness-type": "string"
+                                },
+                                "type": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "path": {
+                                "pattern": "^/",
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable",
+                                "x-plugness-type": "ConnectorTemplate"
+                              }
+                            },
+                            "required": [
+                              "path"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "path"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    },
+                    "$prepend": {
+                      "items": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "write": {
+                                  "const": true,
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "write"
+                              ]
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "status"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "idempotency"
+                              ]
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "body"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "method": {
+                                  "not": {
+                                    "const": "GET"
+                                  },
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "method"
+                              ]
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "body": {
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "headers": {
+                            "additionalProperties": false,
+                            "default": {},
+                            "minProperties": 0,
+                            "patternProperties": {
+                              "^[\\s\\S]*$": {
+                                "minLength": 0,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "propertyNames": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9-]{0,63}$",
+                              "type": "string",
+                              "x-plugness-type": "HeaderName"
+                            },
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "idempotency": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "minLength": 1,
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "key"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "method": {
+                            "default": "GET",
+                            "enum": [
+                              "GET",
+                              "POST",
+                              "PUT",
+                              "PATCH",
+                              "DELETE"
+                            ],
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "params": {
+                            "additionalProperties": false,
+                            "default": {},
+                            "minProperties": 0,
+                            "patternProperties": {
+                              "^[\\s\\S]*$": {
+                                "pattern": "^[^\\u0000]*$",
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable",
+                                "x-plugness-type": "ConnectorWholeValue"
+                              }
+                            },
+                            "propertyNames": {
+                              "pattern": "^[^\\u0000]*$",
+                              "type": "string",
+                              "x-plugness-type": "string"
+                            },
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "path": {
+                            "pattern": "^/",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "ConnectorTemplate"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "status": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "params": {
+                                "additionalProperties": false,
+                                "default": {},
+                                "minProperties": 0,
+                                "patternProperties": {
+                                  "^[\\s\\S]*$": {
+                                    "pattern": "^[^\\u0000]*$",
+                                    "type": "string",
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-mutability": "immutable",
+                                    "x-plugness-type": "ConnectorWholeValue"
+                                  }
+                                },
+                                "propertyNames": {
+                                  "pattern": "^[^\\u0000]*$",
+                                  "type": "string",
+                                  "x-plugness-type": "string"
+                                },
+                                "type": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "path": {
+                                "pattern": "^/",
+                                "type": "string",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable",
+                                "x-plugness-type": "ConnectorTemplate"
+                              }
+                            },
+                            "required": [
+                              "path"
+                            ],
+                            "type": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "path"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "type": {
+              "const": "http",
+              "enum": [
+                "sql",
+                "http",
+                "command",
+                "file",
+                "mcp"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "required": [
+            "type",
+            "base_url",
+            "tools"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Sha256"
+            },
+            "cwd": {
+              "default": ".",
+              "maxLength": 240,
+              "minLength": 1,
+              "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "ProjectPath"
+            },
+            "env": {
+              "additionalProperties": false,
+              "default": {},
+              "minProperties": 0,
+              "patternProperties": {
+                "^[\\s\\S]*$": {
+                  "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "SecretRef"
+                }
+              },
+              "propertyNames": {
+                "pattern": "^[A-Z_][A-Z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-type": "EnvName"
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "timeout": {
+              "default": "30s",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Duration"
+            },
+            "tools": {
+              "oneOf": [
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "if": {
+                          "properties": {
+                            "output": {
+                              "enum": [
+                                "text",
+                                "lines"
+                              ],
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            }
+                          },
+                          "required": [
+                            "output"
+                          ]
+                        },
+                        "then": {
+                          "properties": {
+                            "returns": {
+                              "items": {
+                                "const": "output"
+                              },
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "properties": {
+                      "argv": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "pattern": "^[^\\u0000]*$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "ConnectorWholeValue"
+                            },
+                            "maxItems": 64,
+                            "minItems": 1,
+                            "type": "array",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "pattern": "^[^\\u0000]*$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ConnectorWholeValue"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "pattern": "^[^\\u0000]*$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ConnectorWholeValue"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "description": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "input": {
+                        "$ref": "#/$defs/jsonSchemaSubset",
+                        "properties": {
+                          "additionalProperties": {
+                            "default": false,
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "type": {
+                            "const": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "max_bytes": {
+                        "default": 1048576,
+                        "maximum": 134217728,
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "min",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "name": {
+                        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "VarName"
+                      },
+                      "ok_exit": {
+                        "oneOf": [
+                          {
+                            "default": [
+                              0
+                            ],
+                            "items": {
+                              "maximum": 9007199254740991,
+                              "minimum": -9007199254740991,
+                              "type": "integer",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable"
+                            },
+                            "minItems": 0,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P4",
+                            "x-plugness-collection": "set",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "default": [
+                                  0
+                                ],
+                                "items": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "$prepend": {
+                                "default": [
+                                  0
+                                ],
+                                "items": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "output": {
+                        "default": "json",
+                        "enum": [
+                          "json",
+                          "text",
+                          "lines"
+                        ],
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "returns": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "ReturnField"
+                            },
+                            "maxItems": 128,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P1",
+                            "x-plugness-collection": "set",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "intersect",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "write": {
+                        "default": false,
+                        "type": "boolean",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "description",
+                      "input",
+                      "returns",
+                      "argv"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-unique-key": "name"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "items": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "output": {
+                                  "enum": [
+                                    "text",
+                                    "lines"
+                                  ],
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "output"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "returns": {
+                                  "items": {
+                                    "const": "output"
+                                  },
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "argv": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[^\\u0000]*$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ConnectorWholeValue"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[^\\u0000]*$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ConnectorWholeValue"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-mutability": "immutable"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[^\\u0000]*$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ConnectorWholeValue"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-mutability": "immutable"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "ok_exit": {
+                            "oneOf": [
+                              {
+                                "default": [
+                                  0
+                                ],
+                                "items": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "default": [
+                                      0
+                                    ],
+                                    "items": {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "immutable"
+                                  },
+                                  "$prepend": {
+                                    "default": [
+                                      0
+                                    ],
+                                    "items": {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "immutable"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "output": {
+                            "default": "json",
+                            "enum": [
+                              "json",
+                              "text",
+                              "lines"
+                            ],
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "argv"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    },
+                    "$prepend": {
+                      "items": {
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "output": {
+                                  "enum": [
+                                    "text",
+                                    "lines"
+                                  ],
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              },
+                              "required": [
+                                "output"
+                              ]
+                            },
+                            "then": {
+                              "properties": {
+                                "returns": {
+                                  "items": {
+                                    "const": "output"
+                                  },
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "argv": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[^\\u0000]*$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ConnectorWholeValue"
+                                },
+                                "maxItems": 64,
+                                "minItems": 1,
+                                "type": "array",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[^\\u0000]*$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ConnectorWholeValue"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-mutability": "immutable"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[^\\u0000]*$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ConnectorWholeValue"
+                                    },
+                                    "maxItems": 64,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-mutability": "immutable"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "ok_exit": {
+                            "oneOf": [
+                              {
+                                "default": [
+                                  0
+                                ],
+                                "items": {
+                                  "maximum": 9007199254740991,
+                                  "minimum": -9007199254740991,
+                                  "type": "integer",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable"
+                                },
+                                "minItems": 0,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-collection": "set",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "default": [
+                                      0
+                                    ],
+                                    "items": {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "immutable"
+                                  },
+                                  "$prepend": {
+                                    "default": [
+                                      0
+                                    ],
+                                    "items": {
+                                      "maximum": 9007199254740991,
+                                      "minimum": -9007199254740991,
+                                      "type": "integer",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable"
+                                    },
+                                    "minItems": 0,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P4",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-mutability": "immutable"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "output": {
+                            "default": "json",
+                            "enum": [
+                              "json",
+                              "text",
+                              "lines"
+                            ],
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "argv"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "type": {
+              "const": "command",
+              "enum": [
+                "sql",
+                "http",
+                "command",
+                "file",
+                "mcp"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "required": [
+            "type",
+            "tools"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Sha256"
+            },
+            "root": {
+              "maxLength": 240,
+              "minLength": 1,
+              "pattern": "^[^\\\\\\u0000-\\u001f\\u007f-\\u009f]+$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "ProjectPath"
+            },
+            "timeout": {
+              "default": "30s",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Duration"
+            },
+            "tools": {
+              "oneOf": [
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "description": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "input": {
+                        "$ref": "#/$defs/jsonSchemaSubset",
+                        "properties": {
+                          "additionalProperties": {
+                            "default": false,
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "type": {
+                            "const": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "max_bytes": {
+                        "default": 1048576,
+                        "maximum": 134217728,
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "min",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "name": {
+                        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "VarName"
+                      },
+                      "op": {
+                        "enum": [
+                          "read",
+                          "list"
+                        ],
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "path": {
+                        "pattern": "^[^\\u0000]*$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "ConnectorTemplate"
+                      },
+                      "returns": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "ReturnField"
+                            },
+                            "maxItems": 128,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P1",
+                            "x-plugness-collection": "set",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "intersect",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "write": {
+                        "const": false,
+                        "default": false,
+                        "type": "boolean",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "description",
+                      "input",
+                      "returns",
+                      "op",
+                      "path"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-unique-key": "name"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "op": {
+                            "enum": [
+                              "read",
+                              "list"
+                            ],
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "path": {
+                            "pattern": "^[^\\u0000]*$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "ConnectorTemplate"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "write": {
+                            "const": false,
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "op",
+                          "path"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    },
+                    "$prepend": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "op": {
+                            "enum": [
+                              "read",
+                              "list"
+                            ],
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "path": {
+                            "pattern": "^[^\\u0000]*$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "ConnectorTemplate"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "write": {
+                            "const": false,
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns",
+                          "op",
+                          "path"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "type": {
+              "const": "file",
+              "enum": [
+                "sql",
+                "http",
+                "command",
+                "file",
+                "mcp"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "required": [
+            "type",
+            "root",
+            "tools"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "code_sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Sha256"
+            },
+            "server": {
+              "additionalProperties": false,
+              "oneOf": [
+                {
+                  "not": {
+                    "required": [
+                      "extension"
+                    ]
+                  },
+                  "required": [
+                    "run"
+                  ]
+                },
+                {
+                  "not": {
+                    "required": [
+                      "run"
+                    ]
+                  },
+                  "required": [
+                    "extension"
+                  ]
+                }
+              ],
+              "properties": {
+                "env": {
+                  "additionalProperties": false,
+                  "default": {},
+                  "minProperties": 0,
+                  "patternProperties": {
+                    "^[\\s\\S]*$": {
+                      "pattern": "^secret://[a-z0-9][a-z0-9_-]{0,63}$",
+                      "type": "string",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-type": "SecretRef"
+                    }
+                  },
+                  "propertyNames": {
+                    "pattern": "^[A-Z_][A-Z0-9_]{0,63}$",
+                    "type": "string",
+                    "x-plugness-type": "EnvName"
+                  },
+                  "type": "object",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                },
+                "extension": {
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-type": "Name"
+                },
+                "run": {
+                  "oneOf": [
+                    {
+                      "items": {
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-mutability": "immutable"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "properties": {
+                        "$append": {
+                          "items": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "maxItems": 64,
+                          "minItems": 1,
+                          "type": "array",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        },
+                        "$prepend": {
+                          "items": {
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "maxItems": 64,
+                          "minItems": 1,
+                          "type": "array",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "timeout": {
+              "default": "30s",
+              "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "Duration"
+            },
+            "tools": {
+              "oneOf": [
+                {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "description": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "input": {
+                        "$ref": "#/$defs/jsonSchemaSubset",
+                        "properties": {
+                          "additionalProperties": {
+                            "default": false,
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "type": {
+                            "const": "object",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ],
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "max_bytes": {
+                        "default": 1048576,
+                        "maximum": 134217728,
+                        "minimum": 1,
+                        "type": "integer",
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "min",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "name": {
+                        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                        "type": "string",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable",
+                        "x-plugness-type": "VarName"
+                      },
+                      "returns": {
+                        "oneOf": [
+                          {
+                            "items": {
+                              "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "ReturnField"
+                            },
+                            "maxItems": 128,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true,
+                            "x-plugness-apply": "P1",
+                            "x-plugness-collection": "set",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "minProperties": 1,
+                            "properties": {
+                              "$append": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              "$prepend": {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        ],
+                        "x-plugness-apply": "P1",
+                        "x-plugness-merge": "intersect",
+                        "x-plugness-mutability": "tighten"
+                      },
+                      "write": {
+                        "default": false,
+                        "type": "boolean",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "description",
+                      "input",
+                      "returns"
+                    ],
+                    "type": "object",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-unique-key": "name"
+                },
+                {
+                  "additionalProperties": false,
+                  "minProperties": 1,
+                  "properties": {
+                    "$append": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    },
+                    "$prepend": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "description": {
+                            "maxLength": 512,
+                            "minLength": 1,
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "input": {
+                            "$ref": "#/$defs/jsonSchemaSubset",
+                            "properties": {
+                              "additionalProperties": {
+                                "default": false,
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              },
+                              "type": {
+                                "const": "object",
+                                "x-plugness-apply": "P4",
+                                "x-plugness-mutability": "immutable"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          },
+                          "max_bytes": {
+                            "default": 1048576,
+                            "maximum": 134217728,
+                            "minimum": 1,
+                            "type": "integer",
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "min",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "name": {
+                            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                            "type": "string",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable",
+                            "x-plugness-type": "VarName"
+                          },
+                          "returns": {
+                            "oneOf": [
+                              {
+                                "items": {
+                                  "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                  "type": "string",
+                                  "x-plugness-apply": "P4",
+                                  "x-plugness-mutability": "immutable",
+                                  "x-plugness-type": "ReturnField"
+                                },
+                                "maxItems": 128,
+                                "minItems": 1,
+                                "type": "array",
+                                "uniqueItems": true,
+                                "x-plugness-apply": "P1",
+                                "x-plugness-collection": "set",
+                                "x-plugness-merge": "intersect",
+                                "x-plugness-mutability": "tighten"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "minProperties": 1,
+                                "properties": {
+                                  "$append": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  },
+                                  "$prepend": {
+                                    "items": {
+                                      "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,127}$",
+                                      "type": "string",
+                                      "x-plugness-apply": "P4",
+                                      "x-plugness-mutability": "immutable",
+                                      "x-plugness-type": "ReturnField"
+                                    },
+                                    "maxItems": 128,
+                                    "minItems": 1,
+                                    "type": "array",
+                                    "uniqueItems": true,
+                                    "x-plugness-apply": "P1",
+                                    "x-plugness-collection": "set",
+                                    "x-plugness-merge": "intersect",
+                                    "x-plugness-mutability": "tighten"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            ],
+                            "x-plugness-apply": "P1",
+                            "x-plugness-merge": "intersect",
+                            "x-plugness-mutability": "tighten"
+                          },
+                          "write": {
+                            "default": false,
+                            "type": "boolean",
+                            "x-plugness-apply": "P4",
+                            "x-plugness-mutability": "immutable"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "input",
+                          "returns"
+                        ],
+                        "type": "object",
+                        "x-plugness-apply": "P4",
+                        "x-plugness-mutability": "immutable"
+                      },
+                      "maxItems": 64,
+                      "minItems": 1,
+                      "type": "array",
+                      "uniqueItems": true,
+                      "x-plugness-apply": "P4",
+                      "x-plugness-collection": "set",
+                      "x-plugness-mutability": "immutable",
+                      "x-plugness-unique-key": "name"
+                    }
+                  },
+                  "type": "object"
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "transport": {
+              "default": "stdio",
+              "enum": [
+                "stdio"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "type": {
+              "const": "mcp",
+              "enum": [
+                "sql",
+                "http",
+                "command",
+                "file",
+                "mcp"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "required": [
+            "type",
+            "server",
+            "tools"
+          ],
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        }
+      ],
+      "title": "Connector spec",
+      "x-plugness-apply": "P4",
+      "x-plugness-conditional-validation": "Connector",
+      "x-plugness-mutability": "immutable"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

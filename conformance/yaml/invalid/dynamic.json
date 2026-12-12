@@ -1,0 +1,14 @@
+[
+ {"stage":"loader","recipe":"missing-entry","expected":{"code":"PLG-1004","file":"plugness.yaml","line":null,"column":null}},
+ {"stage":"loader","recipe":"missing-include","expected":{"code":"PLG-1301","file":"plugness.yaml","line":4,"column":18}},
+ {"stage":"loader","recipe":"outside-reference","expected":{"code":"PLG-1002","file":".plugness/blueprints/a.yaml","line":4,"column":22}},
+ {"stage":"loader","recipe":"oversize-file","expected":{"code":"PLG-1005","file":"plugness.yaml","line":null,"column":null}},
+ {"stage":"loader","recipe":"forbidden-extension","expected":{"code":"PLG-1007","file":".plugness/policies/bad.yml","line":null,"column":null}},
+ {"stage":"loader","recipe":"empty-include","expected":{"code":"PLG-1301","file":"plugness.yaml","line":4,"column":18}},
+ {"stage":"loader","recipe":"nonmapping","expected":{"code":"PLG-2008","file":"plugness.yaml","line":1,"column":1}}
+]
+
+
+
+
+

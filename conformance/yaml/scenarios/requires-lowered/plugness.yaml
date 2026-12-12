@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=.plugness/schema/project.schema.json
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata:
+  name: demo
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  domains:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      id: main
+      # from: independent-fixture:1:1
+      paths:
+        # from: independent-fixture:1:1
+        - .
+  # from: independent-fixture:1:1
+  default_domain: main
+  # from: independent-fixture:1:1
+  classes:
+    # from: independent-fixture:1:1
+    standard:
+      # from: independent-fixture:1:1
+      model: m
+      # from: independent-fixture:1:1
+      max_turns: 20
+  # from: independent-fixture:1:1
+  requires:
+    # from: independent-fixture:1:1
+    egress: L2

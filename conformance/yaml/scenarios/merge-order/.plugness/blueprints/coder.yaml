@@ -1,0 +1,15 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "coder"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/readonly@1",
+      "plugness:pack/code-worker@1"
+    ],
+    "class": "fast",
+    "instructions": "Perform the task."
+  }
+}

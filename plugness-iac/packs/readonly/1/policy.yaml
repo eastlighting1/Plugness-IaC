@@ -1,0 +1,13 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: readonly-policy
+  description: Allows the Read tool and denies every write tool by name.
+spec:
+  rules:
+    - {id: deny-write, tool: Write, decide: deny, reason: "File writes are not allowed in a read-only role."}
+    - {id: deny-edit, tool: Edit, decide: deny, reason: "File writes are not allowed in a read-only role."}
+    - {id: deny-multiedit, tool: MultiEdit, decide: deny, reason: "File writes are not allowed in a read-only role."}
+    - {id: deny-notebookedit, tool: NotebookEdit, decide: deny, reason: "File writes are not allowed in a read-only role."}
+    - {id: deny-apply-patch, tool: apply_patch, decide: deny, reason: "File writes are not allowed in a read-only role."}
+    - {id: allow-read, tool: Read, decide: allow}

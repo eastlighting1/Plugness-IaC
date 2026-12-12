@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema/blueprint.schema.json
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: reviewer
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  instructions: Review.
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    - Read
+  # from: independent-fixture:1:1
+  shared:
+    # from: independent-fixture:1:1
+    notes: notes.md
+    # from: independent-fixture:1:1
+    path: shared

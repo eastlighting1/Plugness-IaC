@@ -1,0 +1,22 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: lead}
+spec:
+  use: [plugness:pack/readonly@1]
+  handle: lead@default
+  tools: [Read]
+  instructions: |
+    Split the task, delegate coding to the worker, and check the result.
+  delegate:
+    - {to: worker, tools: [Read, Write]}
+  links: {allow: [{to: worker}], max_depth: 2}
+---
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: worker}
+spec:
+  use: [plugness:pack/code-worker@1]
+  handle: worker@default
+  tools: [Bash, Read, Write]
+  instructions: |
+    Make the change that the delegated task asks for and report what you did.

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema/cache.schema.json
+apiVersion: plugness/v1alpha1
+kind: Cache
+metadata:
+  name: reviews
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  task_types:
+    # from: independent-fixture:1:1
+    - review
+  # from: independent-fixture:1:1
+  ttl: 1h

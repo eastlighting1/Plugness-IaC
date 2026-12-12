@@ -1,0 +1,6 @@
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata: {name: minimal}
+spec:
+  use: [plugness:pack/starter@1]
+  domains: [{id: main}]

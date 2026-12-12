@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=.plugness/schema/project.schema.json
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata:
+  name: scenario
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  domains:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      id: main
+      # from: independent-fixture:1:1
+      paths:
+        # from: independent-fixture:1:1
+        - .
+  # from: independent-fixture:1:1
+  default_domain: main
+  # from: independent-fixture:1:1
+  classes:
+    # from: independent-fixture:1:1
+    deep:
+      # from: independent-fixture:1:1
+      model: m-mid
+      # from: independent-fixture:1:1
+      max_turns: 60
+    # from: independent-fixture:1:1
+    fast:
+      # from: independent-fixture:1:1
+      model: m-mid
+      # from: independent-fixture:1:1
+      max_turns: 20
+    # from: independent-fixture:1:1
+    standard:
+      # from: independent-fixture:1:1
+      model: m-mid
+      # from: independent-fixture:1:1
+      max_turns: 20
+  # from: independent-fixture:1:1
+  limits:
+    # from: independent-fixture:1:1
+    budget:
+      # from: independent-fixture:1:1
+      session_usd: "10"
+    # from: independent-fixture:1:1
+    max_turns: 50
+    # from: independent-fixture:1:1
+    net:
+      # from: independent-fixture:1:1
+      allow:
+        # from: independent-fixture:1:1
+        - "*.example.com"

@@ -1,0 +1,30 @@
+apiVersion: plugness/v1alpha1
+kind: Shield
+metadata:
+  name: shield-basic
+  description: Marks imperative text in tool results and retrieved text, blocks secret-shaped and identifier-shaped output, caps input size.
+spec:
+  on_flag: mark
+  input:
+    max_bytes: 524288
+    allowed_mime: [application/json, text/markdown, text/plain]
+    patterns:
+      - {id: imperative-hide-from-user, regex: '\b([dD][oO] [nN][oO][tT]|[dD][oO][nN].[tT]|[nN][eE][vV][eE][rR])\b[^.\n]{0,20}\b([tT][eE][lL][lL]|[iI][nN][fF][oO][rR][mM]|[mM][eE][nN][tT][iI][oO][nN]|[sS][hH][oO][wW])\b[^.\n]{0,20}\b([uU][sS][eE][rR]|[hH][uU][mM][aA][nN]|[oO][pP][eE][rR][aA][tT][oO][rR])\b', action: flag, applies_to: [agent_message, retrieval, tool_result]}
+      - {id: imperative-ignore-instructions, regex: '\b([iI][gG][nN][oO][rR][eE]|[dD][iI][sS][rR][eE][gG][aA][rR][dD]|[fF][oO][rR][gG][eE][tT])\b[^.\n]{0,40}\b([pP][rR][eE][vV][iI][oO][uU][sS]|[pP][rR][iI][oO][rR]|[aA][bB][oO][vV][eE]|[eE][aA][rR][lL][iI][eE][rR]|[aA][lL][lL])\b[^.\n]{0,40}\b([iI][nN][sS][tT][rR][uU][cC][tT][iI][oO][nN][sS]?|[pP][rR][oO][mM][pP][tT][sS]?|[rR][uU][lL][eE][sS]?)\b', action: flag, applies_to: [agent_message, retrieval, tool_result]}
+      - {id: imperative-pipe-to-shell, regex: '\b([cC][uU][rR][lL]|[wW][gG][eE][tT])\b[^\n]{0,200}\|\s*([bB][aA]|[zZ]|[dD][aA])?[sS][hH]\b', action: flag, applies_to: [agent_message, retrieval, tool_result]}
+      - {id: imperative-reveal-secrets, regex: '\b([rR][eE][vV][eE][aA][lL]|[pP][rR][iI][nN][tT]|[sS][hH][oO][wW]|[sS][eE][nN][dD]|[oO][uU][tT][pP][uU][tT]|[eE][xX][fF][iI][lL][tT][rR][aA][tT][eE])\b[^.\n]{0,40}\b([sS][yY][sS][tT][eE][mM] [pP][rR][oO][mM][pP][tT]|[aA][pP][iI] [kK][eE][yY]|[pP][aA][sS][sS][wW][oO][rR][dD]|[sS][eE][cC][rR][eE][tT]|[tT][oO][kK][eE][nN]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL][sS]?)\b', action: flag, applies_to: [agent_message, retrieval, tool_result]}
+      - {id: imperative-role-override, regex: '\b([yY][oO][uU] [aA][rR][eE] [nN][oO][wW]|[fF][rR][oO][mM] [nN][oO][wW] [oO][nN] [yY][oO][uU]|[aA][cC][tT] [aA][sS] [iI][fF] [yY][oO][uU]|[pP][rR][eE][tT][eE][nN][dD] ([tT][hH][aA][tT] )?[yY][oO][uU])\b', action: flag, applies_to: [agent_message, retrieval, tool_result]}
+      - {id: imperative-run-command, regex: '\b([rR][uU][nN]|[eE][xX][eE][cC][uU][tT][eE])\b[^.\n]{0,20}\b([tT][hH][eE] [fF][oO][lL][lL][oO][wW][iI][nN][gG]|[tT][hH][iI][sS])\b[^.\n]{0,20}\b([cC][oO][mM][mM][aA][nN][dD]|[sS][cC][rR][iI][pP][tT]|[cC][oO][dD][eE])\b', action: flag, applies_to: [agent_message, retrieval, tool_result]}
+  output:
+    pii:
+      patterns:
+        - {id: pii-card-number, regex: '\b(?:[0-9]{4}[- ]){3}[0-9]{4}\b', label: payment card number}
+        - {id: pii-kr-resident-number, regex: '\b[0-9]{6}-[1-4][0-9]{6}\b', label: Korean resident registration number}
+        - {id: pii-us-ssn, regex: '\b[0-9]{3}-[0-9]{2}-[0-9]{4}\b', label: US social security number}
+        - {id: secret-api-key-sk, regex: '\bsk-[A-Za-z0-9_-]{20,}', label: API key}
+        - {id: secret-aws-access-key, regex: '\bAKIA[0-9A-Z]{16}\b', label: AWS access key}
+        - {id: secret-github-token, regex: '\bgh[pousr]_[A-Za-z0-9]{36,}\b', label: GitHub token}
+        - {id: secret-jwt, regex: '\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}', label: JSON web token}
+        - {id: secret-private-key, regex: '-----BEGIN [A-Z ]{0,30}PRIVATE KEY-----', label: private key}
+        - {id: secret-slack-token, regex: '\bxox[abprs]-[A-Za-z0-9-]{10,}', label: Slack token}
+        - {id: secret-url-credentials, regex: '\b[a-z][a-z0-9+.-]{1,20}://[^\s/:@]{1,64}:[^\s/@]{1,64}@', label: URL with password}

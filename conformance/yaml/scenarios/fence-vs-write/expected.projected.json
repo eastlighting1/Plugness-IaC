@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "reviewer",
+    "spec": {
+      "fence": {
+        "fs": "read_only"
+      },
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

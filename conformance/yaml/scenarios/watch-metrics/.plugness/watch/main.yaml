@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema/watch.schema.json
+apiVersion: plugness/v1alpha1
+kind: Watch
+metadata:
+  name: main
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  alarms:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      id: a1
+      # from: independent-fixture:1:1
+      metric: decision_latency_ms
+      # from: independent-fixture:1:1
+      op: gt
+      # from: independent-fixture:1:1
+      threshold: 1000
+      # from: independent-fixture:1:1
+      window: 5m

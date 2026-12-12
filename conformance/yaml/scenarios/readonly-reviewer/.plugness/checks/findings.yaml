@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata: {name: findings}
+spec:
+  schema:
+    type: object
+    required: [findings]
+    properties:
+      findings: {type: array, items: {type: string}}

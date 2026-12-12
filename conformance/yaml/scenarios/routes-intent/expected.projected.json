@@ -1,0 +1,83 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "coder",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Blueprint",
+    "name": "reviewer",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Routes",
+    "name": "main",
+    "spec": {
+      "intent": {
+        "classify": {
+          "choices": [
+            "coder",
+            "reviewer"
+          ],
+          "class": "fast",
+          "enabled": true
+        },
+        "keywords": [
+          {
+            "any": [
+              "refactor"
+            ],
+            "blueprint": "coder",
+            "id": "k1"
+          }
+        ],
+        "on_no_match": "human_review",
+        "task_types": {
+          "fix": "coder",
+          "review": "reviewer"
+        }
+      }
+    }
+  }
+]

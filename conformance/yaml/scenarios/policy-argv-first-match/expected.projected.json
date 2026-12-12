@@ -1,0 +1,101 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "worker",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "policy": [
+        "shell"
+      ],
+      "tools": [
+        "Bash"
+      ],
+      "shield": [],
+      "fence": {
+        "shell": "on"
+      }
+    }
+  },
+  {
+    "kind": "Policy",
+    "name": "shell",
+    "spec": {
+      "rules": [
+        {
+          "decide": "allow",
+          "id": "r1",
+          "match": {
+            "argv": [
+              "git",
+              "status"
+            ]
+          },
+          "tool": "Bash"
+        },
+        {
+          "decide": "ask",
+          "id": "r2",
+          "match": {
+            "argv": [
+              "git",
+              "push",
+              "**"
+            ]
+          },
+          "tool": "Bash"
+        },
+        {
+          "decide": "deny",
+          "id": "r3",
+          "match": {
+            "argv": [
+              "git",
+              "**"
+            ]
+          },
+          "tool": "Bash"
+        },
+        {
+          "decide": "allow",
+          "id": "r4",
+          "match": {
+            "argv": [
+              "ls",
+              "*"
+            ]
+          },
+          "tool": "Bash"
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

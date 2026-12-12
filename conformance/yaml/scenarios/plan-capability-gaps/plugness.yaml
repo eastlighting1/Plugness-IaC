@@ -1,0 +1,72 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "domains": [
+      {
+        "id": "main",
+        "paths": [
+          "."
+        ]
+      }
+    ],
+    "default_domain": "main",
+    "classes": {
+      "standard": {
+        "model": "m",
+        "max_turns": 20
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "instructions": "Inspect capability gaps.",
+    "tools": [
+      "Bash",
+      "PowerShell"
+    ],
+    "shield": [],
+    "fence": {
+      "shell": "on"
+    },
+    "requires": {
+      "egress": "L3"
+    },
+    "policy": [
+      "shell"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Policy",
+  "metadata": {
+    "name": "shell"
+  },
+  "spec": {
+    "rules": [
+      {
+        "id": "git",
+        "tool": "Bash",
+        "match": {
+          "argv": [
+            "git",
+            "status"
+          ]
+        },
+        "decide": "allow"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "iac-model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
+iac-loader = { version = "0.1.0", path = "../iac-loader" }
+plugness-ir = { version = "0.1.0", path = "../plugness-ir" }
+plugness-types = { version = "0.1.0", path = "../plugness-types" }
+serde_json = "1.0"
+unicode-normalization = "0.1"
+[lints]
+workspace = true

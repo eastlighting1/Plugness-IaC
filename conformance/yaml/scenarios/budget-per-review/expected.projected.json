@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "reviewer",
+    "spec": {
+      "budget": "review",
+      "instructions": "Perform the assigned task.",
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Budget",
+    "name": "review",
+    "spec": {
+      "limits": {
+        "day_usd": "100",
+        "domain_usd": "50",
+        "session_usd": "2",
+        "task_usd": "5"
+      },
+      "on_exhausted": "waiting",
+      "pricing": {
+        "models": {
+          "m-mid": {
+            "input_per_mtok": "3",
+            "output_per_mtok": "15"
+          }
+        },
+        "version": "p1"
+      }
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

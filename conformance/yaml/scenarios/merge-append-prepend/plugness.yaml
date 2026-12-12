@@ -1,0 +1,70 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/starter@1"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "a"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/readonly@1"
+    ],
+    "instructions": "Perform the task.",
+    "tools": [
+      "Grep"
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "b"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/readonly@1"
+    ],
+    "instructions": "Perform the task.",
+    "tools": {
+      "$append": [
+        "Write"
+      ]
+    },
+    "fence": {
+      "fs": "workcell"
+    }
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "c"
+  },
+  "spec": {
+    "use": [
+      "plugness:pack/readonly@1"
+    ],
+    "instructions": "Perform the task.",
+    "tools": {
+      "$prepend": [
+        "Glob"
+      ]
+    }
+  }
+}

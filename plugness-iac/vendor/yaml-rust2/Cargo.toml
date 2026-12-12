@@ -1,0 +1,12 @@
+[package]
+name = "yaml-rust2"
+version = "0.13.2"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Locally audited scanner-only subset of yaml-rust2 0.13.2"
+[dependencies]
+arraydeque = "=0.5.1"
+[features]
+default = []
+debug_prints = []

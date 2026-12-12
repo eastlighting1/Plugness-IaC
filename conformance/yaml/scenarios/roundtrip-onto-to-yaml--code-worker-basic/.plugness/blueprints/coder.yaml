@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: coder}
+spec:
+  instructions: Edit code and run the tests.
+  tools: [Bash, Read, Write, Edit]
+  fence: {fs: workcell, net: off, shell: on}
+  policy: [code-worker-policy]
+  check: tests-pass

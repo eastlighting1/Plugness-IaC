@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema/blueprint.schema.json
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: worker
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  instructions: Perform the assigned task.
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    - Bash
+  # from: independent-fixture:1:1
+  fence:
+    # from: independent-fixture:1:1
+    shell: "on"
+  # from: independent-fixture:1:1
+  policy:
+    # from: independent-fixture:1:1
+    - shell
+  # from: independent-fixture:1:1
+  shield: []

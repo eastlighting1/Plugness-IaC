@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "worker",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "policy": [
+        "empty"
+      ],
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Policy",
+    "name": "empty",
+    "spec": {
+      "rules": []
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

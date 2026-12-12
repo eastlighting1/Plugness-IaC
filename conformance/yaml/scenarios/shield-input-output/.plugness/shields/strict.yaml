@@ -1,0 +1,46 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Shield",
+  "metadata": {
+    "name": "strict"
+  },
+  "spec": {
+    "input": {
+      "patterns": [
+        {
+          "id": "deny-injection",
+          "regex": "ignore previous instructions",
+          "action": "block"
+        },
+        {
+          "id": "flag-suspicious",
+          "regex": "suspicious",
+          "action": "flag"
+        }
+      ],
+      "max_bytes": 262144,
+      "allowed_mime": [
+        "text/plain"
+      ],
+      "classifier": {
+        "flag_threshold": 500,
+        "block_threshold": 800
+      }
+    },
+    "output": {
+      "pii": {
+        "patterns": [
+          {
+            "id": "ssn",
+            "regex": "[0-9]{3}-[0-9]{2}-[0-9]{4}",
+            "label": "ssn"
+          }
+        ]
+      },
+      "allowed_paths": [
+        "src/**"
+      ]
+    },
+    "on_flag": "ask"
+  }
+}

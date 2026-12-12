@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "plugness/v1alpha1"
+    },
+    "contentSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "kind": {
+      "const": "PackMeta"
+    },
+    "name": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "project",
+        "any"
+      ]
+    },
+    "uses": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "version": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "name",
+    "version",
+    "description",
+    "scope",
+    "uses",
+    "contentSha256"
+  ],
+  "type": "object"
+}

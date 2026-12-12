@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: PackMeta
+name: code-worker
+version: 1
+description: Writes inside the Workcell, read tools, git query commands; other shell commands ask.
+scope: any
+uses: [plugness:pack/shield-basic@1]
+contentSha256: 0192772ef33cfa7cfa507c57cfe80a479c4391ca839b94a71d2e85540df117f3

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema/routes.schema.json
+apiVersion: plugness/v1alpha1
+kind: Routes
+metadata:
+  name: main
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  intent:
+    # from: independent-fixture:1:1
+    task_types:
+      # from: independent-fixture:1:1
+      review: worker

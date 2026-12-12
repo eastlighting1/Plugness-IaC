@@ -1,0 +1,55 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "domains": [
+      {
+        "id": "main",
+        "paths": [
+          "."
+        ]
+      }
+    ],
+    "default_domain": "main",
+    "classes": {
+      "standard": {
+        "model": "m",
+        "max_turns": 20
+      }
+    },
+    "rules": [
+      {
+        "id": "isolate",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "before_tool",
+        "apply": {
+          "guardrails": {
+            "network": "off",
+            "enforcement": "L3"
+          }
+        },
+        "on_unavailable": "warn"
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "instructions": "Perform the task.",
+    "tools": [
+      "Read"
+    ],
+    "shield": []
+  }
+}

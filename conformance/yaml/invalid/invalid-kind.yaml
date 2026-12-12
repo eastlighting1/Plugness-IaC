@@ -1,0 +1,1 @@
+{"apiVersion":"plugness/v1alpha1","kind":"Blueprnt","metadata":{"name":"item"},"spec":{"instructions":"Task","tools":["Read"]}}

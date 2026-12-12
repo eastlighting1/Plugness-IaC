@@ -1,0 +1,189 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Project",
+  "metadata": {
+    "name": "demo"
+  },
+  "spec": {
+    "domains": [
+      {
+        "id": "main",
+        "paths": [
+          "."
+        ]
+      }
+    ],
+    "default_domain": "main",
+    "classes": {
+      "standard": {
+        "model": "m",
+        "max_turns": 20
+      }
+    },
+    "rules": [
+      {
+        "id": "tools",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "before_assignment",
+        "apply": {
+          "tools": {
+            "references": [
+              "Read"
+            ]
+          }
+        }
+      },
+      {
+        "id": "budget",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "before_turn",
+        "apply": {
+          "budget": {
+            "reference": "small"
+          }
+        }
+      },
+      {
+        "id": "input",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "on_input",
+        "apply": {
+          "shield": {
+            "input": {
+              "patterns": [
+                {
+                  "id": "secret",
+                  "regex": "fixture-secret",
+                  "action": "block"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "policy",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "before_tool",
+        "apply": {
+          "policy": {
+            "rules": [
+              {
+                "id": "read",
+                "tool": "Read",
+                "decide": "allow"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "output",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "after_tool",
+        "apply": {
+          "shield": {
+            "output": {
+              "pii": {
+                "patterns": [
+                  {
+                    "id": "key",
+                    "regex": "fixture-key",
+                    "label": "key"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "complete",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "on_complete",
+        "apply": {
+          "output": {
+            "required_fields": [
+              "ok"
+            ]
+          }
+        }
+      },
+      {
+        "id": "watch",
+        "target": {
+          "blueprint": "worker"
+        },
+        "when": "on_period",
+        "apply": {
+          "watch": {
+            "alarms": [
+              {
+                "id": "slow",
+                "metric": "decision_latency_ms",
+                "op": "gt",
+                "threshold": 100,
+                "window": "1m"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Blueprint",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "instructions": "Perform the task.",
+    "shield": []
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Budget",
+  "metadata": {
+    "name": "small"
+  },
+  "spec": {
+    "limits": {
+      "task_usd": "10"
+    },
+    "pricing": {
+      "version": "fixture-v1",
+      "models": {
+        "m": {
+          "input_per_mtok": "1",
+          "output_per_mtok": "2"
+        }
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Watch",
+  "metadata": {
+    "name": "watch"
+  },
+  "spec": {}
+}

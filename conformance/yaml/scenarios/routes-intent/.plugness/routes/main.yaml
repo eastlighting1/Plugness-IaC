@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schema/routes.schema.json
+apiVersion: plugness/v1alpha1
+kind: Routes
+metadata:
+  name: main
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  intent:
+    # from: independent-fixture:1:1
+    task_types:
+      # from: independent-fixture:1:1
+      fix: coder
+      # from: independent-fixture:1:1
+      review: reviewer
+    # from: independent-fixture:1:1
+    keywords:
+      # from: independent-fixture:1:1
+      -
+        # from: independent-fixture:1:1
+        any:
+          # from: independent-fixture:1:1
+          - refactor
+        # from: independent-fixture:1:1
+        blueprint: coder
+        # from: independent-fixture:1:1
+        id: k1
+    # from: independent-fixture:1:1
+    classify:
+      # from: independent-fixture:1:1
+      choices:
+        # from: independent-fixture:1:1
+        - coder
+        # from: independent-fixture:1:1
+        - reviewer
+      # from: independent-fixture:1:1
+      class: fast
+      # from: independent-fixture:1:1
+      enabled: true
+    # from: independent-fixture:1:1
+    on_no_match: human_review

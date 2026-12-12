@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schema/connector.schema.json
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: crm
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  type: http
+  # from: independent-fixture:1:1
+  base_url: https://crm.example.com
+  # from: independent-fixture:1:1
+  auth:
+    # from: independent-fixture:1:1
+    scheme: bearer
+    # from: independent-fixture:1:1
+    secret: secret://crm-token
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      name: get
+      description: Read CRM
+      # from: independent-fixture:1:1
+      input:
+        # from: independent-fixture:1:1
+        type: object
+      # from: independent-fixture:1:1
+      method: GET
+      # from: independent-fixture:1:1
+      path: /contact
+      # from: independent-fixture:1:1
+      returns:
+        # from: independent-fixture:1:1
+        - id

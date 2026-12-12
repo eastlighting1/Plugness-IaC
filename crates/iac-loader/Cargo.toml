@@ -1,0 +1,20 @@
+[package]
+name = "iac-loader"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
+plugness-types = { version = "0.1.0", path = "../plugness-types" }
+sha2 = "0.10.9"
+unicode-normalization = "0.1"
+unicode-casefold = "0.2"
+serde_json = "1.0"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Globalization"] }
+
+[lints.rust]
+unsafe_code = "deny"

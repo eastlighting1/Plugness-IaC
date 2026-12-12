@@ -1,0 +1,1 @@
+{"apiVersion":"plugness/v1alpha1","kind":"Blueprint","metadata":{"name":"item"},"spec":{"instructions":"Task","tools":["Read"],"budget":"missing-budget"}}

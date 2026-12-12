@@ -1,0 +1,26 @@
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: review-report
+  description: The completion report shall list findings, the evidence for them, and what was not checked.
+spec:
+  schema:
+    type: object
+    required: [evidence, findings, unchecked_items]
+    additionalProperties: false
+    properties:
+      findings:
+        type: array
+        items:
+          type: object
+          required: [location, reason, suggestion]
+          properties:
+            location: {type: string}
+            reason: {type: string}
+            suggestion: {type: string}
+      evidence:
+        type: array
+        items: {type: string}
+      unchecked_items:
+        type: array
+        items: {type: string}

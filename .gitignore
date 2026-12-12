@@ -1,0 +1,56 @@
+**/target/
+**/target-msrv/
+**/target-linux/
+**/target-check/
+.toolchains/
+.uv-cache/
+
+# Generated distributions, runtime output and local test runs.
+/dist/
+/artifacts/
+/Test/.runs/
+/eval/planned/
+/eval/results/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Disposable test workspaces, never product source.
+.we-*/
+.wg-*/
+.hcv-*/
+.fault-*/
+.daemon-*/
+.process-recovery-*/
+
+
+# Verification evidence leaves the repository: tools/release/evidence-bundle.py packs it into a
+# release asset, and docs/history/verification/<version>.md records its hash. Only review records and
+# structural catalogues stay (tools/release/source-distribution.py, TRACKING_CATALOGUES).
+/tracking/*
+!/tracking/*.md
+!/tracking/baseline.json
+!/tracking/compatibility-matrix.json
+!/tracking/m0-requirement-coverage.json
+!/tracking/M6-ONT-CATALOG.json
+!/tracking/M7-COVERAGE.json
+!/tracking/M7-COVERAGE-PHI-review.json
+!/tracking/M7-COVERAGE-NFR-review.json
+!/tracking/M7-COVERAGE-terminology.json
+
+# iac check outputs. The four files check-m1-corpus.mjs reads by default stay; the rest is evidence.
+/plugness-iac/evidence/*
+!/plugness-iac/evidence/m1-invalid-fep.log
+!/plugness-iac/evidence/m1-invalid-development.log
+!/plugness-iac/evidence/m1-invalid-dynamic.log
+!/plugness-iac/evidence/m3-explain-catalog.json
+
+# Runtime state written by plugness inside fixture or evidence projects.
+**/.plugness/state/
+**/.plugness/live/

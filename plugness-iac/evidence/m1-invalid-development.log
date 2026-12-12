@@ -1,0 +1,9 @@
+   Compiling iac-model v0.1.0 (C:\Users\user\OneDrive\문서\ChatGPT\Plugness\Implement\plugness-iac\crates\iac-model)
+    Finished `test` profile [unoptimized] target(s) in 0.37s
+     Running tests\m1_invalid.rs (Implement\plugness-iac\target\debug\deps\m1_invalid-d68026689b753065.exe)
+
+running 1 test
+test yf_tst_04_positioned_model_invalid_corpus ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

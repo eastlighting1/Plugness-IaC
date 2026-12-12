@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema/budget.schema.json
+apiVersion: plugness/v1alpha1
+kind: Budget
+metadata:
+  name: large
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  limits:
+    # from: independent-fixture:1:1
+    session_usd: "20"
+  # from: independent-fixture:1:1
+  pricing:
+    # from: independent-fixture:1:1
+    models:
+      # from: independent-fixture:1:1
+      m-mid:
+        # from: independent-fixture:1:1
+        input_per_mtok: "3"
+        # from: independent-fixture:1:1
+        output_per_mtok: "15"
+    # from: independent-fixture:1:1
+    version: p1

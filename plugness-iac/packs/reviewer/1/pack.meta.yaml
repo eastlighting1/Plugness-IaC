@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: PackMeta
+name: reviewer
+version: 1
+description: Read-only role with a report format Check (findings, evidence, unchecked_items).
+scope: any
+uses: [plugness:pack/readonly@1]
+contentSha256: aec8a4cf82e7a261d88faa50166d2bc823982f83f5ad26941b8168323b4e9d0c

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=../schema/blueprint.schema.json
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: worker
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  instructions: Complete the task.
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    - Read
+    # from: independent-fixture:1:1
+    - orders.order_status
+  # from: independent-fixture:1:1
+  fence:
+    # from: independent-fixture:1:1
+    fs: read_only
+    # from: independent-fixture:1:1
+    net: "off"
+    # from: independent-fixture:1:1
+    shell: "off"
+  # from: independent-fixture:1:1
+  policy:
+    # from: independent-fixture:1:1
+    - read
+  # from: independent-fixture:1:1
+  check: result
+  # from: independent-fixture:1:1
+  budget: limited
+  # from: independent-fixture:1:1
+  egress: closed
+  # from: independent-fixture:1:1
+  secrets:
+    # from: independent-fixture:1:1
+    orders:
+      # from: independent-fixture:1:1
+      - secret://orders-db
+  # from: independent-fixture:1:1
+  knowledge: docs
+  # from: independent-fixture:1:1
+  cache: reviews

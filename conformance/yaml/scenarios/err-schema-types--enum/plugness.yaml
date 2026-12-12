@@ -1,0 +1,12 @@
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata: {name: demo}
+spec:
+  domains: [{id: main, paths: ["."]}]
+  default_domain: main
+  classes: {standard: {model: m, max_turns: 20}}
+---
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: worker}
+spec: {instructions: "Complete the task.", tools: [Read], fence: {fs: everything}}

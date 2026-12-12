@@ -1,0 +1,85 @@
+[
+  {
+    "kind": "Blueprint",
+    "name": "a",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "links": {
+        "allow": [
+          {
+            "to": "b"
+          }
+        ]
+      },
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Blueprint",
+    "name": "b",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "links": {
+        "allow": [
+          {
+            "to": "a"
+          }
+        ]
+      },
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Blueprint",
+    "name": "c",
+    "spec": {
+      "instructions": "Perform the assigned task.",
+      "links": {
+        "allow": [
+          {
+            "to": "c"
+          }
+        ]
+      },
+      "tools": [
+        "Read"
+      ],
+      "shield": []
+    }
+  },
+  {
+    "kind": "Project",
+    "name": "scenario",
+    "spec": {
+      "classes": {
+        "deep": {
+          "max_turns": 60,
+          "model": "m-mid"
+        },
+        "fast": {
+          "max_turns": 20,
+          "model": "m-mid"
+        },
+        "standard": {
+          "max_turns": 20,
+          "model": "m-mid"
+        }
+      },
+      "default_domain": "main",
+      "domains": [
+        {
+          "id": "main",
+          "paths": [
+            "."
+          ]
+        }
+      ]
+    }
+  }
+]

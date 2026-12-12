@@ -1,0 +1,23 @@
+{
+  "pack": "net-closed@1",
+  "overlays": [
+    {
+      "kind": "Blueprint",
+      "spec": {
+        "web": "on"
+      }
+    },
+    {
+      "kind": "Egress",
+      "spec": {
+        "allow": [
+          "example.com"
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "code": "PLG-5101"
+  },
+  "verification": "Core limits::check on pack-derived Project ceiling; full frontend merge pending4.5"
+}

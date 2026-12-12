@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: coder
+spec:
+  use: [plugness:pack/code-worker@1]
+  tools: [Bash, Read, Write]
+  instructions: |
+    Fix the code so that the tests of the repository pass.

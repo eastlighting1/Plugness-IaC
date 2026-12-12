@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: PackMeta
+name: readonly
+version: 1
+description: Read-only Fence, web off, file-write denial rules.
+scope: any
+uses: []
+contentSha256: 319bc80fdb3634b155d7de67d4f1e0a09fcf5e12bc51cde10dc19ecb0814305e

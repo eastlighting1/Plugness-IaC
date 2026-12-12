@@ -1,0 +1,17 @@
+{
+  "apiVersion": "plugness/v1alpha1",
+  "kind": "Extension",
+  "metadata": {
+    "name": "clf"
+  },
+  "spec": {
+    "type": "classifier",
+    "run": [
+      "node",
+      "plugness_ext/clf/main.js"
+    ],
+    "timeout": "2s",
+    "protocol": 1,
+    "code_sha256": "61148c77fe1788a77ebdf83e4bbf6c1fa8dcc777fa04dee8b4583e7be0e51292"
+  }
+}

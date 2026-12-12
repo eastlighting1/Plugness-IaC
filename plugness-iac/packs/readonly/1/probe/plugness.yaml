@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=.plugness/schema/project.schema.json
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata:
+  name: my-app
+spec:
+  domains: [default]
+  use: [plugness:pack/readonly@1]
+  classes:
+    standard: {model: sonnet, effort: medium, max_turns: 40}

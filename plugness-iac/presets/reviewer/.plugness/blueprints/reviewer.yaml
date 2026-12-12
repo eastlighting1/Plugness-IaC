@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: reviewer
+spec:
+  use: [plugness:pack/reviewer@1]
+  tools: [Read]
+  instructions: |
+    Review the project and report findings, evidence, and unchecked items.

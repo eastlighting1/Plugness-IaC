@@ -1,0 +1,4 @@
+[
+ {"name":"bundled-dependency-cycle","stage":"resolver","catalog":[{"name":"cycle","version":1,"uses":["plugness:pack/cycle@1"]}],"expected":{"code":"PLG-1003","file":null,"line":null,"column":null}},
+ {"name":"contribution-shape-conflict","stage":"merge-kernel","base":{"class":{}},"overlay":{"class":"standard"},"expected":{"code":"PLG-5001","file":"overlay.yaml","line":1,"column":1}}
+]

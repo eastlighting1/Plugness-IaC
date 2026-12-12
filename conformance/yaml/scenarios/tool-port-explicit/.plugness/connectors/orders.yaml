@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../schema/connector.schema.json
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: orders
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  type: sql
+  # from: independent-fixture:1:1
+  driver: sqlite
+  # from: independent-fixture:1:1
+  target: secret://orders-db
+  # from: independent-fixture:1:1
+  tools:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      name: order_status
+      description: Read order state
+      # from: independent-fixture:1:1
+      input:
+        # from: independent-fixture:1:1
+        properties:
+          # from: independent-fixture:1:1
+          id:
+            # from: independent-fixture:1:1
+            type: integer
+        # from: independent-fixture:1:1
+        required:
+          # from: independent-fixture:1:1
+          - id
+        # from: independent-fixture:1:1
+        type: object
+      # from: independent-fixture:1:1
+      query: select status, eta from orders where id = :id
+      # from: independent-fixture:1:1
+      returns:
+        # from: independent-fixture:1:1
+        - status
+        # from: independent-fixture:1:1
+        - eta
+      # from: independent-fixture:1:1
+      max_rows: 10
+      # from: independent-fixture:1:1
+      max_bytes: 65536

@@ -1,0 +1,85 @@
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata: {name: pack-defaults}
+spec:
+  domains:
+    - {id: default, paths: ["."]}
+  classes:
+    fast: {model: haiku, effort: low, max_turns: 20}
+    standard: {model: sonnet, effort: medium, max_turns: 40}
+    deep: {model: opus, effort: high, max_turns: 80}
+  requires: {egress: L1}
+  limits:
+    deny_rules:
+      - id: operator-deny-bash
+        tool: Bash
+        decide: deny
+        reason: "Operator commands of plugness are not available to an agent shell."
+        match:
+          any:
+            - {argv: [{any: [plugness, plugness.exe]}, {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", "--json", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+      - id: operator-deny-bash-task-accept
+        tool: Bash
+        decide: deny
+        reason: "Operator commands of plugness are not available to an agent shell."
+        match:
+          any:
+            - {argv: [{any: [plugness, plugness.exe]}, task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", "--json", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+      - id: operator-deny-powershell
+        tool: PowerShell
+        decide: deny
+        reason: "Operator commands of plugness are not available to an agent shell."
+        match:
+          any:
+            - {argv: [{any: [plugness, plugness.exe]}, {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", "--json", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+      - id: operator-deny-powershell-task-accept
+        tool: PowerShell
+        decide: deny
+        reason: "Operator commands of plugness are not available to an agent shell."
+        match:
+          any:
+            - {argv: [{any: [plugness, plugness.exe]}, task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", "--json", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+      - id: operator-deny-cmd
+        tool: cmd
+        decide: deny
+        reason: "Operator commands of plugness are not available to an agent shell."
+        match:
+          any:
+            - {argv: [{any: [plugness, plugness.exe]}, {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", "--json", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: ["--root", "--domain"]}, "*", {any: [approve, deny, live, control, apply, serve]}, "**"]}
+      - id: operator-deny-cmd-task-accept
+        tool: cmd
+        decide: deny
+        reason: "Operator commands of plugness are not available to an agent shell."
+        match:
+          any:
+            - {argv: [{any: [plugness, plugness.exe]}, task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, "--json", {any: ["--root", "--domain"]}, "*", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", "--json", task, accept, "**"]}
+            - {argv: [{any: [plugness, plugness.exe]}, {any: ["--root", "--domain"]}, "*", {any: ["--root", "--domain"]}, "*", task, accept, "**"]}

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schema/operations.schema.json
+apiVersion: plugness/v1alpha1
+kind: Operations
+metadata:
+  name: ops
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  dispatch:
+    # from: independent-fixture:1:1
+    max_concurrent: 2

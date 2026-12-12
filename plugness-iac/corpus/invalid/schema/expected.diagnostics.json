@@ -1,0 +1,10 @@
+{
+  "unknown-key.yaml": [{"code":"PLG-3104","line":7,"column":3,"hint":"did you mean \"tools\"?"}],
+  "enum.yaml": [{"code":"PLG-3111","line":8,"column":9,"hint":"did you mean \"read_only\"?"}],
+  "null.yaml": [{"code":"PLG-3106","line":5,"column":17,"hint":"omit the key"}],
+  "required.yaml": [{"code":"PLG-3105","line":5,"column":3,"hint":null}],
+  "name.yaml": [{"code":"PLG-3108","line":3,"column":18,"hint":null}],
+  "range.yaml": [{"code":"PLG-3107","line":5,"column":17,"hint":null}],
+  "cross-field.yaml": [{"code":"PLG-3115","line":4,"column":7,"hint":null}],
+  "conditional.yaml": [{"code":"PLG-3114","line":7,"column":26,"hint":null}]
+}

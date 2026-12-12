@@ -1,0 +1,284 @@
+{
+  "$defs": {},
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "plugness/v1alpha1"
+    },
+    "kind": {
+      "const": "Budget"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "day_usd": {
+              "oneOf": [
+                {
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                  "type": "string",
+                  "x-plugness-apply": "P2",
+                  "x-plugness-merge": "min",
+                  "x-plugness-mutability": "approval",
+                  "x-plugness-type": "UsdAmount"
+                },
+                {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "x-plugness-apply": "P2",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "approval"
+            },
+            "domain_usd": {
+              "oneOf": [
+                {
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                  "type": "string",
+                  "x-plugness-apply": "P2",
+                  "x-plugness-merge": "min",
+                  "x-plugness-mutability": "approval",
+                  "x-plugness-type": "UsdAmount"
+                },
+                {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "x-plugness-apply": "P2",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "approval"
+            },
+            "session_usd": {
+              "oneOf": [
+                {
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                  "type": "string",
+                  "x-plugness-apply": "P2",
+                  "x-plugness-merge": "min",
+                  "x-plugness-mutability": "approval",
+                  "x-plugness-type": "UsdAmount"
+                },
+                {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "x-plugness-apply": "P2",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "approval"
+            },
+            "task_usd": {
+              "oneOf": [
+                {
+                  "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                  "type": "string",
+                  "x-plugness-apply": "P2",
+                  "x-plugness-merge": "min",
+                  "x-plugness-mutability": "approval",
+                  "x-plugness-type": "UsdAmount"
+                },
+                {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "x-plugness-apply": "P2",
+              "x-plugness-merge": "min",
+              "x-plugness-mutability": "approval"
+            }
+          },
+          "type": "object",
+          "x-plugness-apply": "P2",
+          "x-plugness-merge": "min",
+          "x-plugness-mutability": "approval"
+        },
+        "on_exhausted": {
+          "default": "waiting",
+          "enum": [
+            "waiting",
+            "failed"
+          ],
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "pricing": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "models": {
+                  "additionalProperties": false,
+                  "maxProperties": 256,
+                  "minProperties": 1,
+                  "patternProperties": {
+                    "^[\\s\\S]*$": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cache_read_per_mtok": {
+                          "oneOf": [
+                            {
+                              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "UsdAmount"
+                            },
+                            {
+                              "minimum": 0,
+                              "type": "number"
+                            }
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        },
+                        "cache_write_per_mtok": {
+                          "oneOf": [
+                            {
+                              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "UsdAmount"
+                            },
+                            {
+                              "minimum": 0,
+                              "type": "number"
+                            }
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        },
+                        "input_per_mtok": {
+                          "oneOf": [
+                            {
+                              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "UsdAmount"
+                            },
+                            {
+                              "minimum": 0,
+                              "type": "number"
+                            }
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        },
+                        "max_output_tokens": {
+                          "maximum": 10000000,
+                          "minimum": 1,
+                          "type": "integer",
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        },
+                        "output_per_mtok": {
+                          "oneOf": [
+                            {
+                              "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,6})?$",
+                              "type": "string",
+                              "x-plugness-apply": "P4",
+                              "x-plugness-mutability": "immutable",
+                              "x-plugness-type": "UsdAmount"
+                            },
+                            {
+                              "minimum": 0,
+                              "type": "number"
+                            }
+                          ],
+                          "x-plugness-apply": "P4",
+                          "x-plugness-mutability": "immutable"
+                        }
+                      },
+                      "required": [
+                        "input_per_mtok",
+                        "output_per_mtok"
+                      ],
+                      "type": "object",
+                      "x-plugness-apply": "P4",
+                      "x-plugness-mutability": "immutable"
+                    }
+                  },
+                  "propertyNames": {
+                    "pattern": "^[^\\u0000]*$",
+                    "type": "string",
+                    "x-plugness-type": "string"
+                  },
+                  "type": "object",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                },
+                "version": {
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "required": [
+                "version",
+                "models"
+              ],
+              "type": "object",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            {
+              "pattern": "^file://.+$",
+              "type": "string"
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "waiting_timeout": {
+          "default": "1h",
+          "pattern": "^[1-9][0-9]*(ms|s|m|h|d)$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-type": "Duration"
+        }
+      },
+      "required": [
+        "limits",
+        "pricing"
+      ],
+      "title": "Budget spec",
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

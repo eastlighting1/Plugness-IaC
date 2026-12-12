@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../.plugness/schema/extension.schema.json
+apiVersion: plugness/v1alpha1
+kind: Extension
+metadata:
+  name: ext-check
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  type: check
+  # from: independent-fixture:1:1
+  run:
+    # from: independent-fixture:1:1
+    - node
+    # from: independent-fixture:1:1
+    - plugness_ext/ext-check/main.js
+  # from: independent-fixture:1:1
+  timeout: 2s
+  # from: independent-fixture:1:1
+  protocol: 1
+  # from: independent-fixture:1:1
+  code_sha256: 61148c77fe1788a77ebdf83e4bbf6c1fa8dcc777fa04dee8b4583e7be0e51292

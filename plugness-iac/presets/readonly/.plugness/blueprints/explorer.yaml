@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: explorer
+spec:
+  tools: [Read]
+  instructions: |
+    Explore the project and report findings without changing files.

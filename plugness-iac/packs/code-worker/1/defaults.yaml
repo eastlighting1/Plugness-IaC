@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: pack-defaults}
+spec:
+  tools: [Bash, Read, Write]
+  fence: {fs: workcell, net: off, shell: on}
+  web: off
+  policy: [code-worker-policy, code-worker-shell-ask]

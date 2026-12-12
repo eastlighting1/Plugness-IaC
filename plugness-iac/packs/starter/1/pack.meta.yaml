@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: PackMeta
+name: starter
+version: 1
+description: Class presets, default Domain, required level L1, operator deny rules, default Shield.
+scope: project
+uses: [plugness:pack/shield-basic@1]
+contentSha256: e9ab9115acc45f2cd0614c23c8e5e31463c62991c647df9a7fb383ccb11aa6a8

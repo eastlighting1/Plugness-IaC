@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../schema/routes.schema.json
+apiVersion: plugness/v1alpha1
+kind: Routes
+metadata:
+  name: hub
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  hub:
+    # from: independent-fixture:1:1
+    routes:
+      # from: independent-fixture:1:1
+      -
+        # from: independent-fixture:1:1
+        from: coder@main
+        # from: independent-fixture:1:1
+        id: r1
+        # from: independent-fixture:1:1
+        to: reviewer@main
+        # from: independent-fixture:1:1
+        types:
+          # from: independent-fixture:1:1
+          - submit
+          # from: independent-fixture:1:1
+          - question
+    # from: independent-fixture:1:1
+    queue_limit: 100
+    # from: independent-fixture:1:1
+    max_payload_bytes: 32768

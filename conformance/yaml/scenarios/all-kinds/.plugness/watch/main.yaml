@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=../schema/watch.schema.json
+apiVersion: plugness/v1alpha1
+kind: Watch
+metadata:
+  name: main
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  export:
+    # from: independent-fixture:1:1
+    otlp:
+      # from: independent-fixture:1:1
+      enabled: false

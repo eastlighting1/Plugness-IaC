@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=.plugness/schema/project.schema.json
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata:
+  name: my-app
+spec:
+  domains: [default]
+  use: [plugness:pack/starter@1]

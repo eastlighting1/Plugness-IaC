@@ -1,0 +1,16 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: pack-defaults}
+spec:
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  web: off
+  policy: [readonly-policy]
+---
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata: {name: pack-defaults}
+spec:
+  limits:
+    fence: {fs: read_only, shell: off}
+    net: {web: off}

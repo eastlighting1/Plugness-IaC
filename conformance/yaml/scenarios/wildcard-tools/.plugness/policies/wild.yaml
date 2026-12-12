@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../schema/policy.schema.json
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: wild
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  rules:
+    # from: independent-fixture:1:1
+    -
+      # from: independent-fixture:1:1
+      # from: independent-fixture:1:1
+      id: wild
+      # from: independent-fixture:1:1
+      tool: Read*
+      decide: allow

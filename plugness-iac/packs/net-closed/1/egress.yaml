@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Egress
+metadata:
+  name: net-closed
+  description: No host is allowed and no IP literal is allowed.
+spec:
+  allow: []
+  allow_ip: []

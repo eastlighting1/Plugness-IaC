@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schema/egress.schema.json
+apiVersion: plugness/v1alpha1
+kind: Egress
+metadata:
+  name: closed
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  allow: []
+  # from: independent-fixture:1:1
+  ports: []

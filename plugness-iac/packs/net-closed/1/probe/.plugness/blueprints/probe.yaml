@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: probe
+spec:
+  tools: [Read]
+  instructions: |
+    Exercise the bundled pack in a minimal project.
+  shield: []

@@ -1,0 +1,4 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: Bad}
+spec: {instructions: task, tools: [Read]}

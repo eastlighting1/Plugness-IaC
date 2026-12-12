@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schema/brief.schema.json
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: task-1
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  from: task-template
+  # from: independent-fixture:1:1
+  values:
+    # from: independent-fixture:1:1
+    base_commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    # from: independent-fixture:1:1
+    done_criteria:
+      # from: independent-fixture:1:1
+      - checked
+    # from: independent-fixture:1:1
+    goal: review
+    # from: independent-fixture:1:1
+    hint: be precise
+    # from: independent-fixture:1:1
+    task_id: task-1

@@ -1,0 +1,9 @@
+{
+  "pack": "readonly@1",
+  "tool": "Write",
+  "expected": {
+    "decision": "deny",
+    "rule": "readonly-policy/deny-write"
+  },
+  "verification": "Core PolicySet directly, not end-to-end host execution"
+}

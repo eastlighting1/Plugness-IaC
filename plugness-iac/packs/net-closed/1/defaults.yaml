@@ -1,0 +1,14 @@
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata: {name: pack-defaults}
+spec:
+  web: off
+  fence: {net: off}
+  egress: net-closed
+---
+apiVersion: plugness/v1alpha1
+kind: Project
+metadata: {name: pack-defaults}
+spec:
+  limits:
+    net: {web: off, allow: []}

@@ -1,0 +1,501 @@
+{
+  "$defs": {},
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "const": "plugness/v1alpha1"
+    },
+    "kind": {
+      "const": "Brief"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "spec": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "from"
+                ]
+              },
+              {
+                "required": [
+                  "values"
+                ]
+              }
+            ]
+          },
+          "properties": {
+            "optional": {
+              "default": [],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "references": {
+              "default": [],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "required": {
+              "default": [
+                "base_commit",
+                "done_criteria",
+                "goal",
+                "task_id"
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            "types": {
+              "default": {
+                "base_commit": "string",
+                "done_criteria": "list",
+                "goal": "string",
+                "task_id": "string"
+              },
+              "x-plugness-apply": "P4",
+              "x-plugness-default-merge": "deep",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "required": [
+            "template"
+          ]
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "required"
+                ]
+              },
+              {
+                "required": [
+                  "optional"
+                ]
+              },
+              {
+                "required": [
+                  "types"
+                ]
+              },
+              {
+                "required": [
+                  "template"
+                ]
+              },
+              {
+                "required": [
+                  "references"
+                ]
+              }
+            ]
+          },
+          "required": [
+            "from",
+            "values"
+          ]
+        }
+      ],
+      "properties": {
+        "from": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "type": "string",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable",
+          "x-plugness-type": "Name"
+        },
+        "optional": {
+          "oneOf": [
+            {
+              "items": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-type": "VarName"
+              },
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true,
+              "x-plugness-apply": "P4",
+              "x-plugness-collection": "set",
+              "x-plugness-disjoint-with": "required",
+              "x-plugness-mutability": "immutable"
+            },
+            {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "$append": {
+                  "items": {
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "VarName"
+                  },
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-disjoint-with": "required",
+                  "x-plugness-mutability": "immutable"
+                },
+                "$prepend": {
+                  "items": {
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "VarName"
+                  },
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-disjoint-with": "required",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "references": {
+          "oneOf": [
+            {
+              "items": {
+                "pattern": "^file://.+$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-type": "FileUri"
+              },
+              "minItems": 0,
+              "type": "array",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            },
+            {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "$append": {
+                  "items": {
+                    "pattern": "^file://.+$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "FileUri"
+                  },
+                  "minItems": 0,
+                  "type": "array",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                },
+                "$prepend": {
+                  "items": {
+                    "pattern": "^file://.+$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "FileUri"
+                  },
+                  "minItems": 0,
+                  "type": "array",
+                  "x-plugness-apply": "P4",
+                  "x-plugness-mutability": "immutable"
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "required": {
+          "oneOf": [
+            {
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "base_commit"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "done_criteria"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "goal"
+                  }
+                },
+                {
+                  "contains": {
+                    "const": "task_id"
+                  }
+                }
+              ],
+              "items": {
+                "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                "type": "string",
+                "x-plugness-apply": "P4",
+                "x-plugness-mutability": "immutable",
+                "x-plugness-type": "VarName"
+              },
+              "maxItems": 64,
+              "minItems": 0,
+              "type": "array",
+              "uniqueItems": true,
+              "x-plugness-apply": "P4",
+              "x-plugness-collection": "set",
+              "x-plugness-mutability": "immutable",
+              "x-plugness-required-members": [
+                "base_commit",
+                "done_criteria",
+                "goal",
+                "task_id"
+              ]
+            },
+            {
+              "additionalProperties": false,
+              "minProperties": 1,
+              "properties": {
+                "$append": {
+                  "allOf": [
+                    {
+                      "contains": {
+                        "const": "base_commit"
+                      }
+                    },
+                    {
+                      "contains": {
+                        "const": "done_criteria"
+                      }
+                    },
+                    {
+                      "contains": {
+                        "const": "goal"
+                      }
+                    },
+                    {
+                      "contains": {
+                        "const": "task_id"
+                      }
+                    }
+                  ],
+                  "items": {
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "VarName"
+                  },
+                  "maxItems": 64,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-required-members": [
+                    "base_commit",
+                    "done_criteria",
+                    "goal",
+                    "task_id"
+                  ]
+                },
+                "$prepend": {
+                  "allOf": [
+                    {
+                      "contains": {
+                        "const": "base_commit"
+                      }
+                    },
+                    {
+                      "contains": {
+                        "const": "done_criteria"
+                      }
+                    },
+                    {
+                      "contains": {
+                        "const": "goal"
+                      }
+                    },
+                    {
+                      "contains": {
+                        "const": "task_id"
+                      }
+                    }
+                  ],
+                  "items": {
+                    "pattern": "^[a-z][a-z0-9_]{0,63}$",
+                    "type": "string",
+                    "x-plugness-apply": "P4",
+                    "x-plugness-mutability": "immutable",
+                    "x-plugness-type": "VarName"
+                  },
+                  "maxItems": 64,
+                  "minItems": 0,
+                  "type": "array",
+                  "uniqueItems": true,
+                  "x-plugness-apply": "P4",
+                  "x-plugness-collection": "set",
+                  "x-plugness-mutability": "immutable",
+                  "x-plugness-required-members": [
+                    "base_commit",
+                    "done_criteria",
+                    "goal",
+                    "task_id"
+                  ]
+                }
+              },
+              "type": "object"
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "template": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^\\u0000]+$",
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-maxBytes": 65536,
+              "x-plugness-mutability": "immutable",
+              "x-plugness-type": "BriefTemplate"
+            },
+            {
+              "pattern": "^file://.+$",
+              "type": "string"
+            }
+          ],
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "types": {
+          "additionalProperties": false,
+          "minProperties": 0,
+          "patternProperties": {
+            "^[\\s\\S]*$": {
+              "enum": [
+                "string",
+                "integer",
+                "boolean",
+                "list"
+              ],
+              "type": "string",
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string",
+            "x-plugness-type": "VarName"
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        },
+        "values": {
+          "additionalProperties": false,
+          "minProperties": 0,
+          "patternProperties": {
+            "^[\\s\\S]*$": {
+              "anyOf": [
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": [
+                    "string",
+                    "integer",
+                    "boolean"
+                  ]
+                },
+                {
+                  "oneOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "minProperties": 1,
+                      "properties": {
+                        "$append": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "$prepend": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              ],
+              "x-plugness-apply": "P4",
+              "x-plugness-mutability": "immutable"
+            }
+          },
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string",
+            "x-plugness-type": "VarName"
+          },
+          "type": "object",
+          "x-plugness-apply": "P4",
+          "x-plugness-mutability": "immutable"
+        }
+      },
+      "title": "Brief spec",
+      "type": "object",
+      "x-plugness-apply": "P4",
+      "x-plugness-mutability": "immutable"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "type": "object"
+}

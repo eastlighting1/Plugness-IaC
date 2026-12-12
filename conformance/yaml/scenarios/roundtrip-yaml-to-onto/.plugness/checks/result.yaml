@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../schema/check.schema.json
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: result
+# from: independent-fixture:1:1
+spec:
+  # from: independent-fixture:1:1
+  schema:
+    # from: independent-fixture:1:1
+    type: object

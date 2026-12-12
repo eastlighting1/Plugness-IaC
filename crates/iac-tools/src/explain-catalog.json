@@ -1,0 +1,248 @@
+[
+  {
+    "code": "PLG-1001",
+    "cause": "No `plugness.yaml` in the directory or any parent.",
+    "resolution": "Run `plugness init` in the project root or pass `--root`.",
+    "example": "`plugness init --preset code-worker`"
+  },
+  {
+    "code": "PLG-1002",
+    "cause": "A path or `file://` value resolves outside the project root.",
+    "resolution": "Keep every reference below the project root.",
+    "example": "`instructions: file://../secret.md`"
+  },
+  {
+    "code": "PLG-1003",
+    "cause": "A link loop or a pack dependency cycle.",
+    "resolution": "Remove one link of the cycle.",
+    "example": "pack `a` uses `b`, `b` uses `a`"
+  },
+  {
+    "code": "PLG-1004",
+    "cause": "A file cannot be opened or read.",
+    "resolution": "Check that the file exists and is readable.",
+    "example": "`include: [missing.yaml]`"
+  },
+  {
+    "code": "PLG-1005",
+    "cause": "A file or the project is larger than the frontend limit.",
+    "resolution": "Split the file; limit 1 MiB per file, 16 MiB in total.",
+    "example": "a 2 MiB YAML file"
+  },
+  {
+    "code": "PLG-1006",
+    "cause": "A symbolic link, junction, or reparse point leaves the project root.",
+    "resolution": "Replace the link by a real directory or file.",
+    "example": "`.plugness/policies -> /etc`"
+  },
+  {
+    "code": "PLG-1007",
+    "cause": "A path is not allowed: reserved name, `..`, backslash, `.yml` file, subdirectory in a kind folder, or a case collision.",
+    "resolution": "Rename or move the file; list files of subdirectories in `spec.include`.",
+    "example": "`.plugness/policies/nul.yaml`"
+  },
+  {
+    "code": "PLG-1101",
+    "cause": "A `use:` entry has no integer version.",
+    "resolution": "Write `plugness:pack/<name>@<integer>`.",
+    "example": "`use: [plugness:pack/starter]`"
+  },
+  {
+    "code": "PLG-1102",
+    "cause": "The pack name is not bundled.",
+    "resolution": "Run `plugness pack list`.",
+    "example": "`plugness:pack/starter-x@1`"
+  },
+  {
+    "code": "PLG-1103",
+    "cause": "The pack has no such version.",
+    "resolution": "Use a listed version.",
+    "example": "`plugness:pack/starter@9`"
+  },
+  {
+    "code": "PLG-1201",
+    "cause": "The content of a pack differs from `packs.lock`, or the pack is not recorded.",
+    "resolution": "Review the pack change, then run `plugness pack lock`.",
+    "example": "lock holds an older hash"
+  },
+  {
+    "code": "PLG-1301",
+    "cause": "An `include` entry matches no file.",
+    "resolution": "Fix the path in `spec.include`.",
+    "example": "`include: [extra/]` with an empty directory"
+  },
+  {
+    "code": "PLG-1401",
+    "cause": "A `use:` entry uses a URL scheme (remote content).",
+    "resolution": "Use a bundled pack or copy the content into the project.",
+    "example": "`use: [https://example.com/p@1]`"
+  },
+  {
+    "code": "PLG-2001",
+    "cause": "A mapping has two equal keys.",
+    "resolution": "Remove one key.",
+    "example": "`a: 1` and `a: 2`"
+  },
+  {
+    "code": "PLG-2002",
+    "cause": "The file uses a YAML anchor or alias.",
+    "resolution": "Repeat the content, or reuse it through `use:`.",
+    "example": "`x: &a 1` / `y: *a`"
+  },
+  {
+    "code": "PLG-2003",
+    "cause": "The file uses a YAML tag.",
+    "resolution": "Remove the tag.",
+    "example": "`x: !!str 1`"
+  },
+  {
+    "code": "PLG-2004",
+    "cause": "The file uses the merge key `<<`.",
+    "resolution": "Write the keys out, or reuse through `use:`.",
+    "example": "`<<: {a: 1}`"
+  },
+  {
+    "code": "PLG-2005",
+    "cause": "The text is not valid YAML of the accepted subset.",
+    "resolution": "Fix the syntax at the given position.",
+    "example": "`a: [1, 2`"
+  },
+  {
+    "code": "PLG-2006",
+    "cause": "A limit of the parser is exceeded (size, depth, nodes, scalar length, items, documents, steps).",
+    "resolution": "Reduce the input below the limit named in the message.",
+    "example": "nesting depth 25"
+  },
+  {
+    "code": "PLG-2007",
+    "cause": "The file is not UTF-8 or has a forbidden control character.",
+    "resolution": "Save the file as UTF-8.",
+    "example": "a Latin-1 file"
+  },
+  {
+    "code": "PLG-2008",
+    "cause": "A document is not a mapping.",
+    "resolution": "Start each document with `apiVersion`.",
+    "example": "`--- 5`"
+  },
+  {
+    "code": "PLG-3101",
+    "cause": "An envelope member is missing or invalid.",
+    "resolution": "Write `apiVersion`, `kind`, `metadata.name`, `spec`.",
+    "example": "no `metadata`"
+  },
+  {
+    "code": "PLG-3102",
+    "cause": "The `apiVersion` is not supported (error) or is deprecated (warning).",
+    "resolution": "Run `plugness migrate`.",
+    "example": "`apiVersion: plugness/v9`"
+  },
+  {
+    "code": "PLG-3103",
+    "cause": "The `kind` is unknown.",
+    "resolution": "Use one of the 15 kinds.",
+    "example": "`kind: Blueprnt`"
+  },
+  {
+    "code": "PLG-3104",
+    "cause": "A key is not part of the schema.",
+    "resolution": "Fix the spelling; see the hint.",
+    "example": "`toools: [Read]`"
+  },
+  {
+    "code": "PLG-3105",
+    "cause": "A required key is missing.",
+    "resolution": "Add the key.",
+    "example": "a Blueprint without `instructions`"
+  },
+  {
+    "code": "PLG-3106",
+    "cause": "A value has the wrong type (also null).",
+    "resolution": "Write the type named in the message; omit a key instead of a null.",
+    "example": "`max_turns: \"ten\"`"
+  },
+  {
+    "code": "PLG-3107",
+    "cause": "A value violates a pattern, range, size, uniqueness, or Regex dialect rule (for example an inline flag `(?i)`).",
+    "resolution": "Change the value as the message states.",
+    "example": "`session_usd: -1`"
+  },
+  {
+    "code": "PLG-3108",
+    "cause": "A resource name is invalid.",
+    "resolution": "Use lower-case letters, digits, hyphens; at most 64; not `pack-defaults`.",
+    "example": "`name: My_App`"
+  },
+  {
+    "code": "PLG-3109",
+    "cause": "Two documents in one file define the same kind and name.",
+    "resolution": "Rename one.",
+    "example": "two `Policy` named `p`"
+  },
+  {
+    "code": "PLG-3111",
+    "cause": "A value is not in the allowed set.",
+    "resolution": "Use an allowed value; see the hint.",
+    "example": "`fs: read-only`"
+  },
+  {
+    "code": "PLG-3114",
+    "cause": "A key is not allowed here or a condition for it is not met.",
+    "resolution": "Remove the key or satisfy the condition.",
+    "example": "`fence.paths` with `fs: workcell`"
+  },
+  {
+    "code": "PLG-3115",
+    "cause": "A cross-field rule is violated.",
+    "resolution": "Change the fields as the message states.",
+    "example": "a `Check` without `schema` and `commands`"
+  },
+  {
+    "code": "PLG-4001",
+    "cause": "A referenced resource does not exist.",
+    "resolution": "Define it or fix the name.",
+    "example": "`policy: [nope]`"
+  },
+  {
+    "code": "PLG-4002",
+    "cause": "Two files define the same kind and name.",
+    "resolution": "Rename or delete one.",
+    "example": "`policies/a.yaml` and `policies/b.yaml` both define `Policy/p`"
+  },
+  {
+    "code": "PLG-4003",
+    "cause": "A name refers to a resource of another kind.",
+    "resolution": "Refer to the right kind.",
+    "example": "`check: per-review` where `per-review` is a Budget"
+  },
+  {
+    "code": "PLG-4004",
+    "cause": "A Domain is not declared.",
+    "resolution": "Add it to `Project.spec.domains`.",
+    "example": "`domains: [web]` in a Blueprint"
+  },
+  {
+    "code": "PLG-5001",
+    "cause": "Two layers give values of different shapes to one key.",
+    "resolution": "Make both layers use the same shape.",
+    "example": "map against scalar"
+  },
+  {
+    "code": "PLG-5002",
+    "cause": "`$append` or `$prepend` is used on a value that is not a list.",
+    "resolution": "Use the operator only for lists.",
+    "example": "`class: {$append: [x]}`"
+  },
+  {
+    "code": "PLG-5003",
+    "cause": "Two rules, or a rule and an explicit value, set one target to different values.",
+    "resolution": "Change one of them; file order does not decide.",
+    "example": "two rules with different `file_access`"
+  },
+  {
+    "code": "PLG-5004",
+    "cause": "A rule edits a resource that other Blueprints also use.",
+    "resolution": "Give the target its own resource, or accept the effect on all users.",
+    "example": "rule edits Check `report-format` used by two Blueprints"
+  }
+]

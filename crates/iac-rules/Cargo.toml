@@ -1,0 +1,20 @@
+[package]
+name = "iac-rules"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[dependencies]
+iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
+iac-loader = { version = "0.1.0", path = "../iac-loader" }
+iac-model = { version = "0.1.0", path = "../iac-model" }
+iac-packs = { version = "0.1.0", path = "../iac-packs" }
+iac-merge = { version = "0.1.0", path = "../iac-merge" }
+plugness-ir = { version = "0.1.0", path = "../plugness-ir" }
+plugness-types = { version = "0.1.0", path = "../plugness-types" }
+serde_json = "1.0"
+[lints]
+workspace = true
+[dev-dependencies]
+iac-tools = { version = "0.1.0", path = "../iac-tools" }
+iac-diagnostics = { version = "0.1.0", path = "../iac-diagnostics" }

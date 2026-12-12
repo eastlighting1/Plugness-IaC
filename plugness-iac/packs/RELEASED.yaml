@@ -1,0 +1,20 @@
+# Immutable released pack content hashes.
+packs:
+  - name: code-worker
+    version: 1
+    contentSha256: 0192772ef33cfa7cfa507c57cfe80a479c4391ca839b94a71d2e85540df117f3
+  - name: net-closed
+    version: 1
+    contentSha256: 476eb057734d1bd77bbdbbc1d4d1d807a56561a8f226e5829666a2aeaab255d7
+  - name: readonly
+    version: 1
+    contentSha256: 319bc80fdb3634b155d7de67d4f1e0a09fcf5e12bc51cde10dc19ecb0814305e
+  - name: reviewer
+    version: 1
+    contentSha256: aec8a4cf82e7a261d88faa50166d2bc823982f83f5ad26941b8168323b4e9d0c
+  - name: shield-basic
+    version: 1
+    contentSha256: a8f8d40bba172a27f35778d6409be50e1d30f00adceeb7120e2f440d98e0399a
+  - name: starter
+    version: 1
+    contentSha256: e9ab9115acc45f2cd0614c23c8e5e31463c62991c647df9a7fb383ccb11aa6a8

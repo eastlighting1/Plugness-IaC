@@ -1,0 +1,317 @@
+[
+  {
+    "name": "unknown-toools",
+    "stage": "model",
+    "file": "unknown-toools.yaml",
+    "expected": [
+      {
+        "code": "PLG-3104",
+        "file": "unknown-toools.yaml",
+        "line": 1,
+        "column": 128
+      }
+    ]
+  },
+  {
+    "name": "unknown-classs",
+    "stage": "model",
+    "file": "unknown-classs.yaml",
+    "expected": [
+      {
+        "code": "PLG-3104",
+        "file": "unknown-classs.yaml",
+        "line": 1,
+        "column": 128
+      }
+    ]
+  },
+  {
+    "name": "unknown-checkk",
+    "stage": "model",
+    "file": "unknown-checkk.yaml",
+    "expected": [
+      {
+        "code": "PLG-3104",
+        "file": "unknown-checkk.yaml",
+        "line": 1,
+        "column": 128
+      }
+    ]
+  },
+  {
+    "name": "type-instructions",
+    "stage": "model",
+    "file": "type-instructions.yaml",
+    "expected": [
+      {
+        "code": "PLG-3106",
+        "file": "type-instructions.yaml",
+        "line": 1,
+        "column": 104
+      }
+    ]
+  },
+  {
+    "name": "type-tools",
+    "stage": "model",
+    "file": "type-tools.yaml",
+    "expected": [
+      {
+        "code": "PLG-3106",
+        "file": "type-tools.yaml",
+        "line": 1,
+        "column": 119
+      }
+    ]
+  },
+  {
+    "name": "type-class",
+    "stage": "model",
+    "file": "type-class.yaml",
+    "expected": [
+      {
+        "code": "PLG-3106",
+        "file": "type-class.yaml",
+        "line": 1,
+        "column": 136
+      }
+    ]
+  },
+  {
+    "name": "empty-instructions",
+    "stage": "model",
+    "file": "empty-instructions.yaml",
+    "expected": [
+      {
+        "code": "PLG-3107",
+        "file": "empty-instructions.yaml",
+        "line": 1,
+        "column": 104
+      }
+    ]
+  },
+  {
+    "name": "template-grammar",
+    "stage": "model",
+    "file": "template-grammar.yaml",
+    "expected": [
+      {
+        "code": "PLG-3107",
+        "file": "template-grammar.yaml",
+        "line": 1,
+        "column": 96
+      }
+    ]
+  },
+  {
+    "name": "invalid-template-name",
+    "stage": "model",
+    "file": "invalid-template-name.yaml",
+    "expected": [
+      {
+        "code": "PLG-3107",
+        "file": "invalid-template-name.yaml",
+        "line": 1,
+        "column": 96
+      }
+    ]
+  },
+  {
+    "name": "missing-policy",
+    "stage": "model",
+    "file": "missing-policy.yaml",
+    "expected": [
+      {
+        "code": "PLG-4001",
+        "file": "missing-policy.yaml",
+        "line": 1,
+        "column": 138
+      }
+    ]
+  },
+  {
+    "name": "missing-budget",
+    "stage": "model",
+    "file": "missing-budget.yaml",
+    "expected": [
+      {
+        "code": "PLG-4001",
+        "file": "missing-budget.yaml",
+        "line": 1,
+        "column": 137
+      }
+    ]
+  },
+  {
+    "name": "missing-shield",
+    "stage": "model",
+    "file": "missing-shield.yaml",
+    "expected": [
+      {
+        "code": "PLG-4001",
+        "file": "missing-shield.yaml",
+        "line": 1,
+        "column": 138
+      }
+    ]
+  },
+  {
+    "name": "invalid-version",
+    "stage": "model",
+    "file": "invalid-version.yaml",
+    "expected": [
+      {
+        "code": "PLG-3102",
+        "file": "invalid-version.yaml",
+        "line": 1,
+        "column": 15
+      }
+    ]
+  },
+  {
+    "name": "invalid-kind",
+    "stage": "model",
+    "file": "invalid-kind.yaml",
+    "expected": [
+      {
+        "code": "PLG-3103",
+        "file": "invalid-kind.yaml",
+        "line": 1,
+        "column": 42
+      }
+    ]
+  },
+  {
+    "name": "invalid-name",
+    "stage": "model",
+    "file": "invalid-name.yaml",
+    "expected": [
+      {
+        "code": "PLG-3108",
+        "file": "invalid-name.yaml",
+        "line": 1,
+        "column": 73
+      }
+    ]
+  },
+  {
+    "name": "enum",
+    "stage": "model",
+    "file": "enum.yaml",
+    "expected": [
+      {
+        "code": "PLG-3111",
+        "file": "enum.yaml",
+        "line": 1,
+        "column": 142
+      }
+    ]
+  },
+  {
+    "name": "conditional",
+    "stage": "model",
+    "file": "conditional.yaml",
+    "expected": [
+      {
+        "code": "PLG-3114",
+        "file": "conditional.yaml",
+        "line": 1,
+        "column": 153
+      }
+    ]
+  },
+  {
+    "name": "crossfield",
+    "stage": "model",
+    "file": "crossfield.yaml",
+    "expected": [
+      {
+        "code": "PLG-3115",
+        "file": "crossfield.yaml",
+        "line": 1,
+        "column": 84
+      }
+    ]
+  },
+  {
+    "name": "missing-instructions",
+    "stage": "model",
+    "file": "missing-instructions.yaml",
+    "expected": [
+      {
+        "code": "PLG-3105",
+        "file": "missing-instructions.yaml",
+        "line": 1,
+        "column": 88
+      }
+    ]
+  },
+  {
+    "name": "domain",
+    "stage": "model",
+    "file": "domain.yaml",
+    "expected": [
+      {
+        "code": "PLG-4004",
+        "file": "domain.yaml",
+        "line": 1,
+        "column": 139
+      }
+    ]
+  },
+  {
+    "name": "envelope",
+    "stage": "model",
+    "file": "envelope.yaml",
+    "expected": [
+      {
+        "code": "PLG-3101",
+        "file": "envelope.yaml",
+        "line": 1,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "name": "duplicate-document",
+    "stage": "model",
+    "file": "duplicate-document.yaml",
+    "expected": [
+      {
+        "code": "PLG-3109",
+        "file": "duplicate-document.yaml",
+        "line": 3,
+        "column": 73
+      }
+    ]
+  },
+  {
+    "name": "duplicate-files",
+    "stage": "model",
+    "files": [
+      "duplicate-file-a.yaml",
+      "duplicate-file-b.yaml"
+    ],
+    "expected": [
+      {
+        "code": "PLG-4002",
+        "file": "duplicate-file-b.yaml",
+        "line": 1,
+        "column": 73
+      }
+    ]
+  },
+  {
+    "name": "wrong-kind",
+    "stage": "model",
+    "file": "wrong-kind.yaml",
+    "expected": [
+      {
+        "code": "PLG-4003",
+        "file": "wrong-kind.yaml",
+        "line": 1,
+        "column": 138
+      }
+    ]
+  }
+]
