@@ -19,6 +19,10 @@
   <a href="#architecture">Architecture</a>
 </p>
 
+<p align="center">
+  <strong>English</strong> | <a href="README.ko.md">한국어</a>
+</p>
+
 `Plugness IaC` is the strict YAML frontend (`plugness-frontend-yaml`) for [Plugness](https://github.com/eastlighting1/plugness). Unlike permissive YAML loaders that silently coerce types or expand hidden anchors, **Plugness IaC parses strict, positioned YAML with a lossless CST, merges layered packs with full origin provenance, compiles `rules:` shorthand and Brief templates, and emits Plugness's canonical IR over a read-only JSON-RPC protocol**.
 
 ## Quickstart
