@@ -242,7 +242,7 @@ plugness-ir ◄── (shared with iac-model, iac-packs, iac-merge, iac-rules, i
 
 ## Building from Source
 
-This repository owns its Cargo workspace and release version. `python assemble.py` prepares pinned build dependencies in `.sdk/`. Install with `uv add "plugness-core[iac]"`.
+This repository owns its Cargo workspace and release version. `python assemble.py` prepares pinned build dependencies in `.sdk/`. Install with `uv add "plugness-core[iac]"`. Node.js: `npm i plugness-core plugness-iac`.
 
 **Prerequisites:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 

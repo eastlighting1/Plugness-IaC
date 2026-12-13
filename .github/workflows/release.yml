@@ -83,6 +83,22 @@ jobs:
           $lock = Get-Content -Raw "$bin/yaml.lock" | ConvertFrom-Json
           $hash = (Get-FileHash "$bin/plugness-frontend-yaml.exe").Hash
           if ($lock.frontends[0].sha256 -ne $hash) { throw 'Invalid frontend digest' }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Pack the verified frontend for npm
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $pkg = Get-Content -Raw bindings/node/package.json | ConvertFrom-Json
+          if ($pkg.version -ne (Get-Content -Raw smoke/plugness/bin/yaml.lock | ConvertFrom-Json).frontends[0].version) { throw 'npm version mismatch' }
+          Copy-Item smoke/plugness/bin bindings/node/bin -Recurse
+          Copy-Item README.md bindings/node/
+          npm pack ./bindings/node --ignore-scripts --pack-destination dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm
+          path: dist/*.tgz
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: wheel
@@ -113,7 +129,29 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: wheel
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes *.whl
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes *.whl *.tgz
+
+  npm:
+    needs: github
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11 --ignore-scripts
+      - run: npm publish ./*.tgz --access public --ignore-scripts --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
