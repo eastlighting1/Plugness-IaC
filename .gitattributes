@@ -1,0 +1,4 @@
+# Fixtures and embedded assets are hashed and compared byte for byte.
+conformance/** -text
+spec/** -text
+plugness-iac/** -text
