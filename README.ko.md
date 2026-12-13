@@ -246,6 +246,8 @@ plugness-ir ◄── (iac-model, iac-packs, iac-merge, iac-rules, iac-tools, ia
 
 **사전 요구 사항:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
+일반 코드 변경 시 라이브러리 테스트와 wheel 설치 검사를 실행합니다. 패키징만 변경하면 빌드와 설치를 검사합니다. 일반 CI는 변환 32건과 결정론 및 프로세스 간 재현성 각 12건을 검사합니다. 기본 로컬 실행, 매일 정기 검사, 수동 실행과 릴리스는 각각 1,000건, 200건, 200건을 검사합니다.
+
 ```bash
 git clone https://github.com/eastlighting1/plugness-iac.git plugness-iac-build
 cd plugness-iac-build
@@ -256,6 +258,7 @@ cargo build --release --locked -p iac-protocol --bin plugness-frontend-yaml
 
 # YAML frontend 전체 crate 테스트 실행
 cargo test --release --locked --workspace --lib
+cargo test --release --locked -p iac-protocol --test m1_generated
 ```
 
 ## 비목표 (Non-goals)
