@@ -9,4 +9,4 @@ yaml-rust2 = { version = "=0.13.2", path = "../../plugness-iac/vendor/yaml-rust2
 [lints]
 workspace = true
 [dev-dependencies]
-plugness-types = { version = "0.1.0", path = "../plugness-types" }
+plugness-types = { version = "0.1.0", path = "../../.sdk/crates/plugness-types" }

@@ -12,7 +12,7 @@ pub fn schema(kind: &str) -> Option<&'static Value> {
                     (
                         $name,
                         include_str!(concat!(
-                            "../../../spec/ir/",
+                            "../../../.sdk/spec/ir/",
                             $name,
                             ".schema.json"
                         )),

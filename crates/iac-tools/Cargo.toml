@@ -9,7 +9,7 @@ license.workspace = true
 iac-model = { version = "0.1.0", path = "../iac-model" }
 iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
 serde_json = "1.0"
-plugness-ir = { version = "0.1.0", path = "../plugness-ir" }
+plugness-ir = { version = "0.1.0", path = "../../.sdk/crates/plugness-ir" }
 
 [lints]
 workspace = true

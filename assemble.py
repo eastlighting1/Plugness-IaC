@@ -1,17 +1,35 @@
-"""Restore the matching source workspace in a clean checkout, without overwriting files."""
+"""Materialize pinned build dependencies in a private, ignored SDK workspace."""
 from pathlib import Path
-import subprocess, tempfile, shutil
-root=Path(__file__).resolve().parent
-for name in ["plugness","plugness-onto"]:
-    with tempfile.TemporaryDirectory() as tmp:
-        src=Path(tmp)/name
-        subprocess.run(['git','clone','--depth','1','--branch','v0.1.5','https://github.com/eastlighting1/'+name+'.git',str(src)],check=True)
-        for f in src.rglob('*'):
-            rel=f.relative_to(src)
-            if rel.parts[0]=='.git' or str(rel) in ('assemble.py','README.md','README.ko.md','.gitignore') or not f.is_file(): continue
-            dest=root/rel
-            if dest.exists():
-                if dest.read_bytes()!=f.read_bytes(): raise RuntimeError(str(rel))
-                continue
-            dest.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(f,dest)
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parent
+SOURCES = {
+    "Plugness": "9084760d5a0705b51010a19c32f8e3605307364f",
+}
+with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+    stage = Path(tmp) / "sdk"
+    for name, rev in SOURCES.items():
+        if "--local" in sys.argv:
+            src = ROOT.parent / name.lower()
+        else:
+            src = Path(tmp) / name
+            subprocess.run(["git", "init", "-q", src], check=True)
+            subprocess.run(["git", "-C", src, "fetch", "--depth=1",
+                            f"https://github.com/eastlighting1/{name}.git", rev], check=True)
+        archive = Path(tmp) / "source.zip"
+        paths = (["Cargo.toml", "crates", "vendor", "spec/ir", "spec/api", "hosts", "ci/notices", "bindings/python", "examples/direct-ir"]
+                 if name == "Plugness" else ["crates", "plugness-iac"])
+        subprocess.run(["git", "-C", src, "archive", "--format=zip", "-o", archive,
+                        rev, *paths], check=True)
+        with zipfile.ZipFile(archive) as source:
+            source.extractall(stage)
+    target = ROOT / ".sdk"
+    if target.exists():
+        if not (target / ".generated").is_file():
+            raise RuntimeError("Refusing to replace unmanaged SDK")
+        target.rename(Path(tmp) / "previous")
+    (stage / ".generated").touch()
+    stage.rename(target)

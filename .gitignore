@@ -54,3 +54,5 @@
 # Runtime state written by plugness inside fixture or evidence projects.
 **/.plugness/state/
 **/.plugness/live/
+
+/.sdk/

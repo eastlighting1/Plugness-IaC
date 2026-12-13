@@ -74,7 +74,7 @@ fn schemas() -> &'static BTreeMap<&'static str, Json> {
                 (
                     $name,
                     include_str!(concat!(
-                        "../../../spec/ir/",
+                        "../../../.sdk/spec/ir/",
                         $name,
                         ".schema.json"
                     )),

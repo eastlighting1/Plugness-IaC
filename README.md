@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eastlighting1/plugness/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/plugness" alt="Release"></a>
+  <a href="https://github.com/eastlighting1/Plugness-IaC/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/Plugness-IaC" alt="Release"></a>
   <img src="https://img.shields.io/badge/status-alpha-D97706" alt="alpha">
   <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="rust-engine">
   <img src="https://img.shields.io/badge/protocol-FEP_JSON--RPC-0F766E" alt="FEP JSON-RPC">
@@ -175,7 +175,7 @@ plugness convert --to onto --out converted-onto
 
 ## Architecture
 
-Plugness IaC contributes nine Rust crates plus packs, presets, schemas, corpus files, and fuzzing harnesses to the shared Plugness workspace:
+Plugness IaC contributes nine Rust crates plus packs, presets, schemas, corpus files, and fuzzing harnesses in its own workspace:
 
 ```text
 crates/
@@ -242,7 +242,7 @@ plugness-ir ◄── (shared with iac-model, iac-packs, iac-merge, iac-rules, i
 
 ## Building from Source
 
-The crates in this repository share a single workspace `Cargo.toml` and `Cargo.lock` with `plugness` and `plugness-onto`. Assemble the shared workspace in a **fresh disposable checkout** before building.
+This repository owns its Cargo workspace and release version. `python assemble.py` prepares pinned build dependencies in `.sdk/`. Install with `uv add "plugness-core[iac]"`.
 
 **Prerequisites:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
@@ -255,9 +255,7 @@ python assemble.py
 cargo build --release --locked -p iac-protocol --bin plugness-frontend-yaml
 
 # Run all YAML frontend crate tests
-cargo test --locked \
-  -p iac-syntax -p iac-loader -p iac-model -p iac-packs \
-  -p iac-merge -p iac-rules -p iac-tools -p iac-diagnostics -p iac-protocol
+cargo test --release --locked --workspace --lib
 ```
 
 ## Non-goals

@@ -7,7 +7,7 @@ license.workspace = true
 
 [dependencies]
 iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
-plugness-types = { version = "0.1.0", path = "../plugness-types" }
+plugness-types = { version = "0.1.0", path = "../../.sdk/crates/plugness-types" }
 sha2 = "0.10.9"
 unicode-normalization = "0.1"
 unicode-casefold = "0.2"

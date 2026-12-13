@@ -18,8 +18,8 @@ iac-packs = { version = "0.1.0", path = "../iac-packs" }
 iac-merge = { version = "0.1.0", path = "../iac-merge" }
 iac-rules = { version = "0.1.0", path = "../iac-rules" }
 iac-diagnostics = { version = "0.1.0", path = "../iac-diagnostics" }
-plugness-ir = { version = "0.1.0", path = "../plugness-ir" }
-plugness-types = { version = "0.1.0", path = "../plugness-types" }
+plugness-ir = { version = "0.1.0", path = "../../.sdk/crates/plugness-ir" }
+plugness-types = { version = "0.1.0", path = "../../.sdk/crates/plugness-types" }
 serde_json = "1.0"
 sha2 = "0.10.9"
 
@@ -27,4 +27,4 @@ sha2 = "0.10.9"
 workspace = true
 
 [dev-dependencies]
-plugness-core = { version = "0.1.0", path = "../plugness-core" }
+plugness-core = { version = "0.1.0", path = "../../.sdk/crates/plugness-core" }

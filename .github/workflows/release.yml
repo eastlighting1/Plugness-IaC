@@ -1,0 +1,68 @@
+name: Test and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python assemble.py
+      - run: cargo test --release --locked --workspace --lib
+      - run: cargo build --release --locked --workspace
+      - run: python wheel.py
+      - name: Verify installed binary against its packaged lock
+        run: |
+          $wheel = Get-Item dist/*.whl
+          python -m pip install --no-deps --target smoke $wheel.FullName
+          $bin = 'smoke/plugness/bin'
+          $lock = Get-Content -Raw "$bin/yaml.lock" | ConvertFrom-Json
+          $hash = (Get-FileHash "$bin/plugness-frontend-yaml.exe").Hash
+          if ($lock.frontends[0].sha256 -ne $hash) { throw 'Invalid frontend digest' }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel
+          path: dist/*.whl
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'eastlighting1/Plugness-IaC'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheel
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheel
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes *.whl

@@ -7,8 +7,8 @@ license.workspace = true
 [dependencies]
 iac-syntax = { version = "0.1.0", path = "../iac-syntax" }
 iac-loader = { version = "0.1.0", path = "../iac-loader" }
-plugness-ir = { version = "0.1.0", path = "../plugness-ir" }
-plugness-types = { version = "0.1.0", path = "../plugness-types" }
+plugness-ir = { version = "0.1.0", path = "../../.sdk/crates/plugness-ir" }
+plugness-types = { version = "0.1.0", path = "../../.sdk/crates/plugness-types" }
 serde_json = "1.0"
 unicode-normalization = "0.1"
 [lints]

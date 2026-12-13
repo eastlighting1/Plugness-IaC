@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/eastlighting1/plugness/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/plugness" alt="Release"></a>
+  <a href="https://github.com/eastlighting1/Plugness-IaC/releases"><img src="https://img.shields.io/github/v/release/eastlighting1/Plugness-IaC" alt="Release"></a>
   <img src="https://img.shields.io/badge/status-alpha-D97706" alt="alpha">
   <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="rust-engine">
   <img src="https://img.shields.io/badge/protocol-FEP_JSON--RPC-0F766E" alt="FEP JSON-RPC">
@@ -175,7 +175,7 @@ plugness convert --to onto --out converted-onto
 
 ## 아키텍처
 
-Plugness IaC는 공유 Plugness 워크스페이스에 9개 Rust crate와 pack, preset, 스키마, 코퍼스, 퍼징 도구를 제공합니다.
+Plugness IaC는 자체 워크스페이스에 9개 Rust crate와 pack, preset, 스키마, 코퍼스, 퍼징 도구를 제공합니다.
 
 ```text
 crates/
@@ -242,7 +242,7 @@ plugness-ir ◄── (iac-model, iac-packs, iac-merge, iac-rules, iac-tools, ia
 
 ## 소스에서 빌드
 
-이 저장소의 crate들은 `plugness`, `plugness-onto`와 하나의 루트 `Cargo.toml`·`Cargo.lock`을 공유합니다. 빌드 전 **새 일회용 체크아웃**에서 워크스페이스를 조립하세요.
+이 저장소는 자체 Cargo 워크스페이스와 릴리스 버전을 관리합니다. `python assemble.py`는 고정된 커밋에서 빌드 의존성을 가져와 `.sdk/`에 준비합니다. 설치 명령은 `uv add "plugness-core[iac]"`.
 
 **사전 요구 사항:** Python 3.11+, Rust 1.85+ (edition 2024), Git.
 
@@ -255,9 +255,7 @@ python assemble.py
 cargo build --release --locked -p iac-protocol --bin plugness-frontend-yaml
 
 # YAML frontend 전체 crate 테스트 실행
-cargo test --locked \
-  -p iac-syntax -p iac-loader -p iac-model -p iac-packs \
-  -p iac-merge -p iac-rules -p iac-tools -p iac-diagnostics -p iac-protocol
+cargo test --release --locked --workspace --lib
 ```
 
 ## 비목표 (Non-goals)
