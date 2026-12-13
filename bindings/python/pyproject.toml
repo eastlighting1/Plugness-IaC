@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "plugness-iac"
+version = "0.1.6"
+requires-python = ">=3.11"
+description = "Plugness yaml frontend for Windows x64"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+dependencies = ["plugness-core>=0.1.5,<0.2"]
+[project.urls]
+Repository = "https://github.com/eastlighting1/Plugness-IaC"
+[tool.setuptools]
+packages = ["plugness"]
+include-package-data = false
+[tool.setuptools.package-data]
+plugness = ["bin/*", "bin/plugness-iac/*"]

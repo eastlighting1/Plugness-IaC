@@ -12,6 +12,10 @@ import tomllib
 NAME = "plugness-iac"
 FRONTEND = "yaml"
 VERSION = tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
+manifest = Path("bindings/python/pyproject.toml")
+project = tomllib.loads(manifest.read_text("utf8"))["project"]
+if (project["name"], project["version"]) != (NAME, VERSION):
+    raise SystemExit(f"{NAME} metadata differs from the release")
 if os.environ.get("GITHUB_REF_TYPE") == "tag" and os.environ["GITHUB_REF_NAME"] != "v" + VERSION:
     raise SystemExit("Release tag differs from Cargo version")
 out = Path("dist").resolve()
@@ -34,24 +38,6 @@ with tempfile.TemporaryDirectory() as tmp:
     entry = dict(name=FRONTEND, version=VERSION, platform="windows-x64",
                  sha256=hashlib.sha256((dest / exe).read_bytes()).hexdigest())
     (dest / f"{FRONTEND}.lock").write_text(json.dumps(dict(formatVersion=1, frontends=[entry])))
-    (stage / "pyproject.toml").write_text(f"""[build-system]
-requires = ["setuptools>=77", "wheel"]
-build-backend = "setuptools.build_meta"
-[project]
-name = "{NAME}"
-version = "{VERSION}"
-requires-python = ">=3.11"
-description = "Plugness {FRONTEND} frontend for Windows x64"
-readme = "README.md"
-license = "MIT OR Apache-2.0"
-dependencies = ["plugness-core>=0.1.5,<0.2"]
-[project.urls]
-Repository = "https://github.com/eastlighting1/Plugness-IaC"
-[tool.setuptools]
-packages = ["plugness"]
-include-package-data = false
-[tool.setuptools.package-data]
-plugness = ["bin/*", "bin/{NAME}/*"]
-""")
+    shutil.copy(manifest, stage)
     subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps",
                     "--wheel-dir", str(out), str(stage)], check=True)
