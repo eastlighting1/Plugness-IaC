@@ -15,8 +15,8 @@ fn yf_fep_01_04_08_09_core_client_accepts_real_yaml_and_reproduces() {
     let executable = Path::new(env!("CARGO_BIN_EXE_plugness-frontend-yaml"));
     let hash = format!("{:x}", Sha256::digest(fs::read(executable).unwrap()));
     let platform = frontend_launch::platform().unwrap();
-    let lock=Lock::parse(&serde_json::to_vec(&json!({"formatVersion":1,"frontends":[{"name":"yaml","version":"0.1.0","platform":platform,"sha256":hash}]})).unwrap()).unwrap();
-    let entry = lock.entry("yaml", "0.1.0", platform).unwrap();
+    let lock=Lock::parse(&serde_json::to_vec(&json!({"formatVersion":1,"frontends":[{"name":"yaml","version":iac_protocol::VERSION,"platform":platform,"sha256":hash}]})).unwrap()).unwrap();
+    let entry = lock.entry("yaml", iac_protocol::VERSION, platform).unwrap();
     for name in ["minimal-project", "code-worker-basic", "readonly-reviewer"] {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../../conformance/yaml/scenarios")

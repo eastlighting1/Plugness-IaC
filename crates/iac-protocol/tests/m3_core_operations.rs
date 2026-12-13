@@ -28,7 +28,7 @@ impl Fixture {
         fs::create_dir(&bundle).unwrap();
         let exe = Path::new(env!("CARGO_BIN_EXE_plugness-frontend-yaml"));
         let dirs = vec![exe.parent().unwrap().to_owned()];
-        fs::write(bundle.join("frontends.lock"),json!({"formatVersion":1,"frontends":[{"name":"yaml","version":"0.1.0","platform":plugness_core::frontend_launch::platform().unwrap(),"sha256":format!("{:x}",Sha256::digest(fs::read(exe).unwrap()))}]}).to_string()).unwrap();
+        fs::write(bundle.join("frontends.lock"),json!({"formatVersion":1,"frontends":[{"name":"yaml","version":iac_protocol::VERSION,"platform":plugness_core::frontend_launch::platform().unwrap(),"sha256":format!("{:x}",Sha256::digest(fs::read(exe).unwrap()))}]}).to_string()).unwrap();
         fs::create_dir(bundle.join("hosts")).unwrap();
         for host in ["claude", "codex"] {
             fs::write(bundle.join(format!("hosts/{host}.yaml")),json!({"formatVersion":1,"profile":{"host":host,"manifest_version":"synthetic-v1","version_range":{"min":null,"max":null},"achievable":{"EGR":"L1","FNC":"L1","POL":"L1"},"hook_timeout":"none","tools":["Read"],"instruction_limit":65536,"mechanisms":{}},"input_extractors":[],"payload_fields":{},"controlled_options":[]}).to_string()).unwrap();
@@ -233,7 +233,7 @@ fn export_preserves_valid_ir_without_single_domain_default() {
     let raw=json!({"irVersion":plugness_types::IR_VERSION,"frontend":{"name":"ir","version":"0.1.0","binarySha256":"a".repeat(64)},"inputs":[],"resources":[{"kind":"Project","name":"demo","spec":{"domains":[{"id":"main"}],"classes":{"standard":{"model":"m","max_turns":20}}}}]});
     let ir=plugness_ir::document::normalize_direct_ir(&raw,&"fixture.json".parse().unwrap()).unwrap().value;
     let lock=plugness_core::frontend_lock::Lock::load(&f.bundle.join("frontends.lock")).unwrap();
-    let mut process=plugness_core::frontend_process::Process::spawn(lock.entry("yaml","0.1.0",plugness_core::frontend_launch::platform().unwrap()).unwrap(),Path::new(env!("CARGO_BIN_EXE_plugness-frontend-yaml")),&f.root,Default::default()).unwrap();
+    let mut process=plugness_core::frontend_process::Process::spawn(lock.entry("yaml",iac_protocol::VERSION,plugness_core::frontend_launch::platform().unwrap()).unwrap(),Path::new(env!("CARGO_BIN_EXE_plugness-frontend-yaml")),&f.root,Default::default()).unwrap();
     process.handshake("0.1.0").unwrap();
     let files=process.file_operation(plugness_core::frontend_files::Operation::Export,json!({"ir":ir})).unwrap();
     for file in files.files {let path=f.root.join(file.path.as_str());fs::create_dir_all(path.parent().unwrap()).unwrap();fs::write(path,file.content.unwrap()).unwrap();}

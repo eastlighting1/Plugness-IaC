@@ -2,7 +2,7 @@
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, sync::OnceLock};
 pub const IR_VERSION: &str = "plugness.dev/ir/v1alpha1";
-pub const SCHEMA_VERSION: &str = "0.1.0";
+pub const SCHEMA_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub fn schema(kind: &str) -> Option<&'static Value> {
     static SCHEMAS: OnceLock<BTreeMap<&'static str, Value>> = OnceLock::new();
     SCHEMAS

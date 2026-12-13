@@ -24,8 +24,8 @@ fn yf_fep_09_tst_08_two_process_reproduction_of_200_generated_projects() {
     let executable = Path::new(env!("CARGO_BIN_EXE_plugness-frontend-yaml"));
     let hash = format!("{:x}", Sha256::digest(fs::read(executable).unwrap()));
     let platform = frontend_launch::platform().unwrap();
-    let lock=Lock::parse(&serde_json::to_vec(&json!({"formatVersion":1,"frontends":[{"name":"yaml","version":"0.1.0","platform":platform,"sha256":hash}]})).unwrap()).unwrap();
-    let entry = lock.entry("yaml", "0.1.0", platform).unwrap();
+    let lock=Lock::parse(&serde_json::to_vec(&json!({"formatVersion":1,"frontends":[{"name":"yaml","version":iac_protocol::VERSION,"platform":platform,"sha256":hash}]})).unwrap()).unwrap();
+    let entry = lock.entry("yaml", iac_protocol::VERSION, platform).unwrap();
     let parent = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target");
     fs::create_dir_all(&parent).unwrap();
     let parent = parent.canonicalize().unwrap();
