@@ -4,13 +4,54 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
+  schedule:
+    - cron: '41 17 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: frontend-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.check.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FULL: ${{ github.ref_type == 'tag' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        shell: python
+        run: |
+          import os, subprocess
+          from pathlib import Path
+          for name in ("README.md", "README.ko.md"):
+              if not Path(name).read_text("utf8").strip():
+                  raise ValueError(name)
+          mode = "full"
+          base = os.environ["BASE"]
+          if os.environ["FULL"] != "true" and base.strip("0"):
+              diff = subprocess.run(["git", "diff", "--no-renames", "--name-only", "-z", base, "HEAD"], capture_output=True)
+              if not diff.returncode and diff.stdout:
+                  files = set(os.fsdecode(diff.stdout).rstrip("\0").split("\0"))
+                  files -= {"README.md", "README.ko.md"}
+                  mode = "test" if files else "docs"
+                  if files and all(f == "wheel.py" or f.startswith("bindings/python/") for f in files):
+                      mode = "package"
+          print(mode)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"mode={mode}", file=out)
   verify:
+    needs: scope
+    if: needs.scope.outputs.mode != 'docs'
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
@@ -21,7 +62,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python assemble.py
-      - run: cargo test --release --locked --workspace --lib
+      - uses: Swatinem/rust-cache@v2
+      - name: Frontend library tests
+        if: needs.scope.outputs.mode != 'package'
+        env:
+          PLUGNESS_CI_SAMPLE: ${{ needs.scope.outputs.mode == 'test' && '1' || '0' }}
+        run: cargo test --release --locked --workspace --lib
+      - name: Check reproduction through two frontend processes
+        if: needs.scope.outputs.mode != 'package'
+        env:
+          PLUGNESS_CI_SAMPLE: ${{ needs.scope.outputs.mode == 'test' && '1' || '0' }}
+        run: cargo test --release --locked -p iac-protocol --test m1_generated
       - run: cargo build --release --locked --workspace
       - run: python wheel.py
       - name: Verify installed binary against its packaged lock

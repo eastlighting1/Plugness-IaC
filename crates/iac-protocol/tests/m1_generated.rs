@@ -37,7 +37,12 @@ fn yf_fep_09_tst_08_two_process_reproduction_of_200_generated_projects() {
         .join("../../conformance/yaml/scenarios/minimal-project/.plugness/packs.lock");
     fs::copy(corpus, fixture.root.join(".plugness/packs.lock")).unwrap();
     let mut hashes = Sha256::new();
-    for i in 0..200 {
+    let cases = if std::env::var("PLUGNESS_CI_SAMPLE").as_deref() == Ok("1") {
+        12
+    } else {
+        200
+    };
+    for i in 0..cases {
         fs::write(fixture.root.join("plugness.yaml"),format!("apiVersion: plugness/v1alpha1\nkind: Project\nmetadata: {{name: generated-{i}}}\nspec:\n  use: [plugness:pack/starter@1]\n  domains: [main]\n")).unwrap();
         for (name, tools) in [
             (
@@ -70,7 +75,8 @@ fn yf_fep_09_tst_08_two_process_reproduction_of_200_generated_projects() {
         hashes.update(result.resources_hash.as_bytes());
     }
     println!(
-        "generated_projects=200 independent_frontend_processes=400 aggregate_resources_sha256={:x}",
+        "generated_projects={cases} independent_frontend_processes={} aggregate_resources_sha256={:x}",
+        cases * 2,
         hashes.finalize()
     );
 }

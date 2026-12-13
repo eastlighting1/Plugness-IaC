@@ -149,6 +149,12 @@ fn tc_yml_187_thousand_formatter_export_properties() {
         "back\\slash and \"quote\"",
         " leading and trailing ",
     ];
+    // Keep all eight text forms in the push/PR sample. Local and release runs stay exhaustive.
+    let cases = if std::env::var("PLUGNESS_CI_SAMPLE").as_deref() == Ok("1") {
+        32
+    } else {
+        1000
+    };
     let completed = std::sync::atomic::AtomicUsize::new(0);
     std::thread::scope(|scope| {
         for worker in 0..4 {
@@ -156,7 +162,7 @@ fn tc_yml_187_thousand_formatter_export_properties() {
             let texts = &texts;
             let completed = &completed;
             scope.spawn(move || {
-                for seed in (worker..1000).step_by(4) {
+                for seed in (worker..cases).step_by(4) {
                     let mut ir = base.clone();
                     let resources = ir["resources"].as_array_mut().unwrap();
                     let bp = resources
@@ -208,13 +214,13 @@ fn tc_yml_187_thousand_formatter_export_properties() {
                     }
                     let done = completed.fetch_add(1, Ordering::Relaxed) + 1;
                     if done % 100 == 0 {
-                        eprintln!("fmt/export property cases completed: {done}/1000");
+                        eprintln!("fmt/export property cases completed: {done}/{cases}");
                     }
                 }
             });
         }
     });
-    assert_eq!(completed.load(Ordering::Relaxed), 1000);
+    assert_eq!(completed.load(Ordering::Relaxed), cases);
 }
 #[test]
 fn yf_cnv_all_fifteen_kinds_literal_references_opaque_json_and_ontology_origins() {
@@ -428,7 +434,12 @@ fn yf_fep_06_ir_bounds_are_frontend_diagnostics() {
 #[test]
 fn yf_fep_09_two_hundred_generated_projects_are_deterministic() {
     let p = Project::new();
-    for n in 0..200 {
+    let cases = if std::env::var("PLUGNESS_CI_SAMPLE").as_deref() == Ok("1") {
+        12
+    } else {
+        200
+    };
+    for n in 0..cases {
         p.write(".plugness/blueprints/coder.yaml",&format!("apiVersion: plugness/v1alpha1\nkind: Blueprint\nmetadata: {{name: coder}}\nspec: {{instructions: 'case-{n}', tools: [Read]}}\n"));
         let first = p.compile();
         assert!(!first["ir"].is_null(), "{first}");
