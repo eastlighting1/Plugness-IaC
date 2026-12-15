@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,7 +31,12 @@ with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(file, notices)
     shutil.copy(".sdk/ci/notices/THIRD-PARTY-NOTICES.json", notices)
     shutil.copy(".sdk/bindings/python/setup.py", stage)
-    shutil.copy("README.md", stage)
+    # Registry pages have no checkout in which to resolve relative guide links.
+    base = f"https://github.com/eastlighting1/Plugness-IaC/blob/v{VERSION}/"
+    readme = re.sub(r"\]\((?!https?://|#|mailto:)([^)]+)\)",
+                    lambda m: "](" + base + m[1] + ")", Path("README.md").read_text("utf8"))
+    (out / "README.md").write_bytes(readme.encode("utf8"))
+    shutil.copy(out / "README.md", stage)
     exe = f"plugness-frontend-{FRONTEND}.exe"
     shutil.copy(release / exe, dest)
     if FRONTEND == "onto":

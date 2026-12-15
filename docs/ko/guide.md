@@ -1,0 +1,72 @@
+# YAML 프런트엔드 사용자 가이드
+
+> 언어: [English](../en/guide.md) | **한국어** | [简体中文](../zh-CN/guide.md)
+
+이 가이드는 `frontends.lock`으로 검증된 `plugness` 코어와 `plugness-frontend-yaml` 실행 파일을 기준으로 합니다. 프로젝트 디렉터리에서 실행하거나 `--root <directory>`를 지정하세요.
+
+## 수준 0 — 프리셋 선택
+
+```powershell
+plugness init --frontend yaml --preset code-worker
+plugness pack lock
+plugness validate
+```
+
+`starter`, `readonly`, `code-worker`, `reviewer`, `net-closed`, `shield-basic`, `multi-agent` 7개 프리셋을 제공합니다. 각 구성 상세는 [번들 팩과 프리셋](packs-and-presets.md)을 참고하세요. `.plugness/packs.lock`은 코어가 관리하며 프런트엔드는 파일 계획만 반환합니다.
+
+## 수준 1 — Policy 추가 및 에디터 스키마
+
+`.plugness/policies/no-curl.yaml`을 추가합니다.
+
+```yaml
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata: {name: no-curl}
+spec:
+  rules:
+    - id: block-curl
+      tool: Bash
+      match: {argv: [curl, "**"]}
+      decide: deny
+      reason: Network access is not part of this task.
+```
+
+Blueprint의 순서 있는 `spec.policy` 목록에 `no-curl`을 추가합니다(팩 정책을 유지하려면 `$prepend` 또는 `$append` 사용). Policy 순서는 중요하며 앞선 `deny`를 뒤 규칙이 되돌릴 수 없습니다.
+
+```powershell
+plugness schema export
+plugness fmt --check
+plugness validate
+plugness explain PLG-3104
+```
+
+- `schema export`는 원격 `$ref` 없는 에디터 스키마를 `.plugness/schema/`에 생성합니다.
+- `fmt --check`는 읽기 전용이며, `fmt --yes`는 코어를 통해 백업과 함께 포맷 변경을 적용합니다.
+
+## 수준 2 — 운영 리소스 및 `rules:` 축약
+
+`.plugness/<kind>/` 아래에 `Egress`, `Budget`, `Routes`, `Operations`, `Watch` 리소스를 작성합니다.
+
+| 리소스 | 설정 대상 | 연결 위치 |
+| --- | --- | --- |
+| `Egress` | 허용 목적지, 프로토콜, 강제 수준 | `Blueprint.spec.egress` |
+| `Budget` | 세션/턴 비용 상한과 단가표 | `Blueprint.spec.budget` |
+| `Routes` | 도메인 간 경로 규칙과 의도 라우팅 | `Project` 도메인 및 경로 참조 |
+| `Operations` | 배정, 디스패치, 스케일링 정책 | 프로젝트 운영 리소스 |
+| `Watch` | 지표, 알람, OTLP 내보내기 | 알람 `blueprint` 참조 |
+
+`plugness plan --host codex`(또는 `claude`)로 계획을 검토하고 `doctor --probe`로 실측한 뒤 `apply --dry-run` → `apply --yes`로 적용하고 `drift`로 변경을 감시합니다.
+
+## 수준 3 — Connector, 고정 및 변환
+
+- Connector 도구는 `.plugness/connectors/`에 선언하고 `Blueprint.spec.tools`에 `<connector>.<tool>` 이름으로 부여합니다. 자격 증명은 반드시 `secret://name` 참조로 두며 평문 비밀값을 넣지 않습니다.
+- 공통 IR을 통한 고정 및 변환:
+
+```powershell
+plugness freeze
+plugness golden verify sha256:<golden-id>
+plugness diff sha256:<golden-id> sha256:<other-id>
+plugness convert --to onto --out ontology-copy
+```
+
+`golden verify`는 일치 시 `0`, 드리프트 시 `10`을 반환합니다. `convert`는 대상 프런트엔드로 재컴파일 검증을 통과한 뒤 `roundtrip_verified`를 보고합니다.

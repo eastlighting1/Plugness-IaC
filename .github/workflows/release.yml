@@ -92,7 +92,7 @@ jobs:
           $pkg = Get-Content -Raw bindings/node/package.json | ConvertFrom-Json
           if ($pkg.version -ne (Get-Content -Raw smoke/plugness/bin/yaml.lock | ConvertFrom-Json).frontends[0].version) { throw 'npm version mismatch' }
           Copy-Item smoke/plugness/bin bindings/node/bin -Recurse
-          Copy-Item README.md bindings/node/
+          Copy-Item dist/README.md bindings/node/
           npm pack ./bindings/node --ignore-scripts --pack-destination dist
       - uses: actions/upload-artifact@v7
         with:
