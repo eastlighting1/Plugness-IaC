@@ -2,9 +2,11 @@
 
 > Languages: **English** | [한국어](../ko/guide.md) | [简体中文](../zh-CN/guide.md)
 
-This guide uses the bundled `plugness` core and `plugness-frontend-yaml` executable verified by `frontends.lock`. Run commands from a project directory or pass `--root <directory>`.
+This guide uses the bundled `plugness` core and `plugness-frontend-yaml` executable verified by `frontends.lock`. Run all commands from your project directory, or pass `--root <directory>`.
 
 ## Level 0: Select a Preset
+
+Initialize a workspace from a preset, lock bundled pack hashes, and validate:
 
 ```sh
 plugness init --frontend yaml --preset code-worker
@@ -12,11 +14,11 @@ plugness pack lock
 plugness validate
 ```
 
-Seven presets are available: `starter`, `readonly`, `code-worker`, `reviewer`, `net-closed`, `shield-basic`, and `multi-agent`. See [Bundled Packs & Presets](packs-and-presets.md) for what each includes. The core owns `.plugness/packs.lock`; the frontend returns file plans rather than writing directly.
+Seven presets are available: `starter`, `readonly`, `code-worker`, `reviewer`, `net-closed`, `shield-basic`, and `multi-agent` (see [Bundled Packs & Presets](packs-and-presets.md)). The core owns `.plugness/packs.lock`, while the frontend returns file plans rather than writing directly.
 
 ## Level 1: Add a Policy & Editor Schemas
 
-Create `.plugness/policies/no-curl.yaml`:
+Create `.plugness/policies/no-curl.yaml` to block `curl` commands through `Bash`:
 
 ```yaml
 apiVersion: plugness/v1alpha1
@@ -31,7 +33,15 @@ spec:
       reason: Network access is not part of this task.
 ```
 
-Attach `no-curl` to the Blueprint's ordered `spec.policy` list (use `$prepend` or `$append` to preserve pack policies). Policy order matters: a later rule never overrides an earlier `deny`.
+Attach `no-curl` to the Blueprint's ordered `spec.policy` list. Plain YAML lists replace earlier pack layers, so wrap additions in `$prepend` or `$append` to preserve pack policies:
+
+```yaml
+spec:
+  policy:
+    $prepend: [no-curl]
+```
+
+Policy rules run in declared order, so a later rule never overrides an earlier `deny`. Next, export editor schemas, check formatting, validate, and inspect diagnostics:
 
 ```sh
 plugness schema export
@@ -40,21 +50,35 @@ plugness validate
 plugness explain PLG-3104
 ```
 
-Running `schema export` writes self-contained local editor schemas under `.plugness/schema/` with no remote `$ref`. `fmt --check` validates formatting in read-only mode, while `fmt --yes` publishes reviewed formatting changes through the core with backup.
+`schema export` writes self-contained local editor schemas under `.plugness/schema/` with no remote `$ref`. `fmt --check` validates formatting in read-only mode, while `fmt --yes` applies reviewed formatting changes through the core with backup.
 
-## Level 2: Operating Resources & `rules:` Shorthand
+## Level 2: Operating Resources & Host Verification
 
-As a project grows beyond a single Blueprint and Policy, add operating resources in their matching `.plugness/<kind>/` folders and wire them into your Blueprints or Project. `Egress` defines allowed destinations, protocols, and enforcement levels and attaches through `Blueprint.spec.egress`, while `Budget` controls per-session and per-turn spending limits and pricing via `Blueprint.spec.budget`.
+As a project grows beyond a single Blueprint and Policy, add operating resources under `.plugness/<kind>/` and connect them to your Blueprints or Project:
 
-For multi-domain and daemon-managed deployments, `Routes` declares cross-domain routing rules and intent mapping referenced from `Project` domains, `Operations` governs assignment, dispatch, and scaling parameters across project operating resources, and `Watch` defines metrics, alarms, and opt-in OTLP export targeting alarm `blueprint` references.
+| Resource | What to Configure | Where Connected |
+| --- | --- | --- |
+| `Egress` | Allowed destinations, protocols, and enforcement level | `Blueprint.spec.egress` |
+| `Budget` | Session and turn spending limits and pricing | `Blueprint.spec.budget` |
+| `Routes` | Cross-domain routing rules and intent mapping | `Project` domains |
+| `Operations` | Assignment, dispatch, and scaling policy | Project operating resources |
+| `Watch` | Metrics, alarms, and opt-in OTLP export | Alarm `blueprint` references |
 
-Review changes with `plugness plan --host codex` (or `claude`), measure host enforcement with `doctor --probe`, preview with `apply --dry-run`, apply with `apply --yes`, and track unmanaged edits with `drift`.
+Review host-file changes, measure real host enforcement, apply updates, and check for unmanaged drift:
+
+```sh
+plugness plan --host codex
+plugness doctor --probe --host codex
+plugness apply --host codex --dry-run
+plugness apply --host codex --yes
+plugness drift
+```
 
 ## Level 3: Connectors, Freeze & Conversion
 
 Declare Connector tools in `.plugness/connectors/` and grant them in `Blueprint.spec.tools` using their exact `<connector>.<tool>` names. Keep credentials strictly as `secret://name` references and never inline plaintext secrets.
 
-Freeze and convert projects through canonical IR:
+Freeze validated settings into an immutable golden image or convert to Ontology through canonical IR:
 
 ```sh
 plugness freeze
@@ -64,3 +88,8 @@ plugness convert --to onto --out ontology-copy
 ```
 
 `golden verify` exits `0` for equal resources and `10` for source drift. `convert` recompiles exported files with the destination frontend before reporting `roundtrip_verified`.
+
+## Next Steps
+
+- Parser restrictions, merge precedence, and `rules:` shorthand: [Strict YAML Syntax & Merge](syntax-and-merge.md)
+- Built-in packs and presets: [Bundled Packs & Presets](packs-and-presets.md)

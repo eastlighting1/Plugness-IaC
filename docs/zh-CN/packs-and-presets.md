@@ -2,15 +2,23 @@
 
 > 语言: [English](../en/packs-and-presets.md) | [한국어](../ko/packs-and-presets.md) | **简体中文**
 
-`plugness-iac` 内置 **6 个版本化 Pack**（通过 `spec.use: [plugness:pack/<name>@1]` 引用）与 **7 个初始化预设**（`plugness init --frontend yaml --preset <name>`）。所有 Pack 均保持默认拒绝（fail-closed）且默认关闭网络访问。
+`plugness-iac` 内置 **6 个版本化 Pack**（通过 `spec.use: [plugness:pack/<name>@1]` 引用）与 **7 个初始化预设**（`plugness init --frontend yaml --preset <name>`）。所有 Pack 均保持默认拒绝原则，且默认关闭网页与网络访问。
 
 ## 内置 Pack (`plugness-iac/packs/`)
 
-Pack 是可通过 `spec.use` 复用的版本锁定基线，能够避免团队反复抄写样板配置。在项目层，`plugness:pack/starter@1` 提供通用 Project 默认值（包括默认 Domain 与标准 Class 基线）。面向只读分析与代码审查场景，`plugness:pack/readonly@1` 提供只读 Blueprint 默认值与拒绝写入 Policy，而 `plugness:pack/reviewer@1` 则内置结构化代码评审 Policy、Output Check 与评审默认值。
+Pack 是可通过 `spec.use` 复用的版本锁定基线，能够避免团队反复抄写样板配置：
 
-针对代码实现与更严格的隔离需求，`plugness:pack/code-worker@1` 定义限定在 Workcell 边界内的代码编辑与测试基线，`plugness:pack/net-closed@1` 建立严格断网基线（`web: off` 并关闭外部出站）。若需默认拦截密钥与 PII 泄露，则可叠加包含基础 Input 与 Output Shield 的 `plugness:pack/shield-basic@1`。
+- **项目通用基线**
+  - `plugness:pack/starter@1`：提供默认 Domain 与标准 Class 基线等通用 Project 默认值。
+- **只读分析与代码审查**
+  - `plugness:pack/readonly@1`：提供只读 Blueprint 默认值与拒绝写入 Policy。
+  - `plugness:pack/reviewer@1`：内置结构化代码评审 Policy、Output Check 与评审默认值。
+- **代码实现与运行隔离**
+  - `plugness:pack/code-worker@1`：定义限定在 Workcell 边界内的代码编辑与测试基线。
+  - `plugness:pack/net-closed@1`：建立严格断网基线（`web: off` 并关闭外部出站）。
+  - `plugness:pack/shield-basic@1`：叠加基础 Input 与 Output Shield，默认拦截密钥与 PII 泄露。
 
-可通过 CLI 查看、弹出（eject）或锁定任意内置 Pack：
+可通过 CLI 查看、弹出（eject）为可编辑本地文件，或锁定任意内置 Pack：
 
 ```sh
 plugness pack list

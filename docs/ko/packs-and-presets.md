@@ -1,16 +1,28 @@
 # 번들 팩과 프리셋
 
-> 언어: [English](../en/packs-and-presets.md) | **한국어** | [简体中文](../zh-CN/packs-and-presets.md)
+> 언어 : [English](../en/packs-and-presets.md) | **한국어** | [简体中文](../zh-CN/packs-and-presets.md)
 
-`plugness-iac`은 **버전 고정 팩 6종**(`spec.use: [plugness:pack/<이름>@1]`으로 참조)과 **초기화 프리셋 7종**(`plugness init --frontend yaml --preset <이름>`)을 내장합니다. 모든 팩은 기본 거부(fail-closed) 원칙을 따르며 명시적으로 켜지 않는 한 웹과 네트워크 접근을 비활성 상태로 유지합니다.
+`plugness-iac`은 **버전 고정 팩 6종**과 **초기화 프리셋 7종**을 내장합니다.
+
+팩은 `spec.use: [plugness:pack/<이름>@1]`로 참조하고, 프리셋은 `plugness init --frontend yaml --preset <이름>`으로 초기화합니다.
+
+모든 팩은 기본 거부 원칙을 따르며 명시적으로 켜지 않는 한 웹과 네트워크 접근을 비활성 상태로 유지합니다.
 
 ## 번들 팩 (`plugness-iac/packs/`)
 
-번들 팩은 프로젝트가 반복 설정을 복제하지 않고 `spec.use`로 조합해 쓸 수 있는 버전 고정 기준선입니다. 프로젝트 공통 출발점인 `plugness:pack/starter@1`은 기본 Domain과 표준 Class 기준선을 제공합니다. 읽기 전용 탐색과 코드 검토에는 읽기 전용 Blueprint 기본값과 쓰기 거부 Policy를 묶은 `plugness:pack/readonly@1`, 구조화된 검토 Policy·Check 및 검토 기본값을 담은 `plugness:pack/reviewer@1`을 사용합니다.
+번들 팩은 프로젝트가 반복 설정을 복제하지 않고 `spec.use`로 조합해 쓸 수 있는 버전 고정 기준선입니다.
 
-실제 코드 수정이나 더 강한 격리가 필요할 때는 Workcell 경계 내 코드 편집과 테스트 기준선인 `plugness:pack/code-worker@1`, 외부 송신을 차단하는 엄격한 네트워크 차단 기준선(`web: off`)인 `plugness:pack/net-closed@1`을 조합할 수 있습니다. 여기에 비밀값과 PII 유출을 막는 기본 Input·Output Shield 구성을 원한다면 `plugness:pack/shield-basic@1`을 덧붙입니다.
+- **프로젝트 공통 기준선**
+  - `plugness:pack/starter@1` : 기본 Domain과 표준 Class 기준선을 포함한 프로젝트 공통 기본값
+- **읽기 전용 탐색 및 코드 검토**
+  - `plugness:pack/readonly@1` : 읽기 전용 Blueprint 기본값과 쓰기 거부 Policy
+  - `plugness:pack/reviewer@1` : 구조화된 코드 검토 Policy, Output Check, 검토 기본값
+- **코드 수정 및 실행 격리**
+  - `plugness:pack/code-worker@1` : Workcell 경계 내 코드 편집과 테스트 실행 기준선
+  - `plugness:pack/net-closed@1` : `web: off`와 외부 송신 차단을 강제하는 네트워크 차단 기준선
+  - `plugness:pack/shield-basic@1` : 비밀값과 PII 유출을 막는 기본 Input·Output Shield 구성
 
-CLI로 팩을 조회하거나 프로젝트에 복사(eject)하고 잠글 수 있습니다.
+CLI로 번들 팩을 조회하거나 프로젝트 내부로 복사해 직접 수정하고 해시를 잠글 수 있습니다.
 
 ```sh
 plugness pack list

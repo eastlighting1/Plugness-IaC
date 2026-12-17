@@ -6,11 +6,19 @@
 
 ## Bundled Packs (`plugness-iac/packs/`)
 
-Packs provide reusable, version-pinned baselines that projects compose through `spec.use` without duplicating boilerplate. At the project level, `plugness:pack/starter@1` supplies shared Project defaults including a default Domain and standard Class baseline. For read-only inspection and structured reviews, `plugness:pack/readonly@1` establishes read-only Blueprint defaults alongside a write-denying Policy, while `plugness:pack/reviewer@1` adds a structured review Policy, Output Check, and review defaults.
+Packs are reusable, version-pinned baselines that projects compose through `spec.use` without duplicating boilerplate:
 
-For active code modification and stricter runtime isolation, `plugness:pack/code-worker@1` configures a Workcell-scoped code editing and test execution baseline, and `plugness:pack/net-closed@1` enforces a strict network-closed posture (`web: off` with closed egress). Finally, `plugness:pack/shield-basic@1` layers in baseline Input and Output Shield definitions that block secret and PII leakage.
+- **Project baseline**
+  - `plugness:pack/starter@1`: shared Project defaults including a default Domain and standard Class baseline.
+- **Read-only inspection and review**
+  - `plugness:pack/readonly@1`: read-only Blueprint defaults paired with a write-denying Policy.
+  - `plugness:pack/reviewer@1`: structured review Policy, Output Check, and review defaults.
+- **Code execution and runtime isolation**
+  - `plugness:pack/code-worker@1`: Workcell-scoped code editing and test execution baseline.
+  - `plugness:pack/net-closed@1`: strict network-closed posture (`web: off` with closed egress).
+  - `plugness:pack/shield-basic@1`: baseline Input and Output Shield definitions that block secret and PII leakage.
 
-Inspect, eject, or lock any bundled pack through the CLI:
+Inspect, eject into editable local files, or lock any bundled pack through the CLI:
 
 ```sh
 plugness pack list
@@ -21,7 +29,7 @@ plugness pack lock
 
 ## Starter Presets (`plugness-iac/presets/`)
 
-While packs are composable layers, presets scaffold a complete, editable project directory wired to the appropriate packs and starter Blueprints. Each preset initializes a ready-to-validate workspace tailored to a distinct role:
+While packs are composable layers, presets scaffold a complete, editable project directory wired to the matching packs and starter Blueprints:
 
 | Preset | Generated Blueprint(s) | Typical Use Case |
 | --- | --- | --- |
@@ -29,7 +37,7 @@ While packs are composable layers, presets scaffold a complete, editable project
 | `readonly` | `explorer` | Repository exploration with write-denying Policy |
 | `code-worker` | `coder` | Isolated Workcell code implementation worker |
 | `reviewer` | `reviewer` | Code review with structured Check and Brief |
-| `net-closed` | `offline-worker` | Air-gapped / network-disabled execution |
+| `net-closed` | `offline-worker` | Air-gapped or network-disabled execution |
 | `shield-basic` | `guarded-worker` | Input & Output Shield enabled by default |
 | `multi-agent` | Multiple roles (`agents.yaml`) | Main-to-Sub-agent delegation and collaboration |
 
