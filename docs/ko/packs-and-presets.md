@@ -6,14 +6,9 @@
 
 ## 번들 팩 (`plugness-iac/packs/`)
 
-| 팩 참조 | 용도 |
-| --- | --- |
-| `plugness:pack/starter@1` | 공통 Project 기본값(기본 Domain 및 표준 Class 기준선) |
-| `plugness:pack/readonly@1` | 읽기 전용 Blueprint 기본값과 쓰기 거부 Policy |
-| `plugness:pack/code-worker@1` | Workcell 경계 내 코드 수정과 테스트 작업 기준선 |
-| `plugness:pack/reviewer@1` | 구조화된 검토 Policy, Check 및 검토 기본값 |
-| `plugness:pack/net-closed@1` | 엄격한 네트워크 차단 기준선(`web: off`, 외부 송신 차단) |
-| `plugness:pack/shield-basic@1` | 비밀값과 PII 유출을 차단하는 기본 Input·Output Shield |
+번들 팩은 프로젝트가 반복 설정을 복제하지 않고 `spec.use`로 조합해 쓸 수 있는 버전 고정 기준선입니다. 프로젝트 공통 출발점인 `plugness:pack/starter@1`은 기본 Domain과 표준 Class 기준선을 제공합니다. 읽기 전용 탐색과 코드 검토에는 읽기 전용 Blueprint 기본값과 쓰기 거부 Policy를 묶은 `plugness:pack/readonly@1`, 구조화된 검토 Policy·Check 및 검토 기본값을 담은 `plugness:pack/reviewer@1`을 사용합니다.
+
+실제 코드 수정이나 더 강한 격리가 필요할 때는 Workcell 경계 내 코드 편집과 테스트 기준선인 `plugness:pack/code-worker@1`, 외부 송신을 차단하는 엄격한 네트워크 차단 기준선(`web: off`)인 `plugness:pack/net-closed@1`을 조합할 수 있습니다. 여기에 비밀값과 PII 유출을 막는 기본 Input·Output Shield 구성을 원한다면 `plugness:pack/shield-basic@1`을 덧붙입니다.
 
 CLI로 팩을 조회하거나 프로젝트에 복사(eject)하고 잠글 수 있습니다.
 
@@ -25,6 +20,8 @@ plugness pack lock
 ```
 
 ## 시작 프리셋 (`plugness-iac/presets/`)
+
+팩이 조합 가능한 계층이라면 프리셋은 알맞은 팩과 시작 Blueprint를 미리 연결해 바로 검증·편집할 수 있는 프로젝트 디렉터리를 생성합니다.
 
 | 프리셋 | 생성 Blueprint | 대표 용도 |
 | --- | --- | --- |

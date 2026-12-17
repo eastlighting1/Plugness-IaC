@@ -4,6 +4,14 @@
 
 `plugness-iac` is the Terraform-style Strict YAML configuration frontend for Plugness (`plugness-frontend-yaml`). It reads project-local YAML resources, resolves bundled packs and layered overlays, expands `rules:` shorthand and Brief templates, and emits the canonical Intermediate Representation (IR) consumed by the `plugness` core.
 
+```mermaid
+flowchart LR
+  Y["YAML Files"] --> P["Strict Parser"]
+  P --> M["Pack & Merge"]
+  M --> R["Rules Expansion"]
+  R --> IR["Canonical IR"]
+```
+
 ## What It Provides
 
 Strict YAML gives teams a deterministic, auditable configuration boundary. Anchors (`&`), aliases (`*`), merge keys (`<<`), custom tags, duplicate keys, bidi control characters, and symlinks or junctions escaping the project root are all rejected up front, alongside hard limits on file size, node count, nesting depth, and parser fuel.
@@ -38,20 +46,15 @@ plugness convert --to onto --out ontology-copy
 
 ## Documentation
 
-| Document | English | 한국어 | 简体中文 |
-| --- | --- | --- | --- |
-| User Guide (Levels 0–3) | [guide.md](docs/en/guide.md) | [guide.md](docs/ko/guide.md) | [guide.md](docs/zh-CN/guide.md) |
-| Strict YAML Syntax & Merge | [syntax-and-merge.md](docs/en/syntax-and-merge.md) | [syntax-and-merge.md](docs/ko/syntax-and-merge.md) | [syntax-and-merge.md](docs/zh-CN/syntax-and-merge.md) |
-| Bundled Packs & Presets | [packs-and-presets.md](docs/en/packs-and-presets.md) | [packs-and-presets.md](docs/ko/packs-and-presets.md) | [packs-and-presets.md](docs/zh-CN/packs-and-presets.md) |
+Start with the [User Guide (Levels 0–3)](docs/en/guide.md) ([한국어](docs/ko/guide.md) | [简体中文](docs/zh-CN/guide.md)) to walk through preset initialization, policies, operating resources, and round-trip conversion. For parser restrictions and layer precedence, read [Strict YAML Syntax & Merge](docs/en/syntax-and-merge.md) ([한국어](docs/ko/syntax-and-merge.md) | [简体中文](docs/zh-CN/syntax-and-merge.md)). To compare built-in baselines, see [Bundled Packs & Presets](docs/en/packs-and-presets.md) ([한국어](docs/ko/packs-and-presets.md) | [简体中文](docs/zh-CN/packs-and-presets.md)).
 
 Additional reference: [Syntax Corpus README](plugness-iac/corpus/syntax/README.md).
 
 ## FEP Capabilities & Assets
 
-- Required FEP methods: `handshake`, `detect`, `compile`
-- Optional FEP methods: `init`, `packs.list`, `packs.show`, `packs.eject`, `fmt`, `migrate`, `schema`, `explain`, `export`
-- File-mutating FEP methods return file plans only; the `plugness` core enforces path containment, backups, and confirmation prompts before writing.
-- Bundled assets include 6 packs (`plugness-iac/packs/`), 7 init presets (`plugness-iac/presets/`), YAML authoring schemas (`spec/yaml/`), syntax and invalid corpora (`plugness-iac/corpus/`), and shared conformance scenarios (`conformance/yaml/`).
+`plugness-iac` implements the required Frontend Execution Protocol (FEP) methods (`handshake`, `detect`, and `compile`) together with optional authoring and inspection methods (`init`, `packs.list`, `packs.show`, `packs.eject`, `fmt`, `migrate`, `schema`, `explain`, and `export`). File-mutating FEP methods return file plans only; the `plugness` core enforces path containment, backups, and confirmation prompts before writing to disk.
+
+Bundled assets include 6 packs (`plugness-iac/packs/`), 7 init presets (`plugness-iac/presets/`), YAML authoring schemas (`spec/yaml/`), syntax and invalid corpora (`plugness-iac/corpus/`), and shared conformance scenarios (`conformance/yaml/`).
 
 ## Build & Test
 

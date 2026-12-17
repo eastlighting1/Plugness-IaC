@@ -4,17 +4,20 @@
 
 `plugness-iac` restricts YAML 1.2 to a deterministic, auditable subset so configuration files cannot hide behavior behind implicit tags, anchors, or filesystem escapes.
 
+```mermaid
+flowchart LR
+  D["Discover Files"] --> P["Strict YAML Parser"]
+  P --> M["Pack & Layer Merge"]
+  M --> R["rules: Expansion"]
+  R --> S["CLI --set Overrides"]
+  S --> IR["Canonical IR"]
+```
+
 ## 1. Strict YAML Restrictions & Limits
 
-| Rule | Behavior |
-| --- | --- |
-| Anchors (`&`), Aliases (`*`), Merge Keys (`<<`) | **Rejected** (`PLG-2xxx`) to prevent YAML bombs and hidden aliasing |
-| Arbitrary YAML Tags (`!custom`) | **Rejected** |
-| Duplicate Mapping Keys | **Rejected** with first-definition line (`PLG-2001`) |
-| Bidi Control Characters & Invalid UTF-8 | **Rejected** in keys, values, and comments |
-| Decimal Amounts | Preserved as exact source text; never parsed through binary floats |
-| Size & Count Limits | 1 MiB per file, 16 MiB total project input, max 1,024 files, max 2,048 IR resources |
-| Filesystem Containment | Symlinks/junctions escaping project root are rejected; `file://` references stay inside root without env interpolation |
+To prevent YAML bombs, hidden aliasing, and ambiguous decoding, the parser rejects anchors (`&`), aliases (`*`), merge keys (`<<`), and arbitrary custom tags (`!custom`) under `PLG-2xxx`. Duplicate mapping keys are rejected with the line number of the first definition (`PLG-2001`), and bidirectional (bidi) control characters or invalid UTF-8 sequences are disallowed anywhere in keys, values, or comments.
+
+Numeric and filesystem boundaries are equally strict. Decimal amounts are preserved as exact source text and never routed through binary floating-point types. Input size and volume are capped at 1 MiB per file, 16 MiB across the entire project, at most 1,024 files, and 2,048 emitted IR resources. Symlinks or junctions that escape the project root are rejected outright, and `file://` references must remain inside the project root without environment-variable interpolation.
 
 ## 2. File Discovery & `include`
 
@@ -31,14 +34,10 @@ Contributions fold deterministically from lowest to highest precedence:
 4. `rules:` shorthand expansion
 5. CLI `--set` overrides (disallowed in `--golden` execution)
 
-Merge operators:
-- Scalars: a later layer replaces an earlier layer.
-- Mappings: keys merge recursively; type mismatches fail (`PLG-5001`).
-- Lists: plain lists replace earlier layers; supported list fields accept `$append` and `$prepend` (`PLG-5002` if applied to a non-list).
-- `default_domain`: omitting `Project.spec.default_domain` derives the single declared Domain. Write `default_domain: null` to explicitly omit a default Domain (an authoring-only marker stripped before IR emission).
+During folding, scalars from a later layer replace earlier values, while mappings merge recursively by key and fail on incompatible types (`PLG-5001`). Plain lists replace earlier layers outright; supported list fields also accept `$append` and `$prepend`, failing with `PLG-5002` if applied to a non-list. Finally, omitting `Project.spec.default_domain` derives the single declared Domain automatically; write `default_domain: null` to explicitly omit a default Domain (an authoring-only marker stripped before IR emission).
 
 ## 4. `rules:` Shorthand & Brief Templates
 
-- `rules:` shorthand validates and expands deterministically into tracked `Blueprint`, `Policy`, `Check`, `Brief`, `Shield`, and `Watch` resources before `--set` overrides and final IR validation. Inspect expanded output with `plugness explain --compile`.
-- Brief templates use a closed template grammar with deterministic canonical rendering and no template-side I/O.
-- `plugness fmt` uses a lossless CST to normalize key order, quoting, and indentation while preserving comments and blank lines.
+`rules:` shorthand validates and expands deterministically into tracked `Blueprint`, `Policy`, `Check`, `Brief`, `Shield`, and `Watch` resources before `--set` overrides and final IR validation; inspect the expanded output at any time with `plugness explain --compile`.
+
+Brief templates rely on a closed template grammar with deterministic canonical rendering and zero template-side I/O. When formatting files, `plugness fmt` operates on a lossless CST to normalize key order, quoting, and indentation while preserving comments and blank lines.

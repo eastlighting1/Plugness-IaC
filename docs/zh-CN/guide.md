@@ -40,27 +40,21 @@ plugness validate
 plugness explain PLG-3104
 ```
 
-- `schema export` 在 `.plugness/schema/` 生成无远程 `$ref` 的本地编辑器 Schema。
-- `fmt --check` 为只读检查；`fmt --yes` 由核心带备份写入格式化结果。
+`schema export` 会在 `.plugness/schema/` 下生成无远程 `$ref` 的本地编辑器 Schema。`fmt --check` 仅执行只读格式检查，而 `fmt --yes` 会经由核心在备份后写入格式化结果。
 
 ## 层级 2：运维资源与 `rules:` 简写
 
-在 `.plugness/<kind>/` 目录下编写 `Egress`、`Budget`、`Routes`、`Operations` 与 `Watch` 资源：
+当项目需要超出基础 Blueprint 与 Policy 的运维控制时，可在对应的 `.plugness/<kind>/` 目录中声明运维资源。`Egress` 用于配置允许的目标地址、协议与强制级别并挂载到 `Blueprint.spec.egress`，`Budget` 则声明会话与轮次花费上限及价格表并挂载到 `Blueprint.spec.budget`。
 
-| 资源 | 配置内容 | 挂载位置 |
-| --- | --- | --- |
-| `Egress` | 允许的目标地址、协议与强制级别 | `Blueprint.spec.egress` |
-| `Budget` | 会话/轮次花费上限与价格表 | `Blueprint.spec.budget` |
-| `Routes` | 跨域路由规则与请求路由 | `Project` 域与路由引用 |
-| `Operations` | 分配、调度与扩缩容参数 | 项目运维资源 |
-| `Watch` | 指标、告警与 OTLP 导出 | 告警 `blueprint` 引用 |
+在多域或守护进程托管场景下，`Routes` 负责定义 `Project` 域之间的跨域路由规则与请求映射，`Operations` 控制项目运维资源的分配、调度与扩缩容参数，`Watch` 则配置指标、告警与按需启用的 OTLP 导出，并通过告警 `blueprint` 引用关联目标角色。
 
 依次执行 `plugness plan --host codex`（或 `claude`）审查变更、`doctor --probe` 检测宿主能力、`apply --dry-run` 预览、`apply --yes` 应用，并用 `drift` 监测受管文件漂移。
 
 ## 层级 3：Connector、冻结与互转
 
-- Connector 工具在 `.plugness/connectors/` 声明，并在 `Blueprint.spec.tools` 中以 `<connector>.<tool>` 授权；凭据一律使用 `secret://name` 引用，严禁内联明文密钥。
-- 通过规范 IR 冻结与转换：
+Connector 工具在 `.plugness/connectors/` 中声明，并在 `Blueprint.spec.tools` 中以 `<connector>.<tool>` 授权；凭据一律使用 `secret://name` 引用，严禁内联明文密钥。
+
+通过规范 IR 执行冻结与格式转换：
 
 ```sh
 plugness freeze

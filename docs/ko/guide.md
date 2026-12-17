@@ -40,27 +40,21 @@ plugness validate
 plugness explain PLG-3104
 ```
 
-- `schema export`는 원격 `$ref`가 없는 로컬 에디터 스키마를 `.plugness/schema/` 아래에 생성합니다.
-- `fmt --check`는 읽기 전용 검사이며, `fmt --yes`는 코어를 통해 백업을 남기고 포맷 변경을 적용합니다.
+`schema export`는 원격 `$ref`가 없는 로컬 에디터 스키마를 `.plugness/schema/` 아래에 생성합니다. `fmt --check`는 읽기 전용으로 서식만 검사하며, `fmt --yes`는 코어를 통해 백업을 남기고 포맷 변경을 적용합니다.
 
 ## 수준 2: 운영 리소스 및 `rules:` 축약
 
-`.plugness/<kind>/` 아래에 `Egress`, `Budget`, `Routes`, `Operations`, `Watch` 리소스를 작성합니다.
+단일 Blueprint와 Policy를 넘어 운영 정책을 구성할 때는 `.plugness/<kind>/` 아래에 운영 리소스를 선언하고 필요한 위치에 연결합니다. `Egress`는 허용 목적지, 프로토콜, 강제 수준을 정의하며 `Blueprint.spec.egress`에 연결하고, `Budget`은 세션·턴 비용 상한과 단가표를 선언해 `Blueprint.spec.budget`에 연결합니다.
 
-| 리소스 | 설정 대상 | 연결 위치 |
-| --- | --- | --- |
-| `Egress` | 허용 목적지, 프로토콜, 강제 수준 | `Blueprint.spec.egress` |
-| `Budget` | 세션/턴 비용 상한과 단가표 | `Blueprint.spec.budget` |
-| `Routes` | 도메인 간 경로 규칙과 요청 라우팅 | `Project` 도메인 및 경로 참조 |
-| `Operations` | 배정, 디스패치, 스케일링 정책 | 프로젝트 운영 리소스 |
-| `Watch` | 지표, 알람, OTLP 내보내기 | 알람 `blueprint` 참조 |
+다중 도메인이나 데몬 운영 환경에서는 `Routes`로 `Project` 도메인 간 경로 규칙과 요청 라우팅을 정의하고, `Operations`로 프로젝트 운영 리소스 전반의 배정·디스패치·스케일링 정책을 제어합니다. `Watch`는 지표 수집, 알람, OTLP 내보내기를 정의하며 알람 대상 `blueprint` 참조와 연결됩니다.
 
 `plugness plan --host codex`(또는 `claude`)로 변경 계획을 검토하고 `doctor --probe`로 호스트 환경을 점검한 뒤 `apply --dry-run`으로 미리 보고 `apply --yes`로 적용합니다. 이후 `drift`로 관리 파일 변경 여부를 확인합니다.
 
 ## 수준 3: Connector, 고정 및 변환
 
-- Connector 도구는 `.plugness/connectors/`에 선언하고 `Blueprint.spec.tools`에 `<connector>.<tool>` 형식으로 부여합니다. 자격 증명은 반드시 `secret://name` 참조로 두고 평문 비밀값은 넣지 마세요.
-- 공통 IR을 통한 고정과 변환은 아래와 같이 실행합니다.
+Connector 도구는 `.plugness/connectors/`에 선언하고 `Blueprint.spec.tools`에 `<connector>.<tool>` 형식으로 부여합니다. 자격 증명은 반드시 `secret://name` 참조로 두고 평문 비밀값은 넣지 마세요.
+
+공통 IR을 통한 고정과 변환은 아래와 같이 실행합니다.
 
 ```sh
 plugness freeze

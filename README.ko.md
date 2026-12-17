@@ -4,6 +4,14 @@
 
 `plugness-iac`은 Plugness용 Terraform 스타일 Strict YAML 설정 프런트엔드(`plugness-frontend-yaml`)입니다. 프로젝트 내부의 YAML 리소스를 파싱하고, 번들 팩과 계층 병합을 처리하며, `rules:` 축약 문법과 Brief 템플릿을 전개해 `plugness` 코어가 사용하는 공통 정규 IR을 생성합니다.
 
+```mermaid
+flowchart LR
+  Y["YAML 파일"] --> P["Strict 파서"]
+  P --> M["팩 및 계층 병합"]
+  M --> R["규칙 전개"]
+  R --> IR["정규 IR"]
+```
+
 ## 주요 특징
 
 Strict YAML은 설정 파일에 숨은 동작이 섞이지 않도록 엄격한 보안 경계를 둡니다. anchor(`&`), alias(`*`), merge key(`<<`), 임의 tag, 중복 키, 양방향(bidi) 제어 문자, 프로젝트 루트 밖으로 벗어나는 symlink와 junction은 모두 거부합니다. 파일 크기, 노드 수, 중첩 깊이, 파서 연산량(fuel)에도 상한을 둡니다.
@@ -38,20 +46,15 @@ plugness convert --to onto --out ontology-copy
 
 ## 문서
 
-| 문서 | English | 한국어 | 简体中文 |
-| --- | --- | --- | --- |
-| 사용자 가이드 (수준 0–3) | [guide.md](docs/en/guide.md) | [guide.md](docs/ko/guide.md) | [guide.md](docs/zh-CN/guide.md) |
-| Strict YAML 문법과 병합 | [syntax-and-merge.md](docs/en/syntax-and-merge.md) | [syntax-and-merge.md](docs/ko/syntax-and-merge.md) | [syntax-and-merge.md](docs/zh-CN/syntax-and-merge.md) |
-| 번들 팩과 프리셋 | [packs-and-presets.md](docs/en/packs-and-presets.md) | [packs-and-presets.md](docs/ko/packs-and-presets.md) | [packs-and-presets.md](docs/zh-CN/packs-and-presets.md) |
+프리셋 초기화부터 정책, 운영 리소스, 왕복 변환까지 단계별로 익히려면 [사용자 가이드 (수준 0–3)](docs/ko/guide.md)([English](docs/en/guide.md) | [简体中文](docs/zh-CN/guide.md))부터 읽어 보세요. 파서 제약과 계층 병합 우선순위는 [Strict YAML 문법과 병합](docs/ko/syntax-and-merge.md)([English](docs/en/syntax-and-merge.md) | [简体中文](docs/zh-CN/syntax-and-merge.md))에서, 내장 기준선 구성은 [번들 팩과 프리셋](docs/ko/packs-and-presets.md)([English](docs/en/packs-and-presets.md) | [简体中文](docs/zh-CN/packs-and-presets.md))에서 확인할 수 있습니다.
 
 추가 참고 자료: [문법 코퍼스 README](plugness-iac/corpus/syntax/README.md)
 
 ## FEP 기능 및 자산
 
-- 필수 FEP 메서드: `handshake`, `detect`, `compile`
-- 선택 FEP 메서드: `init`, `packs.list`, `packs.show`, `packs.eject`, `fmt`, `migrate`, `schema`, `explain`, `export`
-- 파일을 변경하는 FEP 메서드는 변경 계획만 반환합니다. 실제 경로 경계 검사, 백업, 사용자 확인과 디스크 쓰기는 `plugness` 코어가 담당합니다.
-- 내장 자산은 번들 팩 6종(`plugness-iac/packs/`), 시작 프리셋 7종(`plugness-iac/presets/`), YAML 작성 스키마(`spec/yaml/`), 문법·오류 코퍼스(`plugness-iac/corpus/`), 공유 적합성 시나리오(`conformance/yaml/`)로 구성됩니다.
+`plugness-iac`은 필수 FEP 메서드(`handshake`, `detect`, `compile`)와 함께 작성·검사 보조용 선택 메서드(`init`, `packs.list`, `packs.show`, `packs.eject`, `fmt`, `migrate`, `schema`, `explain`, `export`)를 제공합니다. 파일을 변경하는 FEP 메서드는 변경 계획만 반환하며, 실제 경로 경계 검사, 백업, 사용자 확인과 디스크 쓰기는 `plugness` 코어가 담당합니다.
+
+내장 자산은 번들 팩 6종(`plugness-iac/packs/`), 시작 프리셋 7종(`plugness-iac/presets/`), YAML 작성 스키마(`spec/yaml/`), 문법·오류 코퍼스(`plugness-iac/corpus/`), 공유 적합성 시나리오(`conformance/yaml/`)로 구성됩니다.
 
 ## 빌드 및 테스트
 

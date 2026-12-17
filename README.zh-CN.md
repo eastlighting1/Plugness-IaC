@@ -4,6 +4,14 @@
 
 `plugness-iac` 是 Plugness 的 Terraform 风格 Strict YAML 配置前端（`plugness-frontend-yaml`）。它负责解析项目本地的 YAML 资源，处理内置 Pack 与分层覆盖，展开 `rules:` 简写与 Brief 模板，并输出供 `plugness` 核心消费的统一规范中间表示（IR）。
 
+```mermaid
+flowchart LR
+  Y["YAML 文件"] --> P["Strict 解析器"]
+  P --> M["Pack 与分层合并"]
+  M --> R["规则展开"]
+  R --> IR["规范 IR"]
+```
+
 ## 核心能力
 
 Strict YAML 为团队提供可审计、无隐式行为的配置边界。锚点（`&`）、别名（`*`）、合并键（`<<`）、自定义标签、重复键、双向（bidi）控制字符以及跳出项目根目录的符号链接或联接点都会在解析阶段直接拒绝，同时强制限制文件大小、节点数、嵌套深度与解析预算（fuel）。
@@ -38,20 +46,15 @@ plugness convert --to onto --out ontology-copy
 
 ## 文档
 
-| 文档 | English | 한국어 | 简体中文 |
-| --- | --- | --- | --- |
-| 用户指南（层级 0–3） | [guide.md](docs/en/guide.md) | [guide.md](docs/ko/guide.md) | [guide.md](docs/zh-CN/guide.md) |
-| Strict YAML 语法与合并 | [syntax-and-merge.md](docs/en/syntax-and-merge.md) | [syntax-and-merge.md](docs/ko/syntax-and-merge.md) | [syntax-and-merge.md](docs/zh-CN/syntax-and-merge.md) |
-| 内置 Pack 与预设 | [packs-and-presets.md](docs/en/packs-and-presets.md) | [packs-and-presets.md](docs/ko/packs-and-presets.md) | [packs-and-presets.md](docs/zh-CN/packs-and-presets.md) |
+建议从 [用户指南（层级 0–3）](docs/zh-CN/guide.md)（[English](docs/en/guide.md) | [한국어](docs/ko/guide.md)）入手，依次体验预设初始化、策略配置、运维资源与双向转换。如需了解解析限制与分层优先级，请参阅 [Strict YAML 语法与合并](docs/zh-CN/syntax-and-merge.md)（[English](docs/en/syntax-and-merge.md) | [한국어](docs/ko/syntax-and-merge.md)）；如需查阅内置基线，请参阅 [内置 Pack 与预设](docs/zh-CN/packs-and-presets.md)（[English](docs/en/packs-and-presets.md) | [한국어](docs/ko/packs-and-presets.md)）。
 
 补充参考：[语法语料库 README](plugness-iac/corpus/syntax/README.md)。
 
 ## FEP 能力与内置资产
 
-- 必选 FEP 方法：`handshake`、`detect`、`compile`
-- 可选 FEP 方法：`init`、`packs.list`、`packs.show`、`packs.eject`、`fmt`、`migrate`、`schema`、`explain`、`export`
-- 所有涉及文件变更的方法只返回文件计划；路径边界检查、备份与确认写入统一由 `plugness` 核心执行。
-- 内置资产包含 6 个 Pack（`plugness-iac/packs/`）、7 个初始预设（`plugness-iac/presets/`）、YAML 编写 Schema（`spec/yaml/`）、语法与非法输入语料（`plugness-iac/corpus/`），以及共享一致性场景（`conformance/yaml/`）。
+`plugness-iac` 实现了必选 FEP 方法（`handshake`、`detect`、`compile`）以及可选的编写与检查方法（`init`、`packs.list`、`packs.show`、`packs.eject`、`fmt`、`migrate`、`schema`、`explain`、`export`）。所有涉及文件变更的方法只返回文件计划，路径边界检查、备份与确认写入统一由 `plugness` 核心执行。
+
+内置资产包含 6 个 Pack（`plugness-iac/packs/`）、7 个初始预设（`plugness-iac/presets/`）、YAML 编写 Schema（`spec/yaml/`）、语法与非法输入语料（`plugness-iac/corpus/`），以及共享一致性场景（`conformance/yaml/`）。
 
 ## 构建与测试
 
