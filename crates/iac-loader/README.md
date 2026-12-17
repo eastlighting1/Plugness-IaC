@@ -12,10 +12,10 @@ The four allowed field references expand through a shared bounded read cache. Te
 
 From the repository root:
 
-    node Implement/plugness-iac/tools/check.mjs
-    cargo build --offline --locked --manifest-path Implement/Cargo.toml -p iac-loader --example loader_fuzz
-    pwsh -File Implement/plugness-iac/tools/fuzz-loader.ps1 -Seconds 60
+    node plugness-iac/tools/check.mjs
+    cargo build --offline --locked -p iac-loader --example loader_fuzz
+    pwsh -File plugness-iac/tools/fuzz-loader.ps1 -Seconds 60
 
-Windows physical junction tests need a context that permits junction creation. Linux: `sh Implement/plugness-iac/tools/fuzz-loader-linux.sh 60`. The mutation harness calls the actual loader using 123 seeds and independent five-second watchdog. Linux caps address space at 256 MiB; Windows samples working-set peaks every100ms. These are deterministic mutation campaigns, not coverage-guided fuzzing. The CI template remains inactive under Implement.
+Windows physical junction tests need a context that permits junction creation. Linux: `sh plugness-iac/tools/fuzz-loader-linux.sh 60`. The mutation harness calls the actual loader using 123 seeds and independent five-second watchdog. Linux caps address space at 256 MiB; Windows samples working-set peaks every 100 ms. These are deterministic mutation campaigns, not coverage-guided fuzzing.
 
 Remaining integration: FEP detect wrapper (4.11), full C3 schema checks (4.3), pack dependency chains/bundled inputs (4.4), C7/expected-IR scenarios. Loader operations return data for those components; their acceptance is not claimed here. See tracking/WBS-42-ACCEPTANCE.md for executed evidence.

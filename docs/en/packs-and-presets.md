@@ -2,9 +2,9 @@
 
 > Languages: **English** | [한국어](../ko/packs-and-presets.md) | [简体中文](../zh-CN/packs-and-presets.md)
 
-`plugness-iac` ships **6 versioned packs** (referenced via `spec.use: [plugness:pack/<name>@1]`) and **7 initialization presets** (`plugness init --frontend yaml --preset <name>`). All packs preserve fail-closed deny defaults and keep web/network access disabled unless explicitly configured.
+`plugness-iac` ships **6 versioned packs** (referenced via `spec.use: [plugness:pack/<name>@1]`) and **7 initialization presets** (`plugness init --frontend yaml --preset <name>`). Every pack keeps fail-closed deny defaults and leaves web/network access disabled unless explicitly configured.
 
-## Bundled Packs (`packs/`)
+## Bundled Packs (`plugness-iac/packs/`)
 
 | Pack Reference | Purpose |
 | --- | --- |
@@ -17,14 +17,14 @@
 
 Inspect or eject any pack through the CLI:
 
-```powershell
+```sh
 plugness pack list
 plugness pack show code-worker --version 1
 plugness pack eject code-worker --version 1
 plugness pack lock
 ```
 
-## Starter Presets (`presets/`)
+## Starter Presets (`plugness-iac/presets/`)
 
 | Preset | Generated Blueprint(s) | Typical Use Case |
 | --- | --- | --- |

@@ -2,29 +2,29 @@
 
 > 언어: [English](../en/packs-and-presets.md) | **한국어** | [简体中文](../zh-CN/packs-and-presets.md)
 
-`plugness-iac`은 **버전 고정 팩 6종**(`spec.use: [plugness:pack/<이름>@1]`로 참조)과 **초기화 프리셋 7종**(`plugness init --frontend yaml --preset <이름>`)을 내장합니다. 모든 팩은 기본 거부(fail closed)와 웹/네트워크 비활성 기본값을 유지합니다.
+`plugness-iac`은 **버전 고정 팩 6종**(`spec.use: [plugness:pack/<이름>@1]`으로 참조)과 **초기화 프리셋 7종**(`plugness init --frontend yaml --preset <이름>`)을 내장합니다. 모든 팩은 기본 거부(fail-closed) 원칙을 따르며 명시적으로 켜지 않는 한 웹과 네트워크 접근을 비활성 상태로 유지합니다.
 
-## 번들 팩 (`packs/`)
+## 번들 팩 (`plugness-iac/packs/`)
 
 | 팩 참조 | 용도 |
 | --- | --- |
 | `plugness:pack/starter@1` | 공통 Project 기본값(기본 Domain 및 표준 Class 기준선) |
 | `plugness:pack/readonly@1` | 읽기 전용 Blueprint 기본값과 쓰기 거부 Policy |
-| `plugness:pack/code-worker@1` | Workcell 경계 내 코드 수정·테스트 작업 기준선 |
+| `plugness:pack/code-worker@1` | Workcell 경계 내 코드 수정과 테스트 작업 기준선 |
 | `plugness:pack/reviewer@1` | 구조화된 검토 Policy, Check 및 검토 기본값 |
 | `plugness:pack/net-closed@1` | 엄격한 네트워크 차단 기준선(`web: off`, 외부 송신 차단) |
-| `plugness:pack/shield-basic@1` | 비밀값·PII 유출을 차단하는 기본 Input·Output Shield |
+| `plugness:pack/shield-basic@1` | 비밀값과 PII 유출을 차단하는 기본 Input·Output Shield |
 
-CLI로 팩 조회·전개(eject)·잠금을 수행할 수 있습니다.
+CLI로 팩을 조회하거나 프로젝트에 복사(eject)하고 잠글 수 있습니다.
 
-```powershell
+```sh
 plugness pack list
 plugness pack show code-worker --version 1
 plugness pack eject code-worker --version 1
 plugness pack lock
 ```
 
-## 시작 프리셋 (`presets/`)
+## 시작 프리셋 (`plugness-iac/presets/`)
 
 | 프리셋 | 생성 Blueprint | 대표 용도 |
 | --- | --- | --- |

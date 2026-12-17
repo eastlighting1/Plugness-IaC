@@ -2,13 +2,13 @@
 
 > Languages: **English** | [한국어](../ko/syntax-and-merge.md) | [简体中文](../zh-CN/syntax-and-merge.md)
 
-`plugness-iac` intentionally restricts YAML 1.2 to a deterministic, auditable subset so configuration files cannot hide behavior behind implicit tags, anchors, or filesystem escapes.
+`plugness-iac` restricts YAML 1.2 to a deterministic, auditable subset so configuration files cannot hide behavior behind implicit tags, anchors, or filesystem escapes.
 
 ## 1. Strict YAML Restrictions & Limits
 
 | Rule | Behavior |
 | --- | --- |
-| Anchors (`&`), Aliases (`*`), Merge Keys (`<<`) | **Rejected** (`PLG-2xxx`) — prevents YAML bombs and hidden aliasing |
+| Anchors (`&`), Aliases (`*`), Merge Keys (`<<`) | **Rejected** (`PLG-2xxx`) to prevent YAML bombs and hidden aliasing |
 | Arbitrary YAML Tags (`!custom`) | **Rejected** |
 | Duplicate Mapping Keys | **Rejected** with first-definition line (`PLG-2001`) |
 | Bidi Control Characters & Invalid UTF-8 | **Rejected** in keys, values, and comments |
@@ -32,10 +32,10 @@ Contributions fold deterministically from lowest to highest precedence:
 5. CLI `--set` overrides (disallowed in `--golden` execution)
 
 Merge operators:
-- **Scalars**: later layer replaces earlier layer.
-- **Mappings**: recursive key merge; type mismatches fail (`PLG-5001`).
-- **Lists**: plain lists replace earlier layers; supported list fields accept `$append` and `$prepend` (`PLG-5002` if applied to a non-list).
-- **`default_domain`**: omitting `Project.spec.default_domain` derives the single declared Domain. Write `default_domain: null` to explicitly omit a default Domain (authoring-only marker stripped before IR emission).
+- Scalars: a later layer replaces an earlier layer.
+- Mappings: keys merge recursively; type mismatches fail (`PLG-5001`).
+- Lists: plain lists replace earlier layers; supported list fields accept `$append` and `$prepend` (`PLG-5002` if applied to a non-list).
+- `default_domain`: omitting `Project.spec.default_domain` derives the single declared Domain. Write `default_domain: null` to explicitly omit a default Domain (an authoring-only marker stripped before IR emission).
 
 ## 4. `rules:` Shorthand & Brief Templates
 

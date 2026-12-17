@@ -4,7 +4,7 @@
 
 `plugness-iac` 内置 **6 个版本化 Pack**（通过 `spec.use: [plugness:pack/<name>@1]` 引用）与 **7 个初始化预设**（`plugness init --frontend yaml --preset <name>`）。所有 Pack 均保持默认拒绝（fail-closed）且默认关闭网络访问。
 
-## 内置 Pack (`packs/`)
+## 内置 Pack (`plugness-iac/packs/`)
 
 | Pack 引用 | 用途 |
 | --- | --- |
@@ -17,14 +17,14 @@
 
 可通过 CLI 查看、弹出（eject）或锁定 Pack：
 
-```powershell
+```sh
 plugness pack list
 plugness pack show code-worker --version 1
 plugness pack eject code-worker --version 1
 plugness pack lock
 ```
 
-## 初始预设 (`presets/`)
+## 初始预设 (`plugness-iac/presets/`)
 
 | 预设 | 生成的 Blueprint | 典型场景 |
 | --- | --- | --- |

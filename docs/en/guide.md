@@ -6,7 +6,7 @@ This guide uses the bundled `plugness` core and `plugness-frontend-yaml` executa
 
 ## Level 0 — Select a Preset
 
-```powershell
+```sh
 plugness init --frontend yaml --preset code-worker
 plugness pack lock
 plugness validate
@@ -31,16 +31,16 @@ spec:
       reason: Network access is not part of this task.
 ```
 
-Attach `no-curl` to the Blueprint's ordered `spec.policy` list (use `$prepend` or `$append` to preserve pack policies). Policy order is significant—a later rule never overrides an earlier `deny`.
+Attach `no-curl` to the Blueprint's ordered `spec.policy` list (use `$prepend` or `$append` to preserve pack policies). Policy order matters: a later rule never overrides an earlier `deny`.
 
-```powershell
+```sh
 plugness schema export
 plugness fmt --check
 plugness validate
 plugness explain PLG-3104
 ```
 
-- `schema export` writes local editor schemas under `.plugness/schema/` (no remote `$ref`).
+- `schema export` writes local editor schemas under `.plugness/schema/` with no remote `$ref`.
 - `fmt --check` is read-only; `fmt --yes` writes reviewed formatting changes through the core with backup.
 
 ## Level 2 — Operating Resources & `rules:` Shorthand
@@ -55,18 +55,18 @@ Author `Egress`, `Budget`, `Routes`, `Operations`, and `Watch` resources in `.pl
 | `Operations` | Assignment, dispatch, and scaling parameters | Project operating resources |
 | `Watch` | Metrics, alarms, and OTLP export | Alarm `blueprint` references |
 
-Review `plugness plan --host codex` (or `claude`), measure host enforcement with `doctor --probe`, preview with `apply --dry-run`, apply with `apply --yes`, and track changes with `drift`.
+Review changes with `plugness plan --host codex` (or `claude`), measure host enforcement with `doctor --probe`, preview with `apply --dry-run`, apply with `apply --yes`, and track unmanaged edits with `drift`.
 
 ## Level 3 — Connectors, Freeze & Conversion
 
 - Declare Connector tools in `.plugness/connectors/` and grant them in `Blueprint.spec.tools` as `<connector>.<tool>`. Keep credentials as `secret://name` references—never inline secrets.
-- Freeze and convert projects via canonical IR:
+- Freeze and convert projects through canonical IR:
 
-```powershell
+```sh
 plugness freeze
 plugness golden verify sha256:<golden-id>
 plugness diff sha256:<golden-id> sha256:<other-id>
 plugness convert --to onto --out ontology-copy
 ```
 
-`golden verify` returns `0` for equal resources and `10` for source drift. `convert` recompiles exported files with the destination frontend before reporting `roundtrip_verified`.
+`golden verify` exits `0` for equal resources and `10` for source drift. `convert` recompiles exported files with the destination frontend before reporting `roundtrip_verified`.

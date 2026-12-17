@@ -14,4 +14,4 @@ Pack reference syntax and rules structure are validated here. Pack catalog/versi
 
 assets::build_metadata/explain expose the embedded release/IR version; tests compare all15 embedded schemas to core exports and check handshake-version compatibility. Actual FEP handshake/explain routing is 4.11. Future IR assembly/merge is not provided by this crate.
 
-Run `node Implement/plugness-iac/tools/check.mjs` from the repository root. Build/run the model_fuzz example and tools/fuzz-model.ps1 (Windows) or tools/fuzz-model-linux.sh (Linux) for a 60second deterministic structured campaign; the scripts include campaign/memory supervision in addition to the independent5second input watchdog. Evidence: tracking/WBS-43-ACCEPTANCE.md and plugness-iac/evidence/model-*.
+Run `node plugness-iac/tools/check.mjs` from the repository root. Build and run the `model_fuzz` example and `plugness-iac/tools/fuzz-model.ps1` (Windows) or `plugness-iac/tools/fuzz-model-linux.sh` (Linux) for a 60-second deterministic structured campaign; the scripts include campaign/memory supervision in addition to the independent 5-second input watchdog. Evidence: `plugness-iac/evidence/model-*`.

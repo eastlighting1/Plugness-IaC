@@ -13,11 +13,11 @@ Context file references are Loader-owned: existence/readability is checked there
 Run from the repository root:
 
 ```powershell
-cargo test --offline --locked --manifest-path Implement/Cargo.toml -p iac-rules
-cargo run --offline --locked --manifest-path Implement/Cargo.toml -p iac-rules --example rules_fuzz -- 60
+cargo test --offline --locked -p iac-rules
+cargo run --offline --locked -p iac-rules --example rules_fuzz -- 60
 ```
 
-The deterministic harness has twelve families, repeated-result comparisons, actual merge/run-override integration and an independent five-second per-input watchdog. It performs no runtime filesystem work. Campaign and cross-platform results are recorded in `Implement/tracking/WBS-46-ACCEPTANCE.md`; Windows stable/MSRV each pass 210 workspace tests, Linux passes 211; both 60-second campaigns pass.
+The deterministic harness has twelve families, repeated-result comparisons, actual merge/run-override integration, and an independent five-second per-input watchdog. It performs no runtime filesystem work. Acceptance records live in the `Plugness` core repository under `tracking/WBS-46-ACCEPTANCE.md`.
 
 WBS 4.7 owns Brief interpolation/values/required-field evaluation; 4.9 owns complete diagnostic wire formatting and presentation; 4.11 owns FEP dispatch and complete IR document assembly. Resource-level compilation does not certify those gates, runtime denial, both-frontend snapshot parity or hosted CI.
 
