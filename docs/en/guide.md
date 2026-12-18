@@ -45,6 +45,7 @@ Policy rules run in declared order, so a later rule never overrides an earlier `
 
 ```sh
 plugness schema export
+plugness fmt --yes
 plugness fmt --check
 plugness validate
 plugness explain PLG-3104

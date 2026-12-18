@@ -47,6 +47,7 @@ Policy는 선언 순서대로 평가되므로 앞선 `deny`를 뒤 규칙이 되
 
 ```sh
 plugness schema export
+plugness fmt --yes
 plugness fmt --check
 plugness validate
 plugness explain PLG-3104

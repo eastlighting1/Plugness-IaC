@@ -45,6 +45,7 @@ Policy 按声明顺序求值，先命中的 `deny` 不会被后续规则覆盖�
 
 ```sh
 plugness schema export
+plugness fmt --yes
 plugness fmt --check
 plugness validate
 plugness explain PLG-3104
