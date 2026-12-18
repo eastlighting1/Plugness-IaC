@@ -1,6 +1,33 @@
-# Plugness YAML 프런트엔드 (`plugness-iac`)
+<h1 align="center">Plugness IaC</h1>
 
-> 언어 : [English](README.md) | **한국어** | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>재사용 가능한 팩, 프리셋, 계층별 설정을 지원하는 Plugness의 Strict YAML 프런트엔드</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/plugness-iac/"><img src="https://img.shields.io/pypi/v/plugness-iac" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/plugness-iac"><img src="https://img.shields.io/npm/v/plugness-iac" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="Alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="Rust">
+  <img src="https://img.shields.io/badge/focus-Strict_YAML-0F766E" alt="Strict YAML">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/actions/workflows/release.yml"><img src="https://github.com/eastlighting1/Plugness-IaC/actions/workflows/release.yml/badge.svg" alt="Test and release"></a>
+</p>
+
+<p align="center">
+  <a href="#주요-특징">주요 특징</a> |
+  <a href="#빠른-시작">빠른 시작</a> |
+  <a href="#문서-안내">문서 안내</a> |
+  <a href="#fep-기능-및-저장소-자산">FEP 기능 및 저장소 자산</a> |
+  <a href="#빌드-및-테스트">빌드 및 테스트</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/README.md">English</a> · <strong>한국어</strong> · <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/README.zh-CN.md">简体中文</a>
+</p>
 
 `plugness-iac`은 Plugness용 Terraform 스타일 Strict YAML 설정 프런트엔드입니다. 프로젝트 내부의 YAML 리소스를 파싱하고, 번들 팩과 계층 병합을 처리하며, `rules:` 축약 문법과 Brief 템플릿을 전개해 `plugness` 코어가 사용하는 공통 정규 IR을 생성합니다.
 

@@ -1,6 +1,33 @@
-# Plugness YAML Frontend (`plugness-iac`)
+<h1 align="center">Plugness IaC</h1>
 
-> Languages: **English** | [한국어](README.ko.md) | [简体中文](README.zh-CN.md)
+<p align="center">
+  <strong>Strict YAML configuration for Plugness with reusable packs, presets, and layered overrides.</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/plugness-iac/"><img src="https://img.shields.io/pypi/v/plugness-iac" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/plugness-iac"><img src="https://img.shields.io/npm/v/plugness-iac" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="Alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="Rust">
+  <img src="https://img.shields.io/badge/focus-Strict_YAML-0F766E" alt="Strict YAML">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/actions/workflows/release.yml"><img src="https://github.com/eastlighting1/Plugness-IaC/actions/workflows/release.yml/badge.svg" alt="Test and release"></a>
+</p>
+
+<p align="center">
+  <a href="#what-it-provides">What It Provides</a> |
+  <a href="#quick-start">Quick Start</a> |
+  <a href="#documentation">Documentation</a> |
+  <a href="#fep-capabilities--repository-assets">FEP Capabilities &amp; Repository Assets</a> |
+  <a href="#build--test">Build &amp; Test</a>
+</p>
+
+<p align="center">
+  <strong>English</strong> · <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/README.ko.md">한국어</a> · <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/README.zh-CN.md">简体中文</a>
+</p>
 
 `plugness-iac` is the Terraform-style Strict YAML configuration frontend for Plugness (`plugness-frontend-yaml`). It reads project-local YAML resources, resolves bundled packs and layered overlays, expands `rules:` shorthand and Brief templates, and emits the canonical Intermediate Representation (IR) consumed by the `plugness` core.
 

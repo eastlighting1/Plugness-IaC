@@ -1,6 +1,33 @@
-# Plugness YAML 前端 (`plugness-iac`)
+<h1 align="center">Plugness IaC</h1>
 
-> 语言: [English](README.md) | [한국어](README.ko.md) | **简体中文**
+<p align="center">
+  <strong>Plugness 的严格 YAML 配置前端，支持可复用的配置包、预设和分层覆盖</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/plugness-iac/"><img src="https://img.shields.io/pypi/v/plugness-iac" alt="PyPI version"></a>
+  <a href="https://www.npmjs.com/package/plugness-iac"><img src="https://img.shields.io/npm/v/plugness-iac" alt="npm version"></a>
+  <img src="https://img.shields.io/badge/status-alpha-D97706" alt="Alpha">
+  <img src="https://img.shields.io/badge/engine-Rust-CE412B" alt="Rust">
+  <img src="https://img.shields.io/badge/focus-Strict_YAML-0F766E" alt="Strict YAML">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT_OR_Apache--2.0-4B5563" alt="MIT OR Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/actions/workflows/release.yml"><img src="https://github.com/eastlighting1/Plugness-IaC/actions/workflows/release.yml/badge.svg" alt="Test and release"></a>
+</p>
+
+<p align="center">
+  <a href="#核心能力">核心能力</a> |
+  <a href="#快速开始">快速开始</a> |
+  <a href="#文档导航">文档导航</a> |
+  <a href="#fep-能力与仓库资产">FEP 能力与仓库资产</a> |
+  <a href="#构建与测试">构建与测试</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/README.md">English</a> · <a href="https://github.com/eastlighting1/Plugness-IaC/blob/main/README.ko.md">한국어</a> · <strong>简体中文</strong>
+</p>
 
 `plugness-iac` 是 Plugness 的 Terraform 风格 Strict YAML 配置前端（`plugness-frontend-yaml`）。它负责解析项目本地的 YAML 资源，处理内置 Pack 与分层覆盖，展开 `rules:` 简写与 Brief 模板，并输出供 `plugness` 核心消费的统一规范中间表示（IR）。
 
