@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
-  schedule:
-    - cron: '41 17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,7 +26,7 @@ jobs:
       - id: check
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          FULL: ${{ github.ref_type == 'tag' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+          FULL: ${{ github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' }}
         shell: python
         run: |
           import os, subprocess
