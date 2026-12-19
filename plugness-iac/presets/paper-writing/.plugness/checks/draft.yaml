@@ -1,0 +1,21 @@
+# Pairs each claim of the draft with its source.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: draft-check
+spec:
+  schema:
+    type: object
+    required: [file, claims]
+    properties:
+      file: {type: string}
+      claims:
+        type: array
+        items:
+          type: object
+          required: [text, source]
+          properties:
+            text: {type: string}
+            source: {type: string}
+          additionalProperties: false
+    additionalProperties: false

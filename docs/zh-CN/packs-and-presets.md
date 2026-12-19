@@ -2,7 +2,7 @@
 
 > 语言: [English](../en/packs-and-presets.md) | [한국어](../ko/packs-and-presets.md) | **简体中文**
 
-`plugness-iac` 内置 **6 个版本化 Pack**（通过 `spec.use: [plugness:pack/<name>@1]` 引用）与 **7 个初始化预设**（`plugness init --frontend yaml --preset <name>`）。所有 Pack 均保持默认拒绝原则，且默认关闭网页与网络访问。
+`plugness-iac` 内置 **6 个版本化 Pack**（通过 `spec.use: [plugness:pack/<name>@1]` 引用）与 **13 个初始化预设**（`plugness init --frontend yaml --preset <name>`）。所有 Pack 均保持默认拒绝原则，且默认关闭网页与网络访问。
 
 ## 内置 Pack (`plugness-iac/packs/`)
 
@@ -40,5 +40,11 @@ Pack 用于分层复用，而预设会直接生成绑定好对应 Pack 与起始
 | `net-closed` | `offline-worker` | 完全断网的执行环境 |
 | `shield-basic` | `guarded-worker` | 默认启用 Input/Output Shield 的工作者 |
 | `multi-agent` | 多角色（`agents.yaml`） | Main 与 Sub-agent 委派协作配置 |
+| `paper-writing` | `lead`、`researcher`、`writer`、`reviewer` | 论文写作流程的完整配置 |
+| `market-research` | `lead`、`scout`、`writer` | 市场与竞品调研 |
+| `bug-fix` | `lead`、`implementer`、`reviewer` | 含自动测试与审查的缺陷修复 |
+| `data-analysis` | `lead`、`analyst`、`writer` | 基于固定查询的数据分析报告 |
+| `translation` | `lead`、`translator`、`reviewer` | 文档翻译与对照审校 |
+| `customer-support` | `product-support`、`order-support` | 需人工批准回复的客户支持 |
 
-全部 7 个预设在 `plugness-onto` 中均有镜像，在两个前端编译后生成完全一致的规范化 IR 快照。
+全部 13 个预设在 `plugness-onto` 中均有镜像，在两个前端编译后生成完全一致的规范化 IR 快照。

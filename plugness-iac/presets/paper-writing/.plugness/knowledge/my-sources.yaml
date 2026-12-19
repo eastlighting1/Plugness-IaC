@@ -1,0 +1,9 @@
+# EDIT: point this at your own notes, then run `plugness knowledge build my-sources`.
+apiVersion: plugness/v1alpha1
+kind: Knowledge
+metadata:
+  name: my-sources
+spec:
+  sources:
+    - {id: notes, paths: ["sources/**/*.md"]}
+  chunking: {strategy: headings, max_lines: 80}

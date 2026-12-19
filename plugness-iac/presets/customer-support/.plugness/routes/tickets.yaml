@@ -1,0 +1,12 @@
+# EDIT: add the words that your customers use. An unmatched request waits for a person.
+apiVersion: plugness/v1alpha1
+kind: Routes
+metadata:
+  name: tickets
+spec:
+  intent:
+    task_types: {order: order-support, product: product-support}
+    keywords:
+      - {id: order-words, any: [delivery, order, refund, shipping], blueprint: order-support}
+      - {id: product-words, any: [how do i, how to, manual, setup], blueprint: product-support}
+    on_no_match: human_review

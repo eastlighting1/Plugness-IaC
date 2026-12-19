@@ -1,0 +1,14 @@
+# The form that a task file fills in with `from: document`.
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: document
+spec:
+  required: [task_id, goal, base_commit, done_criteria, source_file, target_language, audience]
+  types: {done_criteria: list}
+  template: |-
+    Goal: {{goal}}
+    Source file: {{source_file}}
+    Target language: {{target_language}}
+    Audience and tone: {{audience}}
+    Done when: {{#each done_criteria}}{{this}}; {{/each}}

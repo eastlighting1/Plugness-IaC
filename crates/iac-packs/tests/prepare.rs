@@ -128,6 +128,12 @@ fn yf_pck_15_19_presets_and_probes_load_and_prepare_without_writes() {
         "net-closed",
         "shield-basic",
         "multi-agent",
+        "paper-writing",
+        "market-research",
+        "bug-fix",
+        "data-analysis",
+        "translation",
+        "customer-support",
     ] {
         let t = Temp::new();
         for file in iac_packs::presentation::init(preset, "Example Project").unwrap() {

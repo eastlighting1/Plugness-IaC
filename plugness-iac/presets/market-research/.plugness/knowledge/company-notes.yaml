@@ -1,0 +1,9 @@
+# EDIT: point this at your own documents, then run `plugness knowledge build company-notes`.
+apiVersion: plugness/v1alpha1
+kind: Knowledge
+metadata:
+  name: company-notes
+spec:
+  sources:
+    - {id: notes, paths: ["docs/market/**/*.md"]}
+  chunking: {strategy: headings, max_lines: 80}

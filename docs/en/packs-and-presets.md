@@ -2,7 +2,7 @@
 
 > Languages: **English** | [한국어](../ko/packs-and-presets.md) | [简体中文](../zh-CN/packs-and-presets.md)
 
-`plugness-iac` ships **6 versioned packs** (referenced via `spec.use: [plugness:pack/<name>@1]`) and **7 initialization presets** (`plugness init --frontend yaml --preset <name>`). Every pack enforces fail-closed deny defaults and leaves web and network access disabled unless explicitly configured.
+`plugness-iac` ships **6 versioned packs** (referenced via `spec.use: [plugness:pack/<name>@1]`) and **13 initialization presets** (`plugness init --frontend yaml --preset <name>`). Every pack enforces fail-closed deny defaults and leaves web and network access disabled unless explicitly configured.
 
 ## Bundled Packs (`plugness-iac/packs/`)
 
@@ -40,5 +40,11 @@ While packs are composable layers, presets scaffold a complete, editable project
 | `net-closed` | `offline-worker` | Air-gapped or network-disabled execution |
 | `shield-basic` | `guarded-worker` | Input & Output Shield enabled by default |
 | `multi-agent` | Multiple roles (`agents.yaml`) | Main-to-Sub-agent delegation and collaboration |
+| `paper-writing` | `lead`, `researcher`, `writer`, `reviewer` | Full configuration of a paper-writing workflow |
+| `market-research` | `lead`, `scout`, `writer` | Market and competitor research |
+| `bug-fix` | `lead`, `implementer`, `reviewer` | Bug fixes with automatic tests and review |
+| `data-analysis` | `lead`, `analyst`, `writer` | Data analysis reports from fixed queries |
+| `translation` | `lead`, `translator`, `reviewer` | Document translation and review |
+| `customer-support` | `product-support`, `order-support` | Customer support with approved replies |
 
-All seven presets are mirrored in `plugness-onto` and compile to identical normalized IR snapshots across both frontends.
+All 13 presets are available in `plugness-onto` and compile to identical normalized IR snapshots across both frontends.

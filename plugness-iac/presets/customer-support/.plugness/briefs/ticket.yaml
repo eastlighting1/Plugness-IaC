@@ -1,0 +1,12 @@
+# The form that a task file fills in with `from: ticket`.
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: ticket
+spec:
+  required: [task_id, goal, base_commit, done_criteria, ticket_id]
+  types: {done_criteria: list}
+  template: |-
+    Goal: {{goal}}
+    Ticket: {{ticket_id}}
+    Done when: {{#each done_criteria}}{{this}}; {{/each}}

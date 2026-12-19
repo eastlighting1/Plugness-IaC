@@ -90,6 +90,12 @@ fn main() {
         ("net-closed", "offline-worker.yaml"),
         ("shield-basic", "guarded.yaml"),
         ("multi-agent", "agents.yaml"),
+        ("paper-writing", "lead.yaml"),
+        ("market-research", "lead.yaml"),
+        ("bug-fix", "lead.yaml"),
+        ("data-analysis", "lead.yaml"),
+        ("translation", "lead.yaml"),
+        ("customer-support", "order-support.yaml"),
     ] {
         let project = root.join("presets").join(preset);
         assert!(

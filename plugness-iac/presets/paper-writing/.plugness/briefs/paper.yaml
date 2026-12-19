@@ -1,0 +1,14 @@
+# The form that a task file fills in with `from: paper`.
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: paper
+spec:
+  required: [task_id, goal, base_commit, done_criteria, question, field, format]
+  types: {done_criteria: list}
+  template: |-
+    Goal: {{goal}}
+    Research question: {{question}}
+    Field: {{field}}
+    Format and citation style: {{format}}
+    Done when: {{#each done_criteria}}{{this}}; {{/each}}

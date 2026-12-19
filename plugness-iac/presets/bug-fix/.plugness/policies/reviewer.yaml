@@ -1,0 +1,9 @@
+# The first matching rule wins, so the deny comes first.
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: reviewer-policy
+spec:
+  rules:
+    - {id: no-env-files, tool: Read, match: {path: {glob: ["**/.env", "**/.env.*"]}}, decide: deny}
+    - {id: read-files, tool: Read, decide: allow}

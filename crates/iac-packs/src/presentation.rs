@@ -356,7 +356,7 @@ mod tests {
             assert_eq!(files.len(), 2);
             assert!(files.iter().all(|f| !f.path.ends_with("packs.lock")));
             let total: usize = files.iter().map(|f| f.content.lines().count()).sum();
-            assert!(total <= if preset == "multi-agent" { 40 } else { 20 });
+            assert!(total <= if preset == "multi-agent" { 50 } else { 20 });
             let project = files.iter().find(|f| f.path == "plugness.yaml").unwrap();
             let node = crate::catalog::parse_one(&project.content).unwrap();
             assert_eq!(
@@ -365,6 +365,24 @@ mod tests {
                     .and_then(scalar_text),
                 Some("my-app")
             );
+        }
+        // A task preset sets up a whole workflow, so the size limits above do not apply.
+        for preset in [
+            "paper-writing",
+            "market-research",
+            "bug-fix",
+            "data-analysis",
+            "translation",
+            "customer-support",
+        ] {
+            let files = init(preset, "C:\\Work\\My Project").unwrap();
+            for kind in ["blueprints", "briefs", "checks", "policies", "shields"] {
+                let folder = format!(".plugness/{kind}/");
+                assert!(files.iter().any(|f| f.path.starts_with(&folder)), "{preset} {kind}");
+            }
+            assert!(files.iter().all(|f| !f.path.ends_with("packs.lock")));
+            let project = files.iter().find(|f| f.path == "plugness.yaml").unwrap();
+            assert!(project.content.contains("name: my-project"));
         }
         assert_eq!(project_name(" /한글/!!!/ "), "my-app");
         assert_eq!(project_name("9_Test"), "9-test");

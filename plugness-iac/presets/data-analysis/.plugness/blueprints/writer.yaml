@@ -1,0 +1,18 @@
+# Writes the report from the notes. It cannot query the database.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: writer
+spec:
+  purpose: Write the report from the recorded figures.
+  class: standard
+  tools: [Read, Write]
+  fence: {fs: workcell, net: off, shell: off}
+  shared: {path: shared/analysis}
+  policy: [writer-policy]
+  shield: [shield-basic, privacy-shield]
+  check: report-check
+  instructions: |
+    Use only figures from the shared notes (notes/log.md), and name the period of each one.
+    Keep facts and interpretation apart. State the limits of the data.
+    Save the same text in your own shared folder, where a later revision starts.

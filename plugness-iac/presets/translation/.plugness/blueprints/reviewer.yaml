@@ -1,0 +1,18 @@
+# Compares the translation with the source. Reports problems instead of fixing them.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: reviewer
+spec:
+  purpose: Find omissions, wrong meanings and wrong terms in the translation.
+  class: deep
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  knowledge: glossary
+  shared: {path: shared/translation}
+  policy: [reviewer-policy]
+  check: review-check
+  instructions: |
+    Read the translation in shared/translation/default/agents/translator/.
+    Compare the source and the translation section by section.
+    Check numbers, names and glossary terms. List the sections that you did not compare.

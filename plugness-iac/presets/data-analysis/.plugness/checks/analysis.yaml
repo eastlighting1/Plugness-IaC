@@ -1,0 +1,23 @@
+# Each figure names the query and the period that it came from.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: analysis-check
+spec:
+  schema:
+    type: object
+    required: [figures, limits]
+    properties:
+      figures:
+        type: array
+        items:
+          type: object
+          required: [name, value, query, period]
+          properties:
+            name: {type: string}
+            value: {type: string}
+            query: {type: string}
+            period: {type: string}
+          additionalProperties: false
+      limits: {type: array, items: {type: string}}
+    additionalProperties: false

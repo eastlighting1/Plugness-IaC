@@ -1,0 +1,8 @@
+# EDIT: list the folders that a fix may change. A diff that touches other files is blocked.
+apiVersion: plugness/v1alpha1
+kind: Shield
+metadata:
+  name: code-shield
+spec:
+  output:
+    allowed_paths: ["src/**"]

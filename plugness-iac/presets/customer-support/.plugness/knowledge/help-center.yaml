@@ -1,0 +1,9 @@
+# EDIT: point this at your help documents, then run `plugness knowledge build help-center`.
+apiVersion: plugness/v1alpha1
+kind: Knowledge
+metadata:
+  name: help-center
+spec:
+  sources:
+    - {id: articles, paths: ["help/**/*.md"]}
+  chunking: {strategy: headings, max_lines: 60}

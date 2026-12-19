@@ -1,0 +1,24 @@
+# Splits the issue into a fix and a review. Reads the code, but never changes it.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: lead
+spec:
+  purpose: Split the issue, delegate the fix and the review, and accept the results.
+  class: deep
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/bug-fix}
+  policy: [lead-policy]
+  instructions: |
+    Run the stages in this order with plugness_delegate:
+    1. blueprint implementer, task_type fix
+    2. blueprint reviewer, task_type review
+    A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+    Put the workcell.diff key from plugness_collect in the inputs of the review, so that the reviewer sees the diff.
+    Leave out scope. Return blocking findings with plugness_request_changes.
+    Plugness runs the test command itself: check result pass in plugness_collect means that it passed.
+    Accept the fix when that check passed and the reviewer approved. Then accept the review.
+  delegate:
+    - {to: implementer, task_types: [fix], tools: [Read, Write, apply_patch]}
+    - {to: reviewer, task_types: [review], tools: [Read]}

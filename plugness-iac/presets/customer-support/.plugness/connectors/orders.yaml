@@ -1,0 +1,24 @@
+# EDIT: set the address, paths and fields of your order API. It is read-only here.
+# The environment variable ORDERS_API holds the API token.
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: orders
+spec:
+  type: http
+  base_url: https://orders.example.com
+  auth: {scheme: bearer, secret: secret://orders_api}
+  timeout: 10s
+  tools:
+    - name: get_order
+      description: Read the status of one order.
+      method: GET
+      path: "/v1/orders/{order_id}"
+      input:
+        type: object
+        properties:
+          order_id: {type: string, pattern: '^[A-Za-z0-9-]{1,40}$'}
+        required: [order_id]
+        additionalProperties: false
+      returns: [order_id, status, items, shipping]
+      max_bytes: 16384

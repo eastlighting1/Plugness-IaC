@@ -1,0 +1,23 @@
+# An empty list is an answer; a missing list is not.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: review-check
+spec:
+  schema:
+    type: object
+    required: [verdict, findings, unchecked_items]
+    properties:
+      verdict: {type: string, enum: [approve, request_changes]}
+      findings:
+        type: array
+        items:
+          type: object
+          required: [problem, evidence, blocking]
+          properties:
+            problem: {type: string}
+            evidence: {type: string}
+            blocking: {type: boolean}
+          additionalProperties: false
+      unchecked_items: {type: array, items: {type: string}}
+    additionalProperties: false

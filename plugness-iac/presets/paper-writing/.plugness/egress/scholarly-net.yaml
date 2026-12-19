@@ -1,0 +1,12 @@
+# EDIT: add the journals and archives of your field.
+apiVersion: plugness/v1alpha1
+kind: Egress
+metadata:
+  name: scholarly-net
+spec:
+  allow:
+    - api.crossref.org   # used by the crossref Connector
+    - arxiv.org
+    - "*.arxiv.org"
+    - doi.org
+  ports: [443]

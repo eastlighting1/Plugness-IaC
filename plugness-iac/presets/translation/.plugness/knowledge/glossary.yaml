@@ -1,0 +1,9 @@
+# EDIT: point this at your glossary and style guide, then run `plugness knowledge build glossary`.
+apiVersion: plugness/v1alpha1
+kind: Knowledge
+metadata:
+  name: glossary
+spec:
+  sources:
+    - {id: terms, paths: ["glossary/**/*.md"]}
+  chunking: {strategy: headings, max_lines: 40}

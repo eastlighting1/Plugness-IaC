@@ -1,0 +1,14 @@
+# The form that a task file fills in with `from: analysis`.
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: analysis
+spec:
+  required: [task_id, goal, base_commit, done_criteria, question, period, audience]
+  types: {done_criteria: list}
+  template: |-
+    Goal: {{goal}}
+    Question: {{question}}
+    Period: {{period}}
+    Audience: {{audience}}
+    Done when: {{#each done_criteria}}{{this}}; {{/each}}

@@ -1,0 +1,22 @@
+# Every finding needs a link and a date, and the search must say what it did not find.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: research-check
+spec:
+  schema:
+    type: object
+    required: [findings, gaps]
+    properties:
+      findings:
+        type: array
+        items:
+          type: object
+          required: [text, link, published]
+          properties:
+            text: {type: string}
+            link: {type: string, pattern: '^https://'}
+            published: {type: string}
+          additionalProperties: false
+      gaps: {type: array, items: {type: string}}
+    additionalProperties: false

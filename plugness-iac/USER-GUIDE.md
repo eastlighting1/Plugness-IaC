@@ -14,7 +14,7 @@ plugness pack lock
 plugness validate
 ```
 
-Seven presets are available: `starter`, `readonly`, `code-worker`, `reviewer`, `net-closed`, `shield-basic`, and `multi-agent` (see [Bundled Packs & Presets](../docs/en/packs-and-presets.md)). The first six generate two authored files within 20 lines; `multi-agent` uses a 40-line cap. The core owns `.plugness/packs.lock`, while the frontend returns file plans rather than writing directly.
+Seven presets are available: `starter`, `readonly`, `code-worker`, `reviewer`, `net-closed`, `shield-basic`, and `multi-agent` (see [Bundled Packs & Presets](../docs/en/packs-and-presets.md)). The first six generate two authored files within 20 lines; `multi-agent` uses a 50-line cap. The core owns `.plugness/packs.lock`, while the frontend returns file plans rather than writing directly.
 
 `code-worker` grants a Workcell-scoped write boundary, while read-only presets restrict writes further. All packs enforce fail-closed deny defaults and keep web and network access disabled unless explicitly configured. If your configuration requires enforcement a host cannot provide, validation fails instead of silently weakening the requirement.
 

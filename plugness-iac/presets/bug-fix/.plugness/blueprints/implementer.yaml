@@ -1,0 +1,18 @@
+# Changes source files in an isolated copy. Plugness runs the tests, so it needs no shell.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: implementer
+spec:
+  purpose: Fix the cause of the reported bug in the assigned Workcell.
+  class: standard
+  tools: [Read, Write, apply_patch]
+  fence: {fs: workcell, net: off, shell: off}
+  shared: {path: shared/bug-fix}
+  policy: [implementer-policy]
+  shield: [shield-basic, code-shield]
+  check: fix-check
+  instructions: |
+    Find the cause before you change anything. Make the smallest change that fixes it.
+    Never change a test to make it pass.
+    Save a copy of each changed file in your own shared folder: the reviewer reads it there.

@@ -1,0 +1,18 @@
+# The only role that writes files. It stays offline and works from the notes.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: writer
+spec:
+  purpose: Write the report from the research notes.
+  class: deep
+  tools: [Read, Write]
+  fence: {fs: workcell, net: off, shell: off}
+  knowledge: company-notes
+  shared: {path: shared/market}
+  policy: [writer-policy]
+  check: report-check
+  instructions: |
+    Write the report from the shared notes (notes/log.md) and the indexed documents only.
+    Cite a source for every figure and claim. Mark your own estimates as estimates.
+    Save the same text in your own shared folder, where a later revision starts.

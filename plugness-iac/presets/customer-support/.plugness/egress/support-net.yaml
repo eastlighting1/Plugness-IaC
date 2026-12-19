@@ -1,0 +1,10 @@
+# EDIT: use the same hosts as the Connectors. No other address can be reached.
+apiVersion: plugness/v1alpha1
+kind: Egress
+metadata:
+  name: support-net
+spec:
+  allow:
+    - helpdesk.example.com
+    - orders.example.com
+  ports: [443]

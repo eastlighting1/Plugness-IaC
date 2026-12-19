@@ -1,0 +1,22 @@
+# Turns the question into an analysis and a report. Has no access to the database.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: lead
+spec:
+  purpose: Plan the analysis, delegate each stage and accept the results.
+  class: deep
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/analysis}
+  policy: [lead-policy]
+  instructions: |
+    Run the stages in this order with plugness_delegate:
+    1. blueprint analyst, task_type analysis
+    2. blueprint writer, task_type report
+    3. blueprint writer, task_type revise, if a figure does not match the notes
+    A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+    Leave out scope. Accept a stage when its check passed, then start the next one.
+  delegate:
+    - {to: analyst, task_types: [analysis], tools: [sales-db.sales_by_category, sales-db.sales_by_month]}
+    - {to: writer, task_types: [report, revise], tools: [Read, Write]}

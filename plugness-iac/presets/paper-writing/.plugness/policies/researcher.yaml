@@ -1,0 +1,11 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: researcher-policy
+spec:
+  rules:
+    - {id: search-papers, tool: crossref.search_works, decide: allow}
+    - {id: look-up-doi, tool: crossref.get_work, decide: allow}
+    - {id: open-page, tool: WebFetch, decide: allow}
+    - {id: search-my-sources, tool: plugness_knowledge_search, decide: allow}
+    - {id: add-note, tool: plugness_note_append, decide: allow}

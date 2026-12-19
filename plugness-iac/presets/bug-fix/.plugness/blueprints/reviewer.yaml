@@ -1,0 +1,17 @@
+# Reviews the diff on its own and reports problems instead of fixing them.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: reviewer
+spec:
+  purpose: Review the fix against the issue and the tests.
+  class: deep
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/bug-fix}
+  policy: [reviewer-policy]
+  check: review-check
+  instructions: |
+    Compare each file in shared/bug-fix/default/agents/implementer/ with the original in the project.
+    Check that the change fixes the cause and not only the symptom.
+    Give evidence for each finding. List what you could not check.

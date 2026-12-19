@@ -1,0 +1,8 @@
+# Reuses the result of an identical research task instead of running it again.
+apiVersion: plugness/v1alpha1
+kind: Cache
+metadata:
+  name: research-cache
+spec:
+  task_types: [research]
+  ttl: 1d

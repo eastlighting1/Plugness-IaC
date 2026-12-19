@@ -5,8 +5,9 @@ spec:
   use: [plugness:pack/readonly@1]
   handle: lead@default
   tools: [Read]
+  policy: [readonly-policy, team-policy]
   instructions: |
-    Split the task, delegate coding to the worker, and check the result.
+    Split the task, delegate coding to the blueprint worker without a scope, and check the result.
   delegate:
     - {to: worker, tools: [Read, Write]}
   links: {allow: [{to: worker}], max_depth: 2}
@@ -18,5 +19,17 @@ spec:
   use: [plugness:pack/code-worker@1]
   handle: worker@default
   tools: [Bash, Read, Write]
+  policy: [code-worker-policy, code-worker-shell-ask]
   instructions: |
     Make the change that the delegated task asks for and report what you did.
+---
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata: {name: team-policy}
+spec:
+  rules:
+    - {id: delegate, tool: plugness_delegate, decide: allow}
+    - {id: check-status, tool: plugness_status, decide: allow}
+    - {id: collect, tool: plugness_collect, decide: allow}
+    - {id: accept, tool: plugness_accept, decide: allow}
+    - {id: request-changes, tool: plugness_request_changes, decide: allow}

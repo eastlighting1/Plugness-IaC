@@ -1,0 +1,22 @@
+# Splits the question by company or topic and accepts the results. Never browses.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: lead
+spec:
+  purpose: Plan the research, delegate each topic and accept the results.
+  class: deep
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/market}
+  policy: [lead-policy]
+  instructions: |
+    Run the stages in this order with plugness_delegate:
+    1. blueprint scout, task_type research, once for each company or topic
+    2. blueprint writer, task_type report
+    3. blueprint writer, task_type revise, if a claim has no source
+    A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+    Leave out scope. Accept a stage when its check passed, then start the next one.
+  delegate:
+    - {to: scout, task_types: [research], tools: [WebFetch]}
+    - {to: writer, task_types: [report, revise], tools: [Read, Write]}

@@ -181,7 +181,7 @@ fn yf_fep_11_panic_is_caught_and_next_request_works() {
     assert!(server.handle(&handshake()).get("result").is_some());
 }
 #[test]
-fn yf_fep_01_tls_01_init_only_returns_seven_file_plans() {
+fn yf_fep_01_tls_01_init_only_returns_file_plans() {
     let mut server = server();
     server.handle(&handshake());
     server.init_root = PathBuf::from("My Project");

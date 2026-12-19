@@ -19,6 +19,12 @@ const PRESETS: &[&str] = &[
     "net-closed",
     "shield-basic",
     "multi-agent",
+    "paper-writing",
+    "market-research",
+    "bug-fix",
+    "data-analysis",
+    "translation",
+    "customer-support",
 ];
 
 #[derive(Clone, Debug, PartialEq, Eq)]

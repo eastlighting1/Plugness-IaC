@@ -1,0 +1,22 @@
+# Splits the document and accepts the results. Reads, but never translates.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: lead
+spec:
+  purpose: Plan the translation, delegate each stage and accept the results.
+  class: standard
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/translation}
+  policy: [lead-policy]
+  instructions: |
+    Run the stages in this order with plugness_delegate:
+    1. blueprint translator, task_type translate, once for each chapter of a long document
+    2. blueprint reviewer, task_type review
+    3. blueprint translator, task_type revise, if the review found a problem
+    A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+    Leave out scope. Accept a stage when its check passed, then start the next one.
+  delegate:
+    - {to: translator, task_types: [translate, revise], tools: [Read, Write]}
+    - {to: reviewer, task_types: [review], tools: [Read]}

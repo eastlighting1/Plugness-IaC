@@ -1,0 +1,23 @@
+# Every source needs a link, and the search must say what it did not find.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: literature-check
+spec:
+  schema:
+    type: object
+    required: [sources, gaps]
+    properties:
+      sources:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [title, link, relevance]
+          properties:
+            title: {type: string}
+            link: {type: string, pattern: '^https://'}
+            relevance: {type: string}
+          additionalProperties: false
+      gaps: {type: array, items: {type: string}}
+    additionalProperties: false

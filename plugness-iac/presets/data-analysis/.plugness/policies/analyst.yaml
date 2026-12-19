@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: analyst-policy
+spec:
+  rules:
+    - {id: query-months, tool: sales-db.sales_by_month, decide: allow}
+    - {id: query-categories, tool: sales-db.sales_by_category, decide: allow}
+    - {id: add-note, tool: plugness_note_append, decide: allow}

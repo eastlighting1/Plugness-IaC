@@ -1,0 +1,20 @@
+# Checks citations against Crossref. Reports problems instead of fixing them.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: reviewer
+spec:
+  purpose: Check the citations and the argument of a draft.
+  class: deep
+  tools: [Read, crossref.get_work]
+  web: on
+  egress: scholarly-net
+  fence: {fs: read_only, net: egress, shell: off}
+  shared: {path: shared/paper}
+  policy: [reviewer-policy]
+  shield: [web-shield]
+  check: review-check
+  instructions: |
+    Read the draft in shared/paper/default/agents/writer/.
+    Look up every cited DOI and compare the record with the claim that cites it.
+    Report unsupported claims and weak arguments. List what you could not check.

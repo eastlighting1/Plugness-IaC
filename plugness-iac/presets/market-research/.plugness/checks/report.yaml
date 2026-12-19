@@ -1,0 +1,23 @@
+# Pairs each claim of the report with its source.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: report-check
+spec:
+  schema:
+    type: object
+    required: [file, claims, estimates]
+    properties:
+      file: {type: string}
+      claims:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [text, source]
+          properties:
+            text: {type: string}
+            source: {type: string}
+          additionalProperties: false
+      estimates: {type: array, items: {type: string}}
+    additionalProperties: false

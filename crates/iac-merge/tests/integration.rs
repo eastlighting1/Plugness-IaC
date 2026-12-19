@@ -252,6 +252,12 @@ fn yf_mrg_17_20_permutation_invariance_and_all_seven_presets() {
         "net-closed",
         "shield-basic",
         "multi-agent",
+        "paper-writing",
+        "market-research",
+        "bug-fix",
+        "data-analysis",
+        "translation",
+        "customer-support",
     ] {
         let plans = iac_packs::presentation::init(preset, "app").unwrap();
         let files = plans

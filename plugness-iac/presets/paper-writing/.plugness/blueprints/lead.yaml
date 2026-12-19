@@ -1,0 +1,24 @@
+# Plans the paper and hands out each stage. Reads, but never writes or browses.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: lead
+spec:
+  purpose: Plan the paper, delegate each stage and accept the results.
+  class: deep
+  tools: [Read]
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/paper}
+  policy: [lead-policy]
+  instructions: |
+    Run the stages in this order with plugness_delegate:
+    1. blueprint researcher, task_type literature
+    2. blueprint writer, task_type draft
+    3. blueprint reviewer, task_type review
+    4. blueprint writer, task_type revise, if the review found a problem
+    A role sees only the goal, criteria and inputs that you send, so repeat the facts it needs.
+    Leave out scope. Accept a stage when its check passed, then start the next one.
+  delegate:
+    - {to: researcher, task_types: [literature], tools: [WebFetch, crossref.get_work, crossref.search_works]}
+    - {to: writer, task_types: [draft, revise], tools: [Read, Write]}
+    - {to: reviewer, task_types: [review], tools: [Read, crossref.get_work]}

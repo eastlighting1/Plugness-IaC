@@ -1,0 +1,11 @@
+# EDIT: list the company, news and filing sites that the research may open.
+apiVersion: plugness/v1alpha1
+kind: Egress
+metadata:
+  name: market-net
+spec:
+  allow:
+    - www.sec.gov   # company filings
+    - data.worldbank.org   # economic indicators
+    - "*.example.com"   # replace with the sites of the companies
+  ports: [443]

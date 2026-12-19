@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: translator-policy
+spec:
+  rules:
+    - {id: read-files, tool: Read, decide: allow}
+    - {id: write-translation, tool: Write, decide: allow}   # the Fence allows the Workcell and its shared folder
+    - {id: search-glossary, tool: plugness_knowledge_search, decide: allow}

@@ -1,0 +1,41 @@
+# EDIT: set the address, paths and fields of your help desk API.
+# The environment variable HELPDESK_API holds the API token.
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: helpdesk
+spec:
+  type: http
+  base_url: https://helpdesk.example.com
+  auth: {scheme: bearer, secret: secret://helpdesk_api}
+  timeout: 10s
+  tools:
+    - name: get_ticket
+      description: Read one support ticket.
+      method: GET
+      path: "/v1/tickets/{ticket_id}"
+      input:
+        type: object
+        properties:
+          ticket_id: {type: string, pattern: '^[A-Za-z0-9-]{1,40}$'}
+        required: [ticket_id]
+        additionalProperties: false
+      returns: [ticket_id, message_id, subject, body, order_id]
+      max_bytes: 32768
+    - name: send_reply
+      description: Send a reply to one customer message. A person approves it first.
+      method: POST
+      path: "/v1/tickets/{ticket_id}/replies"
+      input:
+        type: object
+        properties:
+          ticket_id: {type: string, pattern: '^[A-Za-z0-9-]{1,40}$'}
+          message_id: {type: string, pattern: '^[A-Za-z0-9-]{1,40}$'}
+          body: {type: string}
+        required: [ticket_id, message_id, body]
+        additionalProperties: false
+      returns: [reply_id, status]
+      max_bytes: 8192
+      write: true
+      idempotency: {key: message_id}   # one reply for each customer message
+      status: {path: "/v1/messages/{message_id}/reply"}

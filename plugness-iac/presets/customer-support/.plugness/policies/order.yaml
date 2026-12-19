@@ -1,0 +1,11 @@
+# A reply waits for `plugness approve` before it is sent.
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: order-policy
+spec:
+  rules:
+    - {id: read-ticket, tool: helpdesk.get_ticket, decide: allow}
+    - {id: read-order, tool: orders.get_order, decide: allow}
+    - {id: search-help, tool: plugness_knowledge_search, decide: allow}
+    - {id: send-reply, tool: helpdesk.send_reply, decide: ask, reason: A person approves every reply.}

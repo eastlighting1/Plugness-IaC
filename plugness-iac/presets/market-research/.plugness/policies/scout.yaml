@@ -1,0 +1,9 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: scout-policy
+spec:
+  rules:
+    - {id: open-page, tool: WebFetch, decide: allow}
+    - {id: search-documents, tool: plugness_knowledge_search, decide: allow}
+    - {id: add-note, tool: plugness_note_append, decide: allow}

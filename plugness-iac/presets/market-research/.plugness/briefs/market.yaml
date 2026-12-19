@@ -1,0 +1,14 @@
+# The form that a task file fills in with `from: market`.
+apiVersion: plugness/v1alpha1
+kind: Brief
+metadata:
+  name: market
+spec:
+  required: [task_id, goal, base_commit, done_criteria, question, companies, period]
+  types: {done_criteria: list, companies: list}
+  template: |-
+    Goal: {{goal}}
+    Question: {{question}}
+    Companies or topics: {{#each companies}}{{this}}; {{/each}}
+    Period: {{period}}
+    Done when: {{#each done_criteria}}{{this}}; {{/each}}

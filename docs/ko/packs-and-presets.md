@@ -2,7 +2,7 @@
 
 > 언어 : [English](../en/packs-and-presets.md) | **한국어** | [简体中文](../zh-CN/packs-and-presets.md)
 
-`plugness-iac`은 **버전 고정 팩 6종**과 **초기화 프리셋 7종**을 내장합니다.
+`plugness-iac`은 **버전 고정 팩 6종**과 **초기화 프리셋 13종**을 내장합니다.
 
 팩은 `spec.use: [plugness:pack/<이름>@1]`로 참조하고, 프리셋은 `plugness init --frontend yaml --preset <이름>`으로 초기화합니다.
 
@@ -44,5 +44,11 @@ plugness pack lock
 | `net-closed` | `offline-worker` | 네트워크가 완전히 닫힌 실행 환경 |
 | `shield-basic` | `guarded-worker` | 기본 Input·Output Shield가 켜진 작업자 |
 | `multi-agent` | 다중 역할 (`agents.yaml`) | Main–Sub-agent 위임 및 협업 구성 |
+| `paper-writing` | `lead`, `researcher`, `writer`, `reviewer` | 논문 작성 업무 흐름 전체 설정 |
+| `market-research` | `lead`, `scout`, `writer` | 시장·경쟁사 조사 |
+| `bug-fix` | `lead`, `implementer`, `reviewer` | 테스트 자동 실행과 검토를 포함한 버그 수정 |
+| `data-analysis` | `lead`, `analyst`, `writer` | 고정 쿼리로 만드는 데이터 분석 보고서 |
+| `translation` | `lead`, `translator`, `reviewer` | 문서 번역과 대조 검토 |
+| `customer-support` | `product-support`, `order-support` | 사람이 승인하는 고객 문의 답변 |
 
-7개 프리셋은 `plugness-onto`에도 동일하게 제공되며 두 프런트엔드 모두에서 동일한 정규화 IR 스냅샷을 생성합니다.
+13개 프리셋은 `plugness-onto`에도 동일하게 제공되며 두 프런트엔드 모두에서 동일한 정규화 IR 스냅샷을 생성합니다.

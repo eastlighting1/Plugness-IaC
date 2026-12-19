@@ -1,0 +1,11 @@
+# The first matching rule wins, so the deny comes first.
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: implementer-policy
+spec:
+  rules:
+    - {id: no-env-files, tool: Read, match: {path: {glob: ["**/.env", "**/.env.*"]}}, decide: deny}
+    - {id: read-files, tool: Read, decide: allow}
+    - {id: change-files, tool: apply_patch, decide: allow}
+    - {id: write-files, tool: Write, decide: allow}   # the Fence allows the Workcell and its shared folder

@@ -1,0 +1,8 @@
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: reviewer-policy
+spec:
+  rules:
+    - {id: read-files, tool: Read, decide: allow}
+    - {id: look-up-doi, tool: crossref.get_work, decide: allow}

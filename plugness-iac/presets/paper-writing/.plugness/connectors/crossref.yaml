@@ -1,0 +1,36 @@
+# Crossref is a public index of scholarly works. It needs no API key.
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: crossref
+spec:
+  type: http
+  base_url: https://api.crossref.org
+  timeout: 20s
+  tools:
+    - name: search_works
+      description: Search scholarly works by keyword.
+      method: GET
+      path: /works
+      params: {query: "{query}", rows: "10", select: "DOI,title,author,issued,container-title"}
+      input:
+        type: object
+        properties:
+          query: {type: string}
+        required: [query]
+        additionalProperties: false
+      returns: [message]
+      max_bytes: 262144
+    - name: get_work
+      description: Look up one work. Write the DOI as doi:10.1000/182.
+      method: GET
+      path: /works
+      params: {filter: "{doi}", select: "title,author,issued,container-title,volume,issue,page,abstract"}
+      input:
+        type: object
+        properties:
+          doi: {type: string, pattern: '^doi:10[.][0-9]+/[^,]+$'}
+        required: [doi]
+        additionalProperties: false
+      returns: [message]
+      max_bytes: 65536

@@ -1,0 +1,14 @@
+# The first matching rule wins, so the deny comes first.
+apiVersion: plugness/v1alpha1
+kind: Policy
+metadata:
+  name: lead-policy
+spec:
+  rules:
+    - {id: no-env-files, tool: Read, match: {path: {glob: ["**/.env", "**/.env.*"]}}, decide: deny}
+    - {id: read-files, tool: Read, decide: allow}
+    - {id: delegate, tool: plugness_delegate, decide: allow}
+    - {id: check-status, tool: plugness_status, decide: allow}
+    - {id: collect, tool: plugness_collect, decide: allow}
+    - {id: accept, tool: plugness_accept, decide: allow}
+    - {id: request-changes, tool: plugness_request_changes, decide: allow}

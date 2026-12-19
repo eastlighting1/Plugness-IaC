@@ -1,0 +1,14 @@
+# An empty list is an answer; a missing list is not.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: review-check
+spec:
+  schema:
+    type: object
+    required: [unsupported_claims, argument_issues, unchecked_items]
+    properties:
+      unsupported_claims: {type: array, items: {type: string}}
+      argument_issues: {type: array, items: {type: string}}
+      unchecked_items: {type: array, items: {type: string}}
+    additionalProperties: false

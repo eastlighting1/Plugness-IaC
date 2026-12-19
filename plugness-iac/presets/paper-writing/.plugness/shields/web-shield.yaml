@@ -1,0 +1,15 @@
+# Marks text in web results that reads like an instruction to the Agent.
+apiVersion: plugness/v1alpha1
+kind: Shield
+metadata:
+  name: web-shield
+spec:
+  on_flag: mark
+  input:
+    max_bytes: 524288
+    allowed_mime: [application/json, text/html, text/markdown, text/plain]
+    patterns:
+      - id: embedded-instruction
+        regex: '[Ii]gnore (all|any|previous|the above)|[Yy]ou must now'
+        action: flag
+        applies_to: [retrieval, tool_result]

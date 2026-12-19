@@ -1,0 +1,14 @@
+# Lists the figures that the report uses, so they can be compared with the notes.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: report-check
+spec:
+  schema:
+    type: object
+    required: [file, figures_used, limits]
+    properties:
+      file: {type: string}
+      figures_used: {type: array, minItems: 1, items: {type: string}}
+      limits: {type: array, items: {type: string}}
+    additionalProperties: false

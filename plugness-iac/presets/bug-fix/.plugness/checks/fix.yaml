@@ -1,0 +1,16 @@
+# EDIT: set `run` to the test command of your project. Plugness runs it, not the Agent.
+# List the program in check-executables.lock first: see "Test program for bug-fix" in the preset guide.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: fix-check
+spec:
+  schema:
+    type: object
+    required: [cause, summary]
+    properties:
+      cause: {type: string}
+      summary: {type: string}
+    additionalProperties: false
+  commands:
+    - {id: tests, run: [python, -m, unittest, discover, -s, tests], timeout: 5m}

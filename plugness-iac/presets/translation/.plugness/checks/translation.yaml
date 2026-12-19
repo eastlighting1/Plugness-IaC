@@ -1,0 +1,23 @@
+# Lists every section with its translated heading, so a missing one is visible.
+apiVersion: plugness/v1alpha1
+kind: Check
+metadata:
+  name: translation-check
+spec:
+  schema:
+    type: object
+    required: [file, sections, new_terms]
+    properties:
+      file: {type: string}
+      sections:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [source_heading, translated_heading]
+          properties:
+            source_heading: {type: string}
+            translated_heading: {type: string}
+          additionalProperties: false
+      new_terms: {type: array, items: {type: string}}
+    additionalProperties: false

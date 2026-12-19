@@ -1,0 +1,19 @@
+# The only role that reaches the database, and only through the fixed queries.
+apiVersion: plugness/v1alpha1
+kind: Blueprint
+metadata:
+  name: analyst
+spec:
+  purpose: Answer the question with figures from the database.
+  class: deep
+  tools: [sales-db.sales_by_category, sales-db.sales_by_month]
+  secrets: {sales-db: [secret://sales_db]}
+  fence: {fs: read_only, net: off, shell: off}
+  shared: {path: shared/analysis, notes: log.md}
+  policy: [analyst-policy]
+  shield: [shield-basic, privacy-shield]
+  check: analysis-check
+  instructions: |
+    Use the query tools only. Say so when they cannot answer the question.
+    Append each figure to the notes with the query and the period behind it.
+    Never record data about a single person.

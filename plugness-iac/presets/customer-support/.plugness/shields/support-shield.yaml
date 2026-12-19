@@ -1,0 +1,10 @@
+# EDIT: add personal data that a reply must never contain. shield-basic covers card numbers.
+apiVersion: plugness/v1alpha1
+kind: Shield
+metadata:
+  name: support-shield
+spec:
+  output:
+    pii:
+      patterns:
+        - {id: mobile-phone, label: Mobile phone number, regex: '01[016789]-?[0-9]{3,4}-?[0-9]{4}'}

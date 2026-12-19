@@ -1,0 +1,44 @@
+# EDIT: replace the queries with your own tables. Return totals, not rows about people.
+# The environment variable SALES_DB holds the path of the SQLite file.
+apiVersion: plugness/v1alpha1
+kind: Connector
+metadata:
+  name: sales-db
+spec:
+  type: sql
+  driver: sqlite
+  target: secret://sales_db
+  timeout: 30s
+  tools:
+    - name: sales_by_month
+      description: Total sales and number of orders for each month of a period.
+      query: |-
+        SELECT substr(order_date, 1, 7) AS month, SUM(amount) AS sales, COUNT(*) AS orders
+        FROM orders WHERE order_date >= :from_date AND order_date < :to_date
+        GROUP BY month ORDER BY month
+      input:
+        type: object
+        properties:
+          from_date: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}
+          to_date: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}
+        required: [from_date, to_date]
+        additionalProperties: false
+      returns: [month, sales, orders]
+      max_rows: 120
+      max_bytes: 65536
+    - name: sales_by_category
+      description: Total sales and number of orders for each category in a period.
+      query: |-
+        SELECT category, SUM(amount) AS sales, COUNT(*) AS orders
+        FROM orders WHERE order_date >= :from_date AND order_date < :to_date
+        GROUP BY category ORDER BY sales DESC
+      input:
+        type: object
+        properties:
+          from_date: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}
+          to_date: {type: string, pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'}
+        required: [from_date, to_date]
+        additionalProperties: false
+      returns: [category, sales, orders]
+      max_rows: 200
+      max_bytes: 65536

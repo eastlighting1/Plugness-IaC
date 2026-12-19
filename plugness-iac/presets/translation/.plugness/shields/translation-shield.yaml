@@ -1,0 +1,8 @@
+# EDIT: set the folder for translations. A change to any other file is blocked.
+apiVersion: plugness/v1alpha1
+kind: Shield
+metadata:
+  name: translation-shield
+spec:
+  output:
+    allowed_paths: ["translations/**"]
